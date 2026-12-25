@@ -1,7 +1,12 @@
 import { TOKEN_VARIABLES } from '../../themes/css';
-import type { Scene3DConfig, ThemeTokens } from '../../themes/types';
+import type { Scene3DConfig, SilhouettePaint, ThemeTokens } from '../../themes/types';
 
-const paint = (token?: keyof ThemeTokens) => (token ? `var(${TOKEN_VARIABLES[token]})` : 'none');
+const isToken = (paint: SilhouettePaint): paint is keyof ThemeTokens => !paint.startsWith('#');
+
+const paint = (source?: SilhouettePaint) => {
+  if (!source) return 'none';
+  return isToken(source) ? `var(${TOKEN_VARIABLES[source]})` : source;
+};
 
 /** A flat drawing of the theme's sculpture. Shown while the 3D chunk loads, and for good without WebGL. */
 export function FallbackArtifactSvg({ scene }: { scene: Scene3DConfig }) {

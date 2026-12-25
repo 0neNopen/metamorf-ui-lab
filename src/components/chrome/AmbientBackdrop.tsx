@@ -114,6 +114,77 @@ function CrtScanlines() {
   );
 }
 
+/** Construction lines: a square field, the arc drawn inside it, and a registration circle at each crossing. */
+function BauhausGeo() {
+  return (
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="bauhaus-field" width="280" height="280" patternUnits="userSpaceOnUse" fill="none" strokeWidth="2">
+          <path d="M1 0V280M0 1H280" stroke="var(--text-primary)" />
+          <path d="M1 141a140 140 0 0 0 140 140M141 1a140 140 0 0 0 140 140" stroke="var(--accent-primary)" />
+          <circle cx="141" cy="141" r="26" stroke="var(--accent-secondary)" />
+          <path d="M141 103V179M103 141H179" stroke="var(--accent-secondary)" />
+        </pattern>
+      </defs>
+      <Tile id="bauhaus-field" opacity={0.08} />
+    </svg>
+  );
+}
+
+function BlueprintGrid() {
+  return (
+    <svg width="100%" height="100%" stroke="var(--text-primary)" fill="none">
+      <defs>
+        <pattern id="blueprint-minor" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M16 0.5H0.5V16" />
+        </pattern>
+        <pattern id="blueprint-major" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M64 0.5H0.5V64" />
+        </pattern>
+      </defs>
+      <g stroke="none">
+        <Tile id="blueprint-minor" opacity={0.09} />
+        <Tile id="blueprint-major" opacity={0.16} />
+      </g>
+    </svg>
+  );
+}
+
+/** Two dots per tile put the rows at 45 degrees, and the turn keeps the screen off the page's own axes. */
+function RisoHalftone() {
+  return (
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="riso-screen" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+          <path
+            d="M0.65 2.25a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM5.15 6.75a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"
+            fill="var(--accent-secondary)"
+          />
+        </pattern>
+      </defs>
+      <Tile id="riso-screen" opacity={0.07} />
+    </svg>
+  );
+}
+
+/** A lattice of tall diamonds, each holding a fan that opens from its lower point. */
+function DecoFan() {
+  return (
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="deco-lattice" width="112" height="176" patternUnits="userSpaceOnUse">
+          <path
+            d="M56 0L112 88L56 176L0 88ZM56 176V0M56 176L37 29M56 176L19 59M56 176L75 29M56 176L93 59"
+            fill="none"
+            stroke="var(--text-primary)"
+          />
+        </pattern>
+      </defs>
+      <Tile id="deco-lattice" opacity={0.07} />
+    </svg>
+  );
+}
+
 const PATTERNS: Record<BackdropPattern, { render: () => ReactNode; overlay?: boolean }> = {
   none: { render: () => null },
   'swiss-grid': { render: SwissGrid },
@@ -123,6 +194,10 @@ const PATTERNS: Record<BackdropPattern, { render: () => ReactNode; overlay?: boo
   'paper-grain': { render: PaperGrain },
   // Scanlines belong to the glass in front of the picture, so they sit over the content.
   'crt-scanlines': { render: CrtScanlines, overlay: true },
+  'bauhaus-geo': { render: BauhausGeo },
+  'blueprint-grid': { render: BlueprintGrid },
+  'riso-halftone': { render: RisoHalftone },
+  'deco-fan': { render: DecoFan },
 };
 
 /** Architectural texture behind the page, drawn only with inline SVG patterns. */
