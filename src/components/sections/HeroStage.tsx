@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
 import { useStudioSettings } from '../../context/StudioSettingsContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useElementInView } from '../../hooks/useElementInView';
@@ -6,6 +6,7 @@ import type { ScrollBridge } from '../../hooks/useLenisScroll';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { supportsWebGL } from '../../lib/webgl';
 import { THEMES } from '../../themes/registry';
+import { solidTokens } from '../../themes/remix';
 import { KineticHeading } from '../motion/KineticHeading';
 import { ThemeLink } from '../motion/ThemeButton';
 import { FallbackArtifactSvg } from '../scene/FallbackArtifactSvg';
@@ -15,8 +16,7 @@ const MetamorphicScene = lazy(() => import('../scene/MetamorphicScene'));
 
 /** Zone 1: exhibit title and readout on seven columns, the 3D stage on five plus the page margin. */
 export function HeroStage({ scroll }: { scroll: ScrollBridge }) {
-  const { theme } = useTheme();
-  const { scene, motion } = theme;
+  const { theme, effectiveTheme } = useTheme();
 
   return (
     <section id="hero" data-scroll-anchor aria-label="Exhibit" className="hero">
@@ -48,9 +48,9 @@ export function HeroStage({ scroll }: { scroll: ScrollBridge }) {
           <dl className="rule-b self-start">
             {[
               ['Era', theme.era],
-              ['Surface', theme.surfaceParadigm],
-              ['Motion', motion.label],
-              ['Sculpture', scene.material],
+              ['Surface', effectiveTheme.surfaceParadigm],
+              ['Motion', effectiveTheme.motion.label],
+              ['Sculpture', theme.scene.material],
             ].map(([term, detail]) => (
               <div key={term} className="rule-t grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-3 py-2.5">
                 <dt className="meta">{term}</dt>
@@ -65,7 +65,12 @@ export function HeroStage({ scroll }: { scroll: ScrollBridge }) {
 }
 
 function Stage({ scroll }: { scroll: ScrollBridge }) {
-  const { theme } = useTheme();
+  const { effectiveTheme } = useTheme();
+  // A sculpture keeps its form and lights in a remix, and takes on the borrowed palette.
+  const theme = useMemo(
+    () => ({ ...effectiveTheme, tokens: solidTokens(effectiveTheme.tokens) }),
+    [effectiveTheme],
+  );
   const { settings } = useStudioSettings();
   const reducedMotion = usePrefersReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);

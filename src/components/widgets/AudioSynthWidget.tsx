@@ -37,7 +37,7 @@ function advanceMeter({ target, level, peak }: Meter, count: number, delta: numb
 }
 
 export function AudioSynthWidget() {
-  const { theme } = useTheme();
+  const { effectiveTheme } = useTheme();
   const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(72);
@@ -135,7 +135,7 @@ export function AudioSynthWidget() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [track, playing, volume, visible, meter, theme.id]);
+  }, [track, playing, volume, visible, meter, effectiveTheme]);
 
   return (
     <ThemeCard index="A" title="Synth console" note="Visual only, no sound" className="lg:col-span-7">

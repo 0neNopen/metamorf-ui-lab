@@ -9,7 +9,7 @@ import { Modal } from './Modal';
 
 /** Theme switcher below 768px: a compact pill that opens a bottom sheet with all themes by category. */
 export function MobileThemeSheet() {
-  const { theme: current } = useTheme();
+  const { theme: current, effectiveTheme } = useTheme();
   const [open, setOpen] = useState(false);
 
   return (
@@ -22,7 +22,7 @@ export function MobileThemeSheet() {
           onClick={() => setOpen(true)}
         >
           <span className="flex items-center gap-2.5 px-4 text-sm font-semibold">
-            <SwatchDots colors={current.swatches} />
+            <SwatchDots colors={effectiveTheme.swatches} />
             {current.shortName}
           </span>
           <span className="dock-face min-h-11 flex-none bg-(--select-bg) px-4 text-(--select-ink)">

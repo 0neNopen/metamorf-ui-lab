@@ -1,5 +1,7 @@
 /** WCAG 2.1 relative luminance and contrast. Pure functions, no DOM access. */
 
+import type { ThemeTokens } from './types';
+
 export interface Rgba {
   r: number;
   g: number;
@@ -67,14 +69,30 @@ export function wcagLevel(ratio: number): WcagLevel {
   return 'Below AA';
 }
 
+/** '#F5F4F0'. The alpha channel is left out. */
+export function formatHex({ r, g, b }: Rgba): string {
+  const pair = (channel: number) => Math.round(channel).toString(16).padStart(2, '0');
+  return `#${pair(r)}${pair(g)}${pair(b)}`.toUpperCase();
+}
+
 /** '#F5F4F0' for solid colours, '#FFFFFF 58%' for translucent ones. */
 export function formatColor(value: string): string {
   const color = parseColor(value);
   if (!color) return value;
   if (color.a === 0) return 'transparent';
-  const hex = [color.r, color.g, color.b]
-    .map((channel) => Math.round(channel).toString(16).padStart(2, '0'))
-    .join('')
-    .toUpperCase();
-  return color.a === 1 ? `#${hex}` : `#${hex} ${Math.round(color.a * 100)}%`;
+  return color.a === 1 ? formatHex(color) : `${formatHex(color)} ${Math.round(color.a * 100)}%`;
+}
+
+export interface ContrastReading {
+  /** The lowest ratio on any ground that text is set on. */
+  ratio: number;
+  verdict: 'PASS AAA' | 'PASS AA' | 'WARN';
+}
+
+/** Judges a text colour by its worst case across the canvas and both surfaces. */
+export function readContrast(tokens: ThemeTokens, ink: 'textPrimary' | 'textSecondary'): ContrastReading {
+  const grounds = [tokens.bgCanvas, tokens.bgSurface, tokens.bgSurfaceAlt];
+  const ratio = Math.min(...grounds.map((ground) => contrastRatio(tokens[ink], ground, tokens.bgCanvas)));
+  const level = wcagLevel(ratio);
+  return { ratio, verdict: level === 'AAA' ? 'PASS AAA' : level === 'AA' ? 'PASS AA' : 'WARN' };
 }

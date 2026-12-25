@@ -195,7 +195,15 @@ export interface ThemeDefinition {
   swatches: readonly [string, string, string];
   backdropPattern: BackdropPattern;
   tokens: ThemeTokens;
+  /** Stands in for a border colour that shows only on the theme's own surface, when another surface borrows it. */
+  lentBorder?: string;
   motion: MotionProfile;
   scene: Scene3DConfig;
   anatomyCards: readonly [ThemeAnatomyCard, ThemeAnatomyCard, ThemeAnatomyCard, ThemeAnatomyCard];
 }
+
+/** The four independent parts of a theme. Each can be borrowed from any other theme. */
+export type RemixAxis = 'palette' | 'surface' | 'typography' | 'motion';
+
+/** Which theme each axis is borrowed from. An axis that stays with the base theme is left out. */
+export type RemixState = { readonly [Axis in RemixAxis]?: ThemeId };

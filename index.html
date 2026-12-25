@@ -27,11 +27,17 @@
     />
 
     <script>
-      // Set the theme before first paint. ThemeContext validates it against the registry on mount.
+      // Set the theme before first paint. ThemeContext validates everything against the registry on mount.
       (function () {
         try {
-          var requested = new URLSearchParams(location.search).get('theme') || localStorage.getItem('metamorf-theme');
-          if (requested && /^[a-z0-9-]+$/.test(requested)) document.documentElement.dataset.theme = requested;
+          var root = document.documentElement;
+          var params = new URLSearchParams(location.search);
+          var name = /^[a-z0-9-]+$/;
+          var requested = params.get('theme') || localStorage.getItem('metamorf-theme');
+          if (requested && name.test(requested)) root.dataset.theme = requested;
+          ['palette', 'surface', 'type', 'motion'].forEach(function (axis) {
+            if (name.test(params.get(axis) || '')) root.dataset[axis] = params.get(axis);
+          });
         } catch (error) {
           /* Storage can be blocked. The swiss default above still applies. */
         }

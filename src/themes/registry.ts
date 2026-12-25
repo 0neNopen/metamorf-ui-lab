@@ -318,6 +318,7 @@ export const THEMES: readonly ThemeDefinition[] = [
       fontBody: JAKARTA,
       fontMono: MONO,
     },
+    lentBorder: '#6B7686',
     motion: {
       label: 'Fluid spring, 180 / 24 / 0.9',
       duration: '570ms',
@@ -428,6 +429,7 @@ export const THEMES: readonly ThemeDefinition[] = [
       fontBody: JAKARTA,
       fontMono: MONO,
     },
+    lentBorder: '#857A70',
     motion: {
       label: 'Bouncy spring, 340 / 15',
       duration: '740ms',

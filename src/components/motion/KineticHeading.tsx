@@ -104,27 +104,27 @@ interface KineticHeadingProps {
 
 /** A headline that arrives the way the active theme moves: wiped, slammed, decoded, typed. */
 export function KineticHeading({ as, text, className = '' }: KineticHeadingProps) {
-  const { theme } = useTheme();
+  const { theme, effectiveTheme } = useTheme();
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef<HTMLHeadingElement>(null);
   const scrolled = useEntrance(ref, 0.4);
   // The headline of the page is on screen from the start, so it plays as soon as it loads.
   const entrance = as === 'h1' ? 'arrived' : scrolled;
 
-  const mode = theme.motion.heading;
+  const mode = effectiveTheme.motion.heading;
   const style = HEADING_STYLES[mode];
   const Heading = as === 'h1' ? motion.h1 : motion.h2;
   const place = { ...UNIT_IN_PLACE, ...(style.clipped && CLIP_LIFTED) };
   const unitAt = (index: number) => ({
     resting: { ...place, transition: { duration: 0 } },
     concealed: { ...(typeof style.from === 'function' ? style.from(index) : style.from), transition: { duration: 0 } },
-    arrived: { ...place, transition: style.transition ?? theme.motion.revealTransition },
+    arrived: { ...place, transition: style.transition ?? effectiveTheme.motion.revealTransition },
   });
 
   return (
     <Heading
       // Remounting replays the entrance in the new theme's own manner.
-      key={theme.id}
+      key={`${theme.id} ${mode}`}
       ref={ref}
       aria-label={text}
       className={className}

@@ -5,7 +5,6 @@ import {
   useRef,
   useState,
   type FormEvent,
-  type KeyboardEvent,
   type ReactNode,
   type RefObject,
 } from 'react';
@@ -17,6 +16,7 @@ import {
 } from '../../context/StudioSettingsContext';
 import { RangeSlider } from '../controls/RangeSlider';
 import { SegmentedControl } from '../controls/SegmentedControl';
+import { TabList, TabPanel } from '../controls/Tabs';
 import { ToggleSwitch } from '../controls/ToggleSwitch';
 import { ThemeButton } from '../motion/ThemeButton';
 import { ThemeCard } from '../motion/ThemeCard';
@@ -31,53 +31,17 @@ const DENSITY_LABELS: Record<Density, string> = { compact: 'Compact', regular: '
 
 export function AuthControlWidget() {
   const [tab, setTab] = useState<TabId>('signin');
-  const id = useId();
-
-  const onTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    const next = tab === 'signin' ? 'preferences' : 'signin';
-    setTab(next);
-    document.getElementById(`${id}-${next}`)?.focus();
-  };
+  const group = useId();
 
   return (
     <ThemeCard index="B" title="Access panel" note="Stays on this page" className="lg:col-span-5">
-      <div role="tablist" aria-label="Access panel" className="segmented w-full" onKeyDown={onTabKeyDown}>
-        {TABS.map(({ id: tabId, label }) => (
-          <button
-            key={tabId}
-            type="button"
-            role="tab"
-            id={`${id}-${tabId}`}
-            aria-controls={`${id}-${tabId}-panel`}
-            aria-selected={tab === tabId}
-            tabIndex={tab === tabId ? 0 : -1}
-            className="segment"
-            onClick={() => setTab(tabId)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div
-        id={`${id}-signin-panel`}
-        role="tabpanel"
-        aria-labelledby={`${id}-signin`}
-        hidden={tab !== 'signin'}
-        className={tab === 'signin' ? 'flex flex-1 flex-col pt-6' : 'hidden'}
-      >
+      <TabList group={group} label="Access panel" tabs={TABS} value={tab} onChange={setTab} className="w-full" />
+      <TabPanel group={group} id="signin" open={tab === 'signin'} className="flex flex-1 flex-col pt-6">
         <SignInForm />
-      </div>
-      <div
-        id={`${id}-preferences-panel`}
-        role="tabpanel"
-        aria-labelledby={`${id}-preferences`}
-        hidden={tab !== 'preferences'}
-        className={tab === 'preferences' ? 'flex flex-1 flex-col pt-6' : 'hidden'}
-      >
+      </TabPanel>
+      <TabPanel group={group} id="preferences" open={tab === 'preferences'} className="flex flex-1 flex-col pt-6">
         <PreferencesForm />
-      </div>
+      </TabPanel>
     </ThemeCard>
   );
 }

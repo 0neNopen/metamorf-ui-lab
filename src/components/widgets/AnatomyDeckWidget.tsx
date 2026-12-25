@@ -11,8 +11,8 @@ const DRAG_SPEED = 450;
 
 /** A four-card stack about the active theme. Drag, click, arrow keys and buttons all deal cards. */
 export function AnatomyDeckWidget() {
-  const { theme } = useTheme();
-  const { deck, transition } = theme.motion;
+  const { theme, effectiveTheme } = useTheme();
+  const { deck, transition } = effectiveTheme.motion;
   const cards = theme.anatomyCards;
   const [front, setFront] = useState(0);
   /** A drag that ends over the card is followed by a click, which must not deal a second time. */
