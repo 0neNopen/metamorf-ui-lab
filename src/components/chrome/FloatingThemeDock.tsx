@@ -148,11 +148,11 @@ export function FloatingThemeDock({ onOpenPalette }: { onOpenPalette: () => void
           <button
             type="button"
             className="dock-tool"
-            aria-label="Find a theme"
             aria-keyshortcuts="Control+K Meta+K"
             onClick={onOpenPalette}
           >
             <Search {...ICON} />
+            <span className="sr-only">Find a theme</span>
             <span className="kbd max-xl:hidden" aria-hidden="true">
               {MODIFIER_KEY} K
             </span>

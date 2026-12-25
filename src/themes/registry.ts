@@ -1788,14 +1788,14 @@ export const THEMES: readonly ThemeDefinition[] = [
       deck: { x: 0, y: -11, rotate: 0, scale: 0.055 },
     },
     scene: {
-      title: 'Stepped tower with a brass sunburst',
+      title: 'Ziggurat with a brass sunburst',
       material: 'Obsidian and brass, metalness 0.65',
       lights: [
         { kind: 'ambient', color: '#F3EBD8', intensity: 0.5 },
         { kind: 'directional', color: '#F3EBD8', intensity: 3.2, position: [3.6, 4, 4.6] },
         { kind: 'directional', color: '#F3EBD8', intensity: 3, position: [-5, 3, -2] },
       ],
-      camera: { distance: 7.6, height: 1.4 },
+      camera: { distance: 8.3, height: 1.5 },
       pose: { x: 0, y: 0.34 },
       idle: { mode: 'sway', speed: 0.24, amplitude: 0.3 },
       parallax: 0.32,

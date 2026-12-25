@@ -2215,6 +2215,7 @@
   --frame-color-hover: var(--text-primary);
   --head-bg: var(--bg-surface-alt);
 
+  --tag-bg: var(--bg-canvas);
   --tag-frame: 1px solid var(--accent-ink);
   --tag-ink: var(--accent-ink);
   --tag-radius: 999px;

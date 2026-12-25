@@ -14,7 +14,7 @@ const STAGES = [
   { width: 0.6, height: 0.44 },
 ].map((stage, index, all) => ({
   ...stage,
-  floor: -1.62 + all.slice(0, index).reduce((sum, { height }) => sum + height, 0),
+  floor: -1.46 + all.slice(0, index).reduce((sum, { height }) => sum + height, 0),
 }));
 const SUMMIT = STAGES[STAGES.length - 1].floor + STAGES[STAGES.length - 1].height;
 

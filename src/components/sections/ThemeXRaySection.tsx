@@ -65,10 +65,10 @@ export function ThemeXRaySection() {
 
       <div className="xray-tools mt-10 md:mt-14">
         <ThemeSelect label="A, left side" value={left.id} onChange={chooseLeft} />
-        <ThemeButton variant="secondary" className="xray-swap" aria-label="Swap A and B" onClick={swap}>
-          <span className="flex items-center gap-2 max-sm:hidden">
-            Swap A
-            <ArrowLeftRight size={16} strokeWidth={2.5} aria-hidden="true" />B
+        <ThemeButton variant="secondary" className="xray-swap" onClick={swap}>
+          <span className="flex items-center gap-2 max-sm:sr-only">
+            Swap A <span className="sr-only">and</span>
+            <ArrowLeftRight size={16} strokeWidth={2.5} aria-hidden="true" /> B
           </span>
           <ArrowUpDown size={18} strokeWidth={2.25} aria-hidden="true" className="sm:hidden" />
         </ThemeButton>

@@ -151,8 +151,9 @@ function BlueprintGrid() {
         </pattern>
       </defs>
       <g stroke="none">
-        <Tile id={`${id}-minor`} opacity={0.09} />
-        <Tile id={`${id}-major`} opacity={0.16} />
+        {/* Every fourth line gets both. Together they stay dark enough for text that crosses them. */}
+        <Tile id={`${id}-minor`} opacity={0.08} />
+        <Tile id={`${id}-major`} opacity={0.11} />
       </g>
     </svg>
   );
