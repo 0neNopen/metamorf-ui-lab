@@ -52,7 +52,7 @@ export function ThemeXRaySection() {
 
   return (
     <section id="xray" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
-      <div data-scroll-anchor className="rule-t grid items-end gap-x-10 gap-y-4 pt-10 md:pt-14 lg:grid-cols-12">
+      <div data-scroll-anchor className="reading-pane rule-t grid items-end gap-x-10 gap-y-4 pt-10 md:pt-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="meta text-ink">03 / Theme X-Ray</p>
           <KineticHeading as="h2" text="One panel, two themes" className="title-lg mt-4" />
@@ -63,7 +63,7 @@ export function ThemeXRaySection() {
         </p>
       </div>
 
-      <div className="xray-tools mt-10 md:mt-14">
+      <div className="reading-pane xray-tools mt-10 md:mt-14">
         <ThemeSelect label="A, left side" value={left.id} onChange={chooseLeft} />
         <ThemeButton variant="secondary" className="xray-swap" onClick={swap}>
           <span className="flex items-center gap-2 max-sm:sr-only">
@@ -104,7 +104,7 @@ export function ThemeXRaySection() {
         />
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
+      <div className="reading-pane mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
         <div className="w-full max-w-md">
           <ToggleSwitch
             label="Side A follows the page"

@@ -14,15 +14,17 @@ interface ThemeSelectProps {
 /** A native select over the whole collection by category, which brings type-ahead and the phone's own picker. */
 export function ThemeSelect({ label, value, onChange }: ThemeSelectProps) {
   const id = useId();
+  const selected = getTheme(value);
   return (
     <div className="min-w-0">
       <label htmlFor={id} className="meta mb-1.5 block">
         {label}
       </label>
       <div className="field-box relative ps-3.5">
-        <SwatchDots colors={getTheme(value).swatches} />
+        <SwatchDots colors={selected.swatches} />
         <select
           id={id}
+          title={selected.name}
           className="field-input select-input"
           value={value}
           onChange={({ currentTarget }) => {

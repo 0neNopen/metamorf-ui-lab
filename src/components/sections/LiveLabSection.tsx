@@ -8,7 +8,7 @@ import { MetricsWidget } from '../widgets/MetricsWidget';
 export function LiveLabSection() {
   return (
     <section id="lab" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-      <div data-scroll-anchor className="mb-10 grid items-end gap-x-10 gap-y-4 md:mb-14 lg:grid-cols-12">
+      <div data-scroll-anchor className="reading-pane mb-10 grid items-end gap-x-10 gap-y-4 md:mb-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="meta text-ink">02 / Live Lab</p>
           <KineticHeading as="h2" text="Live component anatomy" className="title-lg mt-4" />
