@@ -64,7 +64,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
           aria-label="Search themes by name, category, era or trait"
           autoComplete="off"
           spellCheck={false}
-          placeholder="Name, category, era or trait"
+          placeholder="Name, era or category"
           className="field-input h-14 px-0"
           value={query}
           onChange={(event) => {
