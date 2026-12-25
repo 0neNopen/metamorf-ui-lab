@@ -2069,7 +2069,7 @@
   --tag-bg: var(--action-bg);
   --tag-ink: var(--action-ink);
   --tag-radius: 999px;
-  --tag-pad: 0.1rem 0.25rem;
+  --tag-pad: 0px;
 
   --well-frame: 2px solid var(--border-color);
 
@@ -2749,6 +2749,7 @@
       padding: 0.1rem 0.6rem;
       width: fit-content;
       max-width: calc(100% - 1.5rem);
+      align-self: start;
       background: var(--bg-canvas);
     }
 
@@ -2864,9 +2865,11 @@
   /* bauhaus: the index sits in a true circle, whatever the letter */
   @scope ([data-theme='bauhaus']:not([data-surface]), [data-surface='bauhaus']) to ([data-theme]) {
     :scope .index-tag {
-      display: grid;
+      display: inline-grid;
       place-items: center;
-      aspect-ratio: 1;
+      width: 1.625rem;
+      height: 1.625rem;
+      line-height: 1;
     }
 
     :scope .bar-edge {

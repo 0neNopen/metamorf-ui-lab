@@ -588,6 +588,19 @@
     opacity: 1;
   }
 
+  .select-input {
+    padding-inline: 0.875rem 2.75rem;
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  /* The open list is drawn by the browser, on a pane that cannot be translucent. */
+  .select-input :is(option, optgroup) {
+    background: color-mix(in srgb, var(--bg-surface), var(--bg-canvas) 55%);
+    color: var(--text-primary);
+  }
+
   .field[data-state='error'] .field-box {
     box-shadow: inset 0 0 0 2px var(--state-error);
   }
@@ -667,6 +680,259 @@
 
   .tooltip .meta {
     color: var(--tip-soft);
+  }
+
+  /* ------------------------------------------- Badge, gauge and notice */
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding-inline: 0.7rem;
+    background: var(--tonal);
+    color: var(--tonal-ink);
+    border: var(--segment-frame);
+    border-radius: min(var(--segment-radius), 999px);
+    font-family: var(--meta-font);
+    font-size: var(--meta-size);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: var(--meta-tracking);
+    text-transform: var(--meta-case);
+    white-space: nowrap;
+  }
+
+  .gauge {
+    position: relative;
+    height: 0.875rem;
+    background: var(--meter-off);
+    border: var(--bar-stroke) solid var(--border-color);
+    border-radius: min(var(--bar-radius), 0.5rem);
+  }
+
+  .gauge-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(var(--v) * 100%);
+    background: var(--bar-bg);
+    border-radius: inherit;
+    transition: width var(--motion-duration-long) var(--motion-ease);
+  }
+
+  .gauge-limit {
+    position: absolute;
+    inset-block: -0.3rem;
+    left: calc(var(--v) * 100%);
+    width: 2px;
+    background: var(--text-primary);
+  }
+
+  .notice {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .notice[data-state='error'] > svg {
+    color: var(--state-error);
+  }
+
+  .notice[data-state='valid'] > svg {
+    color: var(--state-valid);
+  }
+
+  /* ----------------------------------------------------------- Theme X-Ray */
+
+  .xray-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.875rem 1rem;
+  }
+
+  /* Stacked selects share one button at their side. */
+  .xray-swap {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    min-height: 3rem;
+  }
+
+  @media (min-width: 40rem) {
+    .xray-tools {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .xray-swap {
+      grid-row: auto;
+      grid-column: auto;
+      align-self: end;
+    }
+  }
+
+  .xray {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    margin-block-start: 1.25rem;
+    overflow: clip;
+    border: max(1px, var(--border-width)) solid var(--outline);
+    border-radius: var(--radius-card);
+    user-select: none;
+  }
+
+  /* Both layers fill one cell, so they are the same size whatever they hold. */
+  .xray-layer {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-area: 1 / 1;
+    justify-items: center;
+    min-width: 0;
+    padding: 4.25rem 1rem 5rem;
+  }
+
+  .xray-layer,
+  .xray-divider {
+    transition: 220ms cubic-bezier(0.2, 0, 0, 1);
+    transition-property: clip-path, left;
+  }
+
+  .xray[data-dragging='true'] :is(.xray-layer, .xray-divider) {
+    transition: none;
+  }
+
+  .xray-label {
+    position: absolute;
+    top: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: calc(50% - 1.5rem);
+  }
+
+  .xray-label[data-side='A'] {
+    left: 1.25rem;
+  }
+
+  .xray-label[data-side='B'] {
+    right: 1.25rem;
+    flex-direction: row-reverse;
+    text-align: end;
+  }
+
+  .xray-label[data-side='B'] .xray-swatches {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (min-width: 80rem) {
+    .xray-layer {
+      padding-block: 3.5rem 5rem;
+    }
+
+    .xray-label {
+      top: 3.5rem;
+      align-items: baseline;
+      width: 14.5rem;
+      max-width: none;
+    }
+
+    .xray-label[data-side='A'] {
+      left: 1.75rem;
+    }
+
+    .xray-label[data-side='B'] {
+      right: 1.75rem;
+    }
+  }
+
+  /* Padding is the one thing the two copies do not take from their theme. */
+  .specimen {
+    --card-pad: 1.5rem;
+
+    width: min(100%, 38rem);
+  }
+
+  .specimen .surface {
+    display: grid;
+    grid-template-rows: 3.5rem minmax(0, 1fr);
+  }
+
+  .specimen .surface-head {
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+
+  .specimen .surface-body {
+    padding-block-start: 1rem;
+  }
+
+  .specimen-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .specimen-title {
+    display: flex;
+    align-items: center;
+    height: 4rem;
+    font-family: var(--font-display);
+    font-size: calc(clamp(1.625rem, 5vw, 2.875rem) * var(--title-scale));
+    font-weight: var(--display-weight);
+    line-height: 1;
+    letter-spacing: var(--title-tracking);
+    text-transform: var(--display-case);
+    white-space: nowrap;
+  }
+
+  /* Ink and white, never a token: it has to stand out against any two themes at once. */
+  .xray-divider {
+    position: absolute;
+    inset-block: 0;
+    z-index: 60;
+    width: 18px;
+    margin-inline-start: -9px;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  .xray-divider::before {
+    position: absolute;
+    inset-block: 0;
+    left: 8px;
+    width: 2px;
+    background: #111111;
+    box-shadow: 0 0 0 1px #FFFFFF;
+    content: '';
+  }
+
+  .xray-handle {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: min(var(--radius-button), 50%);
+    box-shadow: 0 0 0 2px #FFFFFF;
+    translate: -50% 0;
+  }
+
+  .xray-divider:focus-visible {
+    outline: none;
+  }
+
+  .xray-divider:focus-visible .xray-handle {
+    outline: 3px solid #111111;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 9px #FFFFFF;
   }
 
   /* ------------------------------------------------------------ Card stack */
