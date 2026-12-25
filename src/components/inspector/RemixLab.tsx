@@ -30,14 +30,15 @@ function centreOf(element: Element): RippleOrigin {
 /** Mixes a theme out of the parts of others. Each choice redraws the whole page at once. */
 export function RemixLab() {
   const { theme, effectiveTheme, remix, setRemixAxis, resetRemix } = useTheme();
+  const look = describeLook(theme, remix);
 
   return (
     <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
-      <div data-scroll-anchor className="grid min-w-0 grid-cols-1 content-start gap-5 sm:grid-cols-2 lg:col-span-8">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-5 sm:grid-cols-2 lg:col-span-8">
         {AXES.map(({ axis, title, Sample }) => {
           const source = remix?.[axis] ?? theme.id;
           return (
-            <section key={axis} aria-label={title} className="surface">
+            <section key={axis} data-scroll-anchor aria-label={title} className="surface">
               <div className="surface-body gap-4">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="title">{title}</h3>
@@ -80,11 +81,12 @@ export function RemixLab() {
         </p>
 
         <h3 className="title mt-10">This mix</h3>
-        <p className="mt-2">{describeLook(theme, remix)}.</p>
+        <p className="mt-2">{look}.</p>
         <CopyButton
           className="mt-5"
           icon={Link2}
           text={() => window.location.href}
+          subject={look}
           label="Copy share link"
           copied="Link copied"
           failed="Copy it from the address bar"

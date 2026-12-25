@@ -49,7 +49,7 @@ export function StudioFooter() {
           <h2 className="title">The collection</h2>
           <div className="mt-5 grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
             {THEME_GROUPS.map(({ category, themes }) => (
-              <section key={category} aria-label={`${category} themes`}>
+              <section key={category} data-scroll-anchor aria-label={`${category} themes`}>
                 <h3 className="rule-b meta pb-2 text-ink">{category}</h3>
                 <ul className="mt-1.5">
                   {themes.map((theme) => (
