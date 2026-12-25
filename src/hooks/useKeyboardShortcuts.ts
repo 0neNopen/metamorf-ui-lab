@@ -6,9 +6,16 @@ interface ShortcutHandlers {
   onTogglePalette: () => void;
   onRandomize: () => void;
   onSelectTheme: (id: ThemeId) => void;
+  onStepTheme: (step: 1 | -1) => void;
 }
 
-const THEME_BY_KEY = new Map(THEMES.map((theme) => [theme.shortcutKey, theme.id]));
+const THEME_BY_KEY = new Map(
+  THEMES.flatMap(({ shortcutKey, id }) => (shortcutKey === null ? [] : [[shortcutKey, id] as const])),
+);
+const STEP_BY_KEY = new Map<string, 1 | -1>([
+  ['[', -1],
+  [']', 1],
+]);
 const NON_TEXT_INPUTS = new Set(['button', 'checkbox', 'color', 'radio', 'range', 'reset', 'submit']);
 
 function acceptsText(target: EventTarget | null): boolean {
@@ -18,7 +25,7 @@ function acceptsText(target: EventTarget | null): boolean {
   return target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement;
 }
 
-/** Ctrl+K or Cmd+K for the palette, 1 to 8 for a theme, R for a random one. */
+/** Ctrl+K or Cmd+K for the palette, 1 to 8 for a theme, [ and ] for its neighbours, R for a random one. */
 export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing || event.repeat) return;
@@ -30,7 +37,10 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
       return;
     }
 
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // Many keyboards type brackets with AltGr or Option, which report as Ctrl and Alt.
+    const step = STEP_BY_KEY.get(key);
+    const composed = step !== undefined && event.altKey && !event.metaKey;
+    if ((event.ctrlKey || event.metaKey || event.altKey) && !composed) return;
     if (acceptsText(event.target) || document.querySelector('dialog[open]')) return;
 
     const blurDockFocus = () => {
@@ -43,6 +53,9 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
     if (themeId) {
       blurDockFocus();
       handlers.onSelectTheme(themeId);
+    } else if (step !== undefined) {
+      blurDockFocus();
+      handlers.onStepTheme(step);
     } else if (key === 'r') {
       blurDockFocus();
       handlers.onRandomize();

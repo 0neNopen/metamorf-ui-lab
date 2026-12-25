@@ -15,7 +15,7 @@ import { useLenisScroll } from './hooks/useLenisScroll';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 
 export function App() {
-  const { setTheme, randomizeTheme } = useTheme();
+  const { setTheme, randomizeTheme, stepTheme } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const scroll = useLenisScroll(reducedMotion);
@@ -24,6 +24,7 @@ export function App() {
     onTogglePalette: () => setPaletteOpen((open) => !open),
     onRandomize: () => randomizeTheme(),
     onSelectTheme: (id) => setTheme(id),
+    onStepTheme: stepTheme,
   });
 
   return (
@@ -40,7 +41,7 @@ export function App() {
         <TokenInspector />
         <StudioFooter />
       </main>
-      <FloatingThemeDock />
+      <FloatingThemeDock onOpenPalette={() => setPaletteOpen(true)} />
       <MobileThemeSheet />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </MotionConfig>

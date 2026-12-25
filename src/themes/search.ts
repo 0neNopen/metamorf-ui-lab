@@ -1,5 +1,5 @@
-import { THEMES } from './registry';
-import type { ThemeDefinition } from './types';
+import { THEME_GROUPS, THEMES } from './registry';
+import type { ThemeCategory, ThemeDefinition } from './types';
 
 export interface ThemeMatch {
   theme: ThemeDefinition;
@@ -43,6 +43,7 @@ function matchTheme(theme: ThemeDefinition, terms: readonly string[]): ThemeMatc
     [theme.name, 3],
     [theme.shortName, 3],
     [theme.id, 2],
+    [theme.category, 2],
     [theme.era, 2],
     [theme.surfaceParadigm, 1.5],
     [theme.motionPersonality, 1.5],
@@ -68,11 +69,33 @@ function matchTheme(theme: ThemeDefinition, terms: readonly string[]): ThemeMatc
   return { theme, score: total, matched };
 }
 
-/** Fuzzy search over name, era and visual traits. Every word in the query has to match something. */
+/** Fuzzy search over name, category, era and visual traits. Every word in the query has to match something. */
 export function searchThemes(query: string): ThemeMatch[] {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return THEMES.map((theme) => ({ theme, score: 0, matched: null }));
   return THEMES.map((theme) => matchTheme(theme, terms))
     .filter((match) => match !== null)
     .sort((a, b) => b.score - a.score);
+}
+
+export interface ThemeMatchGroup {
+  category: ThemeCategory;
+  matches: ThemeMatch[];
+}
+
+/** The same search by category. The category holding the best match leads, so the first row is the best answer. */
+export function searchByCategory(query: string): ThemeMatchGroup[] {
+  const found = searchThemes(query);
+  return THEME_GROUPS.map(({ category }) => ({
+    category,
+    matches: found.filter(({ theme }) => theme.category === category),
+  }))
+    .filter(({ matches }) => matches.length > 0)
+    .sort((a, b) => b.matches[0].score - a.matches[0].score);
+}
+
+/** The line under a theme's name: what the search hit, or its era when the row already shows that. */
+export function describeMatch({ theme, matched }: ThemeMatch): string {
+  const evident = matched === null || matched === theme.name || matched === theme.category;
+  return evident ? theme.era : `Matches “${matched}”`;
 }

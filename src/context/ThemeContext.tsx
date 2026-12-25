@@ -13,7 +13,7 @@ import { flushSync } from 'react-dom';
 import { holdScrollAnchor } from '../hooks/useLenisScroll';
 import { prefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { findTokenDrift } from '../themes/css';
-import { DEFAULT_THEME_ID, getTheme, isThemeId, THEMES } from '../themes/registry';
+import { DEFAULT_THEME_ID, getTheme, isThemeId, neighbourOf, THEMES } from '../themes/registry';
 import type { ThemeDefinition, ThemeId } from '../themes/types';
 
 /** Also read by the pre-paint script in index.html. */
@@ -30,6 +30,8 @@ interface ThemeContextValue {
   /** Without an origin the ripple starts at the viewport centre. */
   setTheme: (id: ThemeId, origin?: RippleOrigin) => void;
   randomizeTheme: (origin?: RippleOrigin) => void;
+  /** One theme along in registry order, wrapping at both ends. */
+  stepTheme: (step: 1 | -1) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -163,6 +165,9 @@ export function ThemeProvider({ initialThemeId, children }: { initialThemeId: Th
     [setTheme],
   );
 
+  // Steps from the last request, so quick presses during a ripple are all counted.
+  const stepTheme = useCallback((step: 1 | -1) => setTheme(neighbourOf(requestedRef.current, step)), [setTheme]);
+
   useEffect(() => {
     const onPopState = () => {
       const id = readUrlTheme();
@@ -175,8 +180,8 @@ export function ThemeProvider({ initialThemeId, children }: { initialThemeId: Th
   useEffect(warmFonts, []);
 
   const value = useMemo(
-    () => ({ theme: getTheme(themeId), setTheme, randomizeTheme }),
-    [themeId, setTheme, randomizeTheme],
+    () => ({ theme: getTheme(themeId), setTheme, randomizeTheme, stepTheme }),
+    [themeId, setTheme, randomizeTheme, stepTheme],
   );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;

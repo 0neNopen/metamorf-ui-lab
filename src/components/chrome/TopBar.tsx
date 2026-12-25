@@ -1,9 +1,8 @@
 import { Search, Shuffle, SwatchBook } from 'lucide-react';
 import { originOf, useTheme } from '../../context/ThemeContext';
+import { MODIFIER_KEY } from '../../lib/platform';
 import { SwatchDots } from '../controls/SwatchDots';
 import { ThemeButton, ThemeLink } from '../motion/ThemeButton';
-
-const MODIFIER = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl';
 
 const ICON = { size: 18, strokeWidth: 2.25, 'aria-hidden': true } as const;
 
@@ -77,7 +76,7 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           >
             Find
             <span className="kbd" aria-hidden="true">
-              {MODIFIER} K
+              {MODIFIER_KEY} K
             </span>
           </ThemeButton>
         </nav>
