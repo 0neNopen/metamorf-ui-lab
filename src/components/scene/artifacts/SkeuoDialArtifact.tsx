@@ -1,8 +1,7 @@
-import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useRef } from 'react';
 import { Color, ExtrudeGeometry, LatheGeometry, Matrix4, Shape, Vector2, type Group, type InstancedMesh } from 'three';
 import { roundedRect, slab } from '../shapes';
-import { approach, MAX_DELTA, Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { approach, Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const PLATE = slab(roundedRect(2.8, 2.8, 0.3, 5), { depth: 0.3, bevel: 0.05, bevelSegments: 1 });
 
@@ -42,7 +41,6 @@ const stopAt = (time: number) => {
 };
 
 export function SkeuoDialArtifact({ tokens }: ArtifactProps) {
-  const { still } = useStage();
   const dialRef = useRef<Group>(null);
   const studsRef = useRef<InstancedMesh>(null);
   const shownRef = useRef(-1);
@@ -64,11 +62,11 @@ export function SkeuoDialArtifact({ tokens }: ArtifactProps) {
     shownRef.current = RESTING_STOP;
   }, [lit, unlit]);
 
-  useFrame(({ clock }, frameDelta) => {
+  useMovingParts((time, delta) => {
     const dial = dialRef.current;
-    if (!dial || still) return;
-    const stop = stopAt(clock.elapsedTime);
-    dial.rotation.z = approach(dial.rotation.z, angleOf(stop), 18, Math.min(frameDelta, MAX_DELTA));
+    if (!dial) return;
+    const stop = stopAt(time);
+    dial.rotation.z = approach(dial.rotation.z, angleOf(stop), 18, delta);
     if (studsRef.current && shownRef.current !== stop) {
       paintStuds(studsRef.current, stop, lit, unlit);
       shownRef.current = stop;

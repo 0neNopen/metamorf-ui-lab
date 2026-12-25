@@ -1,9 +1,8 @@
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
 import type { ThemeTokens } from '../../../themes/types';
 import { roundedRect, slab } from '../shapes';
-import { Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const THICKNESS = 0.32;
 
@@ -27,13 +26,11 @@ const levelOf = (index: number, time: number) =>
   -0.72 + index * (THICKNESS + 0.1 + (0.5 - Math.cos(time * 0.8 - index * 0.5) * 0.5) * 0.16);
 
 export function MaterialStackArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const stackRef = useRef<Group>(null);
 
-  useFrame(({ clock }) => {
-    if (still) return;
+  useMovingParts((time) => {
     stackRef.current?.children.forEach((layer, index) => {
-      layer.position.y = levelOf(index, clock.elapsedTime * speed);
+      layer.position.y = levelOf(index, time);
     });
   });
 

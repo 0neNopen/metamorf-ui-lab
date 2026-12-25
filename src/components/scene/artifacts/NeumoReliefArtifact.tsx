@@ -1,8 +1,7 @@
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { LatheGeometry, Vector2, type Group } from 'three';
 import { circle, roundedRect, slab } from '../shapes';
-import { Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const CHANNEL = { outer: 1.06, inner: 0.76, depth: 0.16 };
 
@@ -29,11 +28,10 @@ const TRACK = (CHANNEL.outer + CHANNEL.inner) / 2;
 
 /** One slab, one material. All that separates the parts is how each of them meets the light. */
 export function NeumoReliefArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const beadRef = useRef<Group>(null);
 
-  useFrame(({ clock }) => {
-    if (beadRef.current && !still) beadRef.current.rotation.z = -0.8 - clock.elapsedTime * 0.42 * speed;
+  useMovingParts((time) => {
+    if (beadRef.current) beadRef.current.rotation.z = -0.8 - time * 0.42;
   });
 
   const stone = <meshStandardMaterial color={tokens.bgSurface} roughness={0.95} />;

@@ -1,7 +1,6 @@
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Mesh } from 'three';
-import { Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 /** The third primary. It is the shadow ink of the theme, so it has no palette token of its own. */
 const YELLOW = '#E0A800';
@@ -21,11 +20,10 @@ const quarterTurns = (time: number) => {
 
 /** Kandinsky's three shapes in their three colours, on a black plinth with one step. */
 export function BauhausTriadArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const cubeRef = useRef<Mesh>(null);
 
-  useFrame(({ clock }) => {
-    if (cubeRef.current && !still) cubeRef.current.rotation.y = 0.2 + quarterTurns(clock.elapsedTime * speed);
+  useMovingParts((time) => {
+    if (cubeRef.current) cubeRef.current.rotation.y = 0.2 + quarterTurns(time);
   });
 
   return (

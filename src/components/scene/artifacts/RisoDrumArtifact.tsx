@@ -1,9 +1,8 @@
 import { Edges } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { DoubleSide, type Group } from 'three';
 import { HalftoneMaterial } from '../halftone';
-import { MAX_DELTA, Pivot, useStage, type ArtifactProps } from '../stage';
+import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const DRUM = { radius: 0.76, length: 1.9, sides: 14 };
 const ROLLER = { radius: 0.3, length: 2.1, sides: 10 };
@@ -40,19 +39,16 @@ function Mark({ ink }: { ink: string }) {
 }
 
 export function RisoDrumArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const drumRef = useRef<Group>(null);
   const rollerRef = useRef<Group>(null);
   const plateRef = useRef<Group>(null);
 
-  useFrame(({ clock }, frameDelta) => {
-    if (still) return;
-    const delta = Math.min(frameDelta, MAX_DELTA) * speed;
+  useMovingParts((time, delta) => {
     // The sheet runs between them, so they turn against each other at the same surface speed.
     if (drumRef.current) drumRef.current.rotation.y += delta * 0.6;
     if (rollerRef.current) rollerRef.current.rotation.y -= (delta * 0.6 * DRUM.radius) / ROLLER.radius;
     if (plateRef.current) {
-      const [x, y] = REGISTER[Math.floor((clock.elapsedTime * speed) / CHECK) % REGISTER.length];
+      const [x, y] = REGISTER[Math.floor(time / CHECK) % REGISTER.length];
       plateRef.current.position.set(x, y, -0.01);
     }
   });

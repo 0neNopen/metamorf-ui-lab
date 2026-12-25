@@ -1,18 +1,16 @@
-import { useFrame } from '@react-three/fiber';
 import { useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
-import { Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const ROUGHNESS = 0.88;
 
 /** Slow squash and stretch that keeps the volume constant, as if the piece were still soft. */
 function Breathing({ phase, position, children }: { phase: number; position: [number, number, number]; children: ReactNode }) {
-  const { still } = useStage();
   const ref = useRef<Group>(null);
 
-  useFrame(({ clock }) => {
-    if (!ref.current || still) return;
-    const stretch = 1 + Math.sin(clock.elapsedTime * 1.4 + phase) * 0.028;
+  useMovingParts((time) => {
+    if (!ref.current) return;
+    const stretch = 1 + Math.sin(time * 1.4 + phase) * 0.028;
     ref.current.scale.set(1 / Math.sqrt(stretch), stretch, 1 / Math.sqrt(stretch));
   });
 
