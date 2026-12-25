@@ -1,0 +1,140 @@
+import type { ReactNode } from 'react';
+import { useStudioSettings } from '../../context/StudioSettingsContext';
+import { useTheme } from '../../context/ThemeContext';
+import type { BackdropPattern } from '../../themes/types';
+
+/** Fills the viewport with a named SVG pattern. */
+function Tile({ id, opacity }: { id: string; opacity: number }) {
+  return <rect width="100%" height="100%" fill={`url(#${id})`} opacity={opacity} />;
+}
+
+/** Column rules on the same container as the page, so cards and lines share their edges. */
+function SwissGrid() {
+  return (
+    <div className="mx-auto h-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <svg width="100%" height="100%" className="overflow-visible" stroke="var(--text-primary)">
+        <defs>
+          <pattern id="swiss-columns-12" width={1 / 12} height="1">
+            <line x1="0.5" x2="0.5" y1="0" y2="4000" />
+          </pattern>
+          <pattern id="swiss-columns-4" width={1 / 4} height="1">
+            <line x1="0.5" x2="0.5" y1="0" y2="4000" />
+          </pattern>
+        </defs>
+        <g opacity="0.09" stroke="none">
+          <rect className="max-lg:hidden" width="100%" height="100%" fill="url(#swiss-columns-12)" />
+          <rect className="lg:hidden" width="100%" height="100%" fill="url(#swiss-columns-4)" />
+        </g>
+        <line x1="100%" x2="100%" y1="0" y2="100%" opacity="0.09" />
+      </svg>
+    </div>
+  );
+}
+
+/** Hard-edged stone slabs behind the panes. Blur needs something with edges to bend. */
+function OpticalGrid() {
+  return (
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="optical-lines" width="72" height="72" patternUnits="userSpaceOnUse">
+          <path d="M72 0.5H0.5V72" fill="none" stroke="var(--text-primary)" />
+        </pattern>
+      </defs>
+      <g fill="var(--text-primary)">
+        <circle cx="86%" cy="26%" r="17rem" opacity="0.055" />
+        <rect x="-2%" y="56%" width="44%" height="15rem" opacity="0.06" />
+        <rect x="46%" y="0" width="1.5rem" height="100%" opacity="0.08" />
+        <circle cx="12%" cy="18%" r="7rem" opacity="0.07" />
+        <rect x="62%" y="74%" width="30%" height="5rem" opacity="0.09" />
+      </g>
+      <Tile id="optical-lines" opacity={0.07} />
+    </svg>
+  );
+}
+
+function CyberCrosshair() {
+  return (
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="cyber-cross" width="96" height="96" patternUnits="userSpaceOnUse">
+          <path d="M48.5 43V54M43 48.5H54" stroke="var(--text-primary)" fill="none" />
+          <path
+            d="M0 0h1v1H0zM24 0h1v1h-1zM48 0h1v1h-1zM72 0h1v1h-1zM0 24h1v1H0zM0 48h1v1H0zM0 72h1v1H0zM24 24h1v1h-1zM72 24h1v1h-1zM24 72h1v1h-1zM72 72h1v1h-1z"
+            fill="var(--text-primary)"
+          />
+        </pattern>
+      </defs>
+      <Tile id="cyber-cross" opacity={0.12} />
+    </svg>
+  );
+}
+
+function PixelDots() {
+  return (
+    <svg width="100%" height="100%" shapeRendering="crispEdges">
+      <defs>
+        <pattern id="pixel-tile" width="24" height="24" patternUnits="userSpaceOnUse">
+          <rect width="3" height="3" fill="var(--bg-surface-alt)" />
+          <rect x="12" y="12" width="3" height="3" fill="var(--bg-surface)" />
+        </pattern>
+      </defs>
+      <Tile id="pixel-tile" opacity={1} />
+    </svg>
+  );
+}
+
+function PaperGrain() {
+  return (
+    <svg width="100%" height="100%">
+      <defs>
+        <filter id="paper-noise" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+          {/* Monochrome: drop the noise colour and keep it only as black ink of varying density. */}
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.9 0 0 0 -0.45" />
+        </filter>
+        <pattern id="paper-tile" width="320" height="320" patternUnits="userSpaceOnUse">
+          <rect width="320" height="320" filter="url(#paper-noise)" />
+        </pattern>
+      </defs>
+      <Tile id="paper-tile" opacity={0.03} />
+    </svg>
+  );
+}
+
+function CrtScanlines() {
+  return (
+    <svg width="100%" height="100%" shapeRendering="crispEdges">
+      <defs>
+        <pattern id="crt-lines" width="8" height="3" patternUnits="userSpaceOnUse">
+          <rect width="8" height="1" fill="var(--text-primary)" />
+        </pattern>
+      </defs>
+      <Tile id="crt-lines" opacity={0.05} />
+    </svg>
+  );
+}
+
+const PATTERNS: Record<BackdropPattern, { render: () => ReactNode; overlay?: boolean }> = {
+  none: { render: () => null },
+  'swiss-grid': { render: SwissGrid },
+  'optical-grid': { render: OpticalGrid },
+  'cyber-crosshair': { render: CyberCrosshair },
+  'pixel-dots': { render: PixelDots },
+  'paper-grain': { render: PaperGrain },
+  // Scanlines belong to the glass in front of the picture, so they sit over the content.
+  'crt-scanlines': { render: CrtScanlines, overlay: true },
+};
+
+/** Architectural texture behind the page, drawn only with inline SVG patterns. */
+export function AmbientBackdrop() {
+  const { theme } = useTheme();
+  const { settings } = useStudioSettings();
+  const { render: Pattern, overlay } = PATTERNS[theme.backdropPattern];
+  if (!settings.texture) return null;
+
+  return (
+    <div aria-hidden="true" className={`pointer-events-none fixed inset-0 ${overlay ? 'z-50' : '-z-10'}`}>
+      <Pattern />
+    </div>
+  );
+}

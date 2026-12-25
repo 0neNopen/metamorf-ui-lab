@@ -1,0 +1,48 @@
+import { MotionConfig } from 'motion/react';
+import { useState } from 'react';
+import { AmbientBackdrop } from './components/chrome/AmbientBackdrop';
+import { CommandPalette } from './components/chrome/CommandPalette';
+import { FloatingThemeDock } from './components/chrome/FloatingThemeDock';
+import { MobileThemeSheet } from './components/chrome/MobileThemeSheet';
+import { TopBar } from './components/chrome/TopBar';
+import { HeroStage } from './components/sections/HeroStage';
+import { LiveLabSection } from './components/sections/LiveLabSection';
+import { StudioFooter } from './components/sections/StudioFooter';
+import { TokenInspector } from './components/sections/TokenInspector';
+import { useTheme } from './context/ThemeContext';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { useLenisScroll } from './hooks/useLenisScroll';
+import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
+
+export function App() {
+  const { setTheme, randomizeTheme } = useTheme();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const scroll = useLenisScroll(reducedMotion);
+
+  useKeyboardShortcuts({
+    onTogglePalette: () => setPaletteOpen((open) => !open),
+    onRandomize: () => randomizeTheme(),
+    onSelectTheme: (id) => setTheme(id),
+  });
+
+  return (
+    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
+      <a href="#lab" className="skip-link">
+        Skip to the lab
+      </a>
+      <AmbientBackdrop />
+      <TopBar onOpenPalette={() => setPaletteOpen(true)} />
+      {/* The bottom padding keeps the floating dock clear of the last line of the footer. */}
+      <main className="overflow-x-clip pb-32">
+        <HeroStage scroll={scroll} />
+        <LiveLabSection />
+        <TokenInspector />
+        <StudioFooter />
+      </main>
+      <FloatingThemeDock />
+      <MobileThemeSheet />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    </MotionConfig>
+  );
+}

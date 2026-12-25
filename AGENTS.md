@@ -9,7 +9,8 @@ Welcome to **Metamorf UI Lab**. Before making any changes or scaffolding code, y
 5. [`REVIEW_CHECKLIST.md`](./REVIEW_CHECKLIST.md) — The strict audit checklist that an independent senior reviewer will grade your output against.
 
 ## Non-Negotiable Rules
-- **NEVER overwrite or delete** the documentation files (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `SKILL.md`, `REVIEW_CHECKLIST.md`, `AGENTS.md`, `HANDOFF_PROMPT.md`) when initializing Vite.
+- **GIT GOVERNANCE (STRICT):** Execution agents MUST ALWAYS work on a dedicated feature branch (e.g., `feat/phase-2-lab`). **NEVER commit directly to `main`, NEVER merge into `main`, and NEVER run `git push` to `main` or `origin`.** All merges, releases, and pushes to `main` are exclusively handled by the reviewing agent (Antigravity) after passing audit.
+- **NEVER overwrite or delete** the documentation files (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `SKILL.md`, `REVIEW_CHECKLIST.md`, `AGENTS.md`, `HANDOFF_PROMPT.md`, or `PHASE2_*.md`).
 - **ZERO CSS color gradients** (`linear-gradient`, `radial-gradient`, `conic-gradient`, `bg-gradient-*`, `bg-clip-text`) anywhere in the codebase.
 - **ZERO neon outline glows** or colored blurred shadows.
-- **TypeScript strict mode**, clean build (`npx tsc --noEmit && npm run build`), and verified responsiveness on both Desktop (`1440px`) and Mobile (`375px`) across all 8 themes.
+- **TypeScript strict mode**, clean build (`npx tsc --noEmit && npm run build`), and verified responsiveness on both Desktop (`1440px`) and Mobile (`375px`) across all themes.

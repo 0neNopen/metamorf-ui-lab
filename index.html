@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="swiss">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Metamorf UI Lab</title>
+    <meta
+      name="description"
+      content="One interface, eight design paradigms. A working museum of UI surfaces, type, motion and real-time 3D."
+    />
+    <meta name="theme-color" content="#F5F4F0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <!-- Print styles never block rendering, so a slow font server cannot leave the page blank. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+
+    <script>
+      // Set the theme before first paint. ThemeContext validates it against the registry on mount.
+      (function () {
+        try {
+          var requested = new URLSearchParams(location.search).get('theme') || localStorage.getItem('metamorf-theme');
+          if (requested && /^[a-z0-9-]+$/.test(requested)) document.documentElement.dataset.theme = requested;
+        } catch (error) {
+          /* Storage can be blocked. The swiss default above still applies. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Metamorf UI Lab is an interactive exhibit and needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
