@@ -3,8 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export const DENSITIES = ['compact', 'regular', 'airy'] as const;
 export type Density = (typeof DENSITIES)[number];
 
-/** What the Preferences tab controls. Every field changes something visible on the page. */
+/** What the Preferences tab controls. */
 export interface StudioSettings {
+  /** Clicks for controls and a short signature for each theme. Off until a visitor asks for it. */
+  sound: boolean;
   texture: boolean;
   parallax: boolean;
   /** Artifact idle speed in percent of the theme's own pace. */
@@ -13,6 +15,7 @@ export interface StudioSettings {
 }
 
 export const DEFAULT_SETTINGS: StudioSettings = {
+  sound: false,
   texture: true,
   parallax: true,
   rotation: 100,
@@ -35,6 +38,7 @@ function readSettings(): StudioSettings {
       Record<keyof StudioSettings, unknown>
     >;
     return {
+      sound: typeof stored.sound === 'boolean' ? stored.sound : DEFAULT_SETTINGS.sound,
       texture: typeof stored.texture === 'boolean' ? stored.texture : DEFAULT_SETTINGS.texture,
       parallax: typeof stored.parallax === 'boolean' ? stored.parallax : DEFAULT_SETTINGS.parallax,
       rotation:

@@ -2856,7 +2856,15 @@
     }
   }
 
+  /* material-three: resting buttons are tonal already, so one that is switched on is filled */
   @scope ([data-theme='material-three']:not([data-surface]), [data-surface='material-three']) to ([data-theme]) {
+    :scope .btn[aria-pressed='true'] {
+      --face-bg: var(--action-bg);
+      --face-ink: var(--action-ink);
+      --face-bg-hover: var(--action-bg);
+      --face-ink-hover: var(--action-ink);
+    }
+
     :scope .bar-edge {
       border-block-end-color: transparent;
     }

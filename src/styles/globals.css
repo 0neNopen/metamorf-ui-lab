@@ -298,6 +298,13 @@
     --face-ink-hover: var(--accent-contrast);
   }
 
+  .btn[aria-pressed='true'] {
+    --face-bg: var(--select-bg);
+    --face-ink: var(--select-ink);
+    --face-bg-hover: var(--select-bg);
+    --face-ink-hover: var(--select-ink);
+  }
+
   .btn-face {
     position: relative;
     display: inline-flex;
@@ -340,7 +347,7 @@
   }
 
   .btn:disabled {
-    cursor: progress;
+    cursor: default;
     opacity: 0.6;
   }
 
@@ -821,6 +828,15 @@
       border-block-start: 0;
       border-start-start-radius: 0;
       border-start-end-radius: 0;
+    }
+
+    /* The sculpture's caption is the first thing underneath, so it makes room. */
+    :root:is([data-palette], [data-surface], [data-type], [data-motion]) .stage-caption {
+      padding-inline-end: 9rem;
+
+      & > :last-child {
+        display: none;
+      }
     }
   }
 

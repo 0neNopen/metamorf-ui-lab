@@ -7,6 +7,7 @@ interface ShortcutHandlers {
   onRandomize: () => void;
   onSelectTheme: (id: ThemeId) => void;
   onStepTheme: (step: 1 | -1) => void;
+  onToggleSound: () => void;
 }
 
 const THEME_BY_KEY = new Map(
@@ -25,7 +26,10 @@ function acceptsText(target: EventTarget | null): boolean {
   return target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement;
 }
 
-/** Ctrl+K or Cmd+K for the palette, 1 to 8 for a theme, [ and ] for its neighbours, R for a random one. */
+/**
+ * Ctrl+K or Cmd+K for the palette, 1 to 8 for a theme, [ and ] for its neighbours, R for a random one
+ * and M for sound.
+ */
 export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing || event.repeat) return;
@@ -59,6 +63,8 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
     } else if (key === 'r') {
       blurDockFocus();
       handlers.onRandomize();
+    } else if (key === 'm') {
+      handlers.onToggleSound();
     }
   });
 

@@ -272,6 +272,12 @@ function PreferencesForm() {
         checked={settings.parallax}
         onChange={(parallax) => updateSettings({ parallax })}
       />
+      <ToggleSwitch
+        label="Interface sound"
+        hint="Quiet clicks, made by your browser."
+        checked={settings.sound}
+        onChange={(sound) => updateSettings({ sound })}
+      />
 
       <div className="rule-t pt-4">
         <div className="flex items-baseline justify-between gap-4">
