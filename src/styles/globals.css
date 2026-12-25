@@ -92,7 +92,7 @@
     scroll-margin-top: 5rem;
   }
 
-  main :is(a, button, input, [tabindex]) {
+  main :is(a, button, input, select, [tabindex]) {
     scroll-margin-block: 5rem 7rem;
   }
 
@@ -595,11 +595,18 @@
     opacity: 1;
   }
 
-  .select-input {
-    padding-inline: 0.875rem 2.75rem;
+  select.select-input {
+    -webkit-appearance: none;
     appearance: none;
-    cursor: pointer;
+    background-image: none;
+    /* Grow into the space left by the swatches, regardless of the longest option. */
+    width: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem 2.75rem;
+    overflow: hidden;
+    white-space: nowrap;
     text-overflow: ellipsis;
+    cursor: pointer;
   }
 
   /* The open list is drawn by the browser, on a pane that cannot be translucent. */
@@ -1403,6 +1410,11 @@
   }
 
   /* --------------------------------------------------------------- Dialogs */
+
+  /* Keep the opener mounted for the native dialog's focus return. */
+  :root:has(dialog[open]) .mobile-switch {
+    visibility: hidden;
+  }
 
   .modal {
     max-width: none;

@@ -32,24 +32,51 @@ function SwissGrid() {
   );
 }
 
-/** Hard-edged stone slabs behind the panes. Blur needs something with edges to bend. */
+/** A small rippled strip in the optical bars. The filter never touches a pane's contents. */
 function OpticalGrid() {
+  const id = useId();
+  const lens = `liquid-glass-lens-${id}`;
+  return (
+    <svg width="100%" height="100%" className="optical-grid">
+      <defs>
+        <pattern id={id} width="32" height="32" patternUnits="userSpaceOnUse">
+          <rect width="32" height="32" fill="#FFFCF2" />
+          <rect width="13" height="32" fill="#0F172A" />
+        </pattern>
+        <filter id={lens} colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.07" numOctaves="2" result="grain" />
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g opacity="0.85">
+        <rect x="16%" width="9%" height="100%" fill="#FFFCF2" />
+        <rect x="52%" width="4%" height="100%" fill="#1E293B" />
+        <rect x="56%" width="1.5%" height="100%" fill="#FFFCF2" />
+        <circle cx="86%" cy="24%" r="23%" fill="#1D4ED8" />
+        <rect x="73%" y="68%" width="27%" height="32%" fill="#0E7490" />
+        <rect x="62%" y="83%" width="38%" height="5%" fill="#0F172A" />
+        <circle cx="14%" cy="68%" r="18%" fill="#1D4ED8" />
+        <rect x="0" y="76%" width="33%" height="24%" fill="#1E293B" />
+        <g fill={`url(#${id})`}>
+          <rect width="42%" height="24%" />
+          <rect y="22%" width="42%" height="2%" filter={`url(#${lens})`} />
+        </g>
+        <rect y="24%" width="42%" height="1%" fill="#FFFCF2" />
+      </g>
+    </svg>
+  );
+}
+
+function InkDots() {
   const id = useId();
   return (
     <svg width="100%" height="100%">
       <defs>
-        <pattern id={id} width="72" height="72" patternUnits="userSpaceOnUse">
-          <path d="M72 0.5H0.5V72" fill="none" stroke="var(--text-primary)" />
+        <pattern id={id} width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="11" cy="11" r="1.25" fill="var(--text-primary)" />
         </pattern>
       </defs>
-      <g fill="var(--text-primary)">
-        <circle cx="86%" cy="26%" r="17rem" opacity="0.055" />
-        <rect x="-2%" y="56%" width="44%" height="15rem" opacity="0.06" />
-        <rect x="46%" y="0" width="1.5rem" height="100%" opacity="0.08" />
-        <circle cx="12%" cy="18%" r="7rem" opacity="0.07" />
-        <rect x="62%" y="74%" width="30%" height="5rem" opacity="0.09" />
-      </g>
-      <Tile id={id} opacity={0.07} />
+      <Tile id={id} opacity={0.14} />
     </svg>
   );
 }
@@ -200,6 +227,7 @@ const PATTERNS: Record<BackdropPattern, { render: () => ReactNode; overlay?: boo
   none: { render: () => null },
   'swiss-grid': { render: SwissGrid },
   'optical-grid': { render: OpticalGrid },
+  'ink-dots': { render: InkDots },
   'cyber-crosshair': { render: CyberCrosshair },
   'pixel-dots': { render: PixelDots },
   'paper-grain': { render: PaperGrain },

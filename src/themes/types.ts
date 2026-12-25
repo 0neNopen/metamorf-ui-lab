@@ -63,6 +63,7 @@ export type BackdropPattern =
   | 'swiss-grid'
   | 'none'
   | 'optical-grid'
+  | 'ink-dots'
   | 'cyber-crosshair'
   | 'pixel-dots'
   | 'paper-grain'

@@ -14,7 +14,7 @@ export function MobileThemeSheet() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 md:hidden">
+      <div className="mobile-switch pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 md:hidden">
         <button
           type="button"
           className="dock-shell pointer-events-auto min-h-12 items-center"

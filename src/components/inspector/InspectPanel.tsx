@@ -69,7 +69,7 @@ export function InspectPanel() {
 
   return (
     <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
-      <div className="min-w-0 lg:col-span-7">
+      <div className="reading-pane min-w-0 lg:col-span-7">
         <h3 data-scroll-anchor className="title">
           Colour and contrast
         </h3>
@@ -95,7 +95,7 @@ export function InspectPanel() {
         </ul>
       </div>
 
-      <div className="min-w-0 lg:col-span-5">
+      <div className="reading-pane min-w-0 lg:col-span-5">
         <h3 data-scroll-anchor className="title">
           Geometry and depth
         </h3>

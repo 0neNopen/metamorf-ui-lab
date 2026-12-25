@@ -53,6 +53,8 @@
   --umbra: var(--text-primary);
   --shade: 1;
   --sheen: 1;
+  /* Keep the optical backdrop quiet when glass borrows a different palette. */
+  --optical-opacity: 0.04;
   --scrim: rgb(17 17 17 / 0.42);
 
   /* Filled buttons, selected items and hovered items */
@@ -294,19 +296,19 @@
 [data-palette='neobrutalism'] {
   color-scheme: light;
 
-  --bg-canvas: #F4EFE4;
+  --bg-canvas: #FFF7E0;
   --bg-surface: #FFFFFF;
   --bg-surface-alt: #F2C94C;
-  --text-primary: #121212;
+  --text-primary: #000000;
   --text-secondary: #3D3B37;
   --accent-primary: #D9381E;
   --accent-secondary: #1D4ED8;
   --accent-contrast: #FFFFFF;
-  --border-color: #121212;
+  --border-color: #000000;
 
   --accent-ink: var(--accent-secondary);
   --hairline: #CFCBC2;
-  --dot-ring: #121212;
+  --dot-ring: #000000;
   --focus-color: var(--accent-secondary);
   --scrim: rgb(18 18 18 / 0.55);
 
@@ -322,7 +324,7 @@
   --meter-off: #DAD4C6;
   --meter-idle: #B5AFA1;
   --meter-peak: #1D4ED8;
-  --bar-bg: var(--accent-secondary);
+  --bar-bg: var(--text-primary);
   --tip-bg: var(--bg-surface-alt);
   --tip-ink: var(--text-primary);
   --tip-soft: var(--text-secondary);
@@ -335,81 +337,81 @@
 [data-surface='neobrutalism'] {
   --radius-card: 2px;
   --radius-button: 2px;
-  --border-width: 2.5px;
-  --shadow-card: 5px 5px 0px #121212;
-  --shadow-hover: 2px 2px 0px #121212;
+  --border-width: 3px;
+  --shadow-card: 6px 6px 0px #000000;
+  --shadow-hover: 3px 3px 0px #000000;
   --backdrop-blur: none;
 
   --grid-gap: 1.75rem;
   --grid-overlap: 0px;
 
-  --frame: 2.5px solid var(--border-color);
-  --rule: 2.5px solid var(--border-color);
+  --frame: var(--border-width) solid var(--border-color);
+  --rule: var(--frame);
   --head-bg: var(--bg-surface-alt);
 
   --tag-bg: var(--text-primary);
   --tag-ink: var(--bg-surface);
   --tag-pad: 0.2rem 0.45rem;
 
-  --well-frame: 2.5px solid var(--border-color);
+  --well-frame: var(--frame);
   --well-radius: 2px;
 
   --btn2-bg: var(--bg-surface);
   --btn2-bg-hover: var(--bg-surface-alt);
   --btn2-ink-hover: var(--text-primary);
-  --btn-frame: 2.5px solid var(--border-color);
-  --btn-shadow: 5px 5px 0px var(--border-color);
+  --btn-frame: var(--frame);
+  --btn-shadow: var(--shadow-card);
   --btn-shadow-hover: 4px 4px 0px var(--border-color);
-  --btn-shadow-press: 2px 2px 0px var(--border-color);
+  --btn-shadow-press: var(--shadow-hover);
 
   --segment-bg: var(--bg-surface);
-  --segment-frame: 2.5px solid var(--border-color);
+  --segment-frame: var(--frame);
   --segment-radius: 2px;
-  --segment-divider: 2.5px solid var(--border-color);
+  --segment-divider: var(--frame);
 
   --track-h: 14px;
   --track-bg: var(--bg-surface);
-  --track-frame: 2.5px solid var(--border-color);
+  --track-frame: var(--frame);
   --track-radius: 2px;
   --thumb-w: 20px;
   --thumb-h: 32px;
   --thumb-bg: var(--bg-surface-alt);
-  --thumb-frame: 2.5px solid var(--border-color);
+  --thumb-frame: var(--frame);
   --thumb-radius: 2px;
   --thumb-shadow: 2px 2px 0px var(--border-color);
 
   --switch-w: 60px;
   --switch-h: 32px;
-  --switch-frame: 2.5px solid var(--border-color);
+  --switch-frame: var(--frame);
   --switch-radius: 2px;
   --knob-w: 21px;
   --knob-h: 21px;
   --knob-gap: 3px;
   --knob-radius: 1px;
 
-  --field-frame: 2.5px solid var(--border-color);
+  --field-frame: var(--frame);
   --field-radius: 2px;
 
   /* Bars are hollow until they are inked. */
   --viz-bars: 22;
   --viz-gap: 6;
-  --viz-stroke: 2.5;
+  --viz-stroke: 3;
   --viz-off: var(--bg-surface);
   --viz-idle: var(--bg-surface);
-  --bar-stroke: 2px;
+  --bar-stroke: 3px;
   --bar-gap: 5px;
   --bar-max: 48px;
-  --tip-frame: 2.5px solid var(--border-color);
+  --tip-frame: var(--frame);
   --tip-radius: 2px;
 
   --stage-inset: 2.25rem;
   --stage-clear: 7.25rem;
-  --stage-frame: 2.5px solid var(--border-color);
+  --stage-frame: var(--frame);
   --stage-radius: 2px;
-  --stage-shadow: 9px 9px 0px var(--border-color);
+  --stage-shadow: 10px 10px 0px var(--border-color);
 
   --bar-surface: var(--bg-surface-alt);
-  --dock-divider: 2.5px solid var(--border-color);
+  --dock-divider: var(--frame);
   --dock-radius: 2px;
 }
 
@@ -444,24 +446,26 @@
 [data-palette='liquid-glass'] {
   color-scheme: light;
 
-  --bg-canvas: #E4E7EC;
-  --bg-surface: rgba(255, 255, 255, 0.58);
+  --bg-canvas: #D5DCE6;
+  --bg-surface: rgba(255, 255, 255, 0.48);
   --bg-surface-alt: rgba(255, 255, 255, 0.78);
   --text-primary: #0F1419;
-  --text-secondary: #475467;
+  --text-secondary: #172333;
   --accent-primary: #0F1419;
   --accent-secondary: #1D4ED8;
   --accent-contrast: #FFFFFF;
   --border-color: rgba(255, 255, 255, 0.85);
 
-  --accent-ink: var(--accent-secondary);
+  --accent-ink: #183885;
   --outline: #6B7686;
   --hairline: rgba(15, 20, 25, 0.1);
   --dot-ring: rgba(15, 20, 25, 0.3);
   --focus-color: var(--accent-secondary);
   --scrim: rgba(228, 231, 236, 0.62);
 
-  --action-bg-hover: #2A323C;
+  --action-bg: rgb(15 23 42 / 0.78);
+  --action-bg-hover: rgb(15 23 42 / 0.9);
+  --select-bg: var(--action-bg);
   --select-ink: #FFFFFF;
   --hover-tint: rgba(255, 255, 255, 0.85);
 
@@ -470,7 +474,7 @@
   --switch-off: #7F8997;
   --switch-on: var(--accent-secondary);
   --knob-off: #FFFFFF;
-  --state-valid: var(--accent-secondary);
+  --state-valid: #183885;
   --state-error: #B42318;
 
   --meter-on: #0F1419;
@@ -481,7 +485,8 @@
   --tip-ink: #FFFFFF;
   --tip-soft: #C4CBD5;
 
-  --stage-bg: transparent;
+  --optical-opacity: 1;
+  --stage-bg: var(--bg-surface);
   --bar-tint: #F4F6F9;
 }
 
@@ -490,9 +495,9 @@
   --radius-card: 22px;
   --radius-button: 999px;
   --border-width: 1px;
-  --shadow-card: 0 12px 32px rgba(15, 20, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-hover: 0 20px 44px rgba(15, 20, 25, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --backdrop-blur: blur(22px) saturate(135%);
+  --shadow-card: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.65), inset 0 -1.5px 0 rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.55), 0 18px 40px rgba(15, 23, 42, 0.14);
+  --shadow-hover: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.65), inset 0 -1.5px 0 rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.55), 0 24px 48px rgba(15, 23, 42, 0.19);
+  --backdrop-blur: blur(20px) saturate(165%);
 
   --grid-gap: 1.75rem;
   --grid-overlap: 0px;
@@ -501,8 +506,6 @@
 
   --frame: 1px solid rgb(255 255 255 / calc(0.85 * var(--sheen)));
   --frame-color-hover: rgb(255 255 255 / calc(0.85 * var(--sheen)));
-  --frame-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent), var(--shadow-card);
-  --frame-shadow-hover: 0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent), var(--shadow-hover);
   --rule: 1px solid var(--hairline);
   --head-rule: 0 solid transparent;
 
@@ -510,24 +513,24 @@
   --tag-radius: 999px;
   --tag-pad: 0.2rem 0.6rem;
 
-  /* Fractions of the pane's own translucency, so the alphas come out at 0.5, 0.7, 0.72 and 0.66. */
   --well-bg: color-mix(in srgb, var(--bg-surface) 86.2%, transparent);
   --well-frame: 1px solid rgb(255 255 255 / calc(0.9 * var(--sheen)));
   --well-radius: 16px;
   --well-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 7%, transparent), inset 0 1px 3px color-mix(in srgb, var(--umbra) calc(6% * var(--shade)), transparent);
 
-  --btn2-bg: var(--bg-surface-alt);
+  --btn2-bg: color-mix(in srgb, var(--bg-surface-alt) 70.5%, transparent);
   --btn2-bg-hover: var(--raised);
   --btn2-ink-hover: var(--text-primary);
   --btn-frame: 1px solid rgb(255 255 255 / calc(0.85 * var(--sheen)));
   --btn-frame-hover: rgb(255 255 255 / var(--sheen));
-  --btn-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent), 0 4px 12px color-mix(in srgb, var(--umbra) calc(8% * var(--shade)), transparent);
-  --btn-shadow-hover: 0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent), 0 10px 22px color-mix(in srgb, var(--umbra) calc(14% * var(--shade)), transparent);
-  --btn-shadow-press: 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--umbra) calc(12% * var(--shade)), transparent);
+  --glint: inset 0 1px 0 rgb(255 255 255 / calc(0.35 * var(--sheen)));
+  --btn-shadow: var(--glint), 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent), 0 4px 12px color-mix(in srgb, var(--umbra) calc(8% * var(--shade)), transparent);
+  --btn-shadow-hover: var(--glint), 0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent), 0 10px 22px color-mix(in srgb, var(--umbra) calc(14% * var(--shade)), transparent);
+  --btn-shadow-press: var(--glint), 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--umbra) calc(12% * var(--shade)), transparent);
 
-  --select-shadow: 0 3px 8px color-mix(in srgb, var(--umbra) calc(18% * var(--shade)), transparent);
-  --segment-bg: color-mix(in srgb, var(--text-primary) 6%, transparent);
-  --segment-frame: 1px solid rgb(255 255 255 / calc(0.7 * var(--sheen)));
+  --select-shadow: var(--glint), 0 3px 8px color-mix(in srgb, var(--umbra) calc(18% * var(--shade)), transparent);
+  --segment-bg: var(--btn2-bg);
+  --segment-frame: var(--btn-frame);
   --segment-radius: 999px;
   --segment-inner-radius: 999px;
   --segment-pad: 3px;
@@ -572,9 +575,13 @@
   --deck-radius: 18px;
   --deck-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 9%, transparent), 0 10px 24px color-mix(in srgb, var(--umbra) calc(10% * var(--shade)), transparent);
 
-  --stage-radius: 22px;
+  --stage-inset: 1.75rem;
+  --stage-clear: 7.25rem;
+  --stage-frame: var(--frame);
+  --stage-radius: var(--radius-card);
+  --stage-shadow: var(--shadow-card);
 
-  --bar-surface: color-mix(in srgb, var(--bar-tint) 72%, transparent);
+  --bar-surface: color-mix(in srgb, var(--bar-tint) 64%, transparent);
   --dock-surface: color-mix(in srgb, var(--bg-surface-alt) 84.6%, transparent);
   --dock-gap: 2px;
   --dock-pad: 6px;
@@ -615,12 +622,12 @@
 [data-palette='claymorphism'] {
   color-scheme: light;
 
-  --bg-canvas: #ECE7DF;
+  --bg-canvas: #E9E2D8;
   --bg-surface: #F7F4EE;
   --bg-surface-alt: #E2DBD0;
   --text-primary: #231F1D;
   --text-secondary: #5F5750;
-  --accent-primary: #C85A32;
+  --accent-primary: #AC4723;
   --accent-secondary: #3E6E47;
   --accent-contrast: #FFFFFF;
   --border-color: transparent;
@@ -633,7 +640,7 @@
   --raised: #FFFDF9;
   --scrim: rgb(35 31 29 / 0.38);
 
-  /* White on terracotta is 4.23:1, so text buttons use the sage glaze (5.96:1). */
+  /* Sage for text actions, fired terracotta for the transport. */
   --action-bg: var(--accent-secondary);
   --action-bg-hover: #376340;
   --select-bg: var(--accent-secondary);
@@ -647,7 +654,7 @@
   --state-valid: var(--accent-secondary);
   --state-error: #A63F1B;
 
-  --meter-on: #C85A32;
+  --meter-on: #AC4723;
   --meter-off: #D3CABD;
   --meter-idle: #BDB1A2;
   --meter-peak: #3E6E47;
@@ -658,11 +665,11 @@
 
 [data-theme='claymorphism']:not([data-surface]),
 [data-surface='claymorphism'] {
-  --radius-card: 28px;
+  --radius-card: 34px;
   --radius-button: 999px;
   --border-width: 0px;
-  --shadow-card: inset 0 3px 6px rgba(255, 255, 255, 0.9), inset 0 -6px 12px rgba(35, 31, 29, 0.07), 0 14px 28px rgba(35, 31, 29, 0.09);
-  --shadow-hover: inset 0 3px 6px rgba(255, 255, 255, 0.9), inset 0 -8px 14px rgba(35, 31, 29, 0.08), 0 20px 36px rgba(35, 31, 29, 0.13);
+  --shadow-card: inset 0 8px 14px rgba(255, 255, 255, 0.92), inset 0 -10px 18px rgba(42, 33, 28, 0.16), 0 22px 38px rgba(42, 33, 28, 0.15);
+  --shadow-hover: inset 0 8px 14px rgba(255, 255, 255, 0.92), inset 0 -10px 18px rgba(42, 33, 28, 0.16), 0 26px 44px rgba(42, 33, 28, 0.19);
   --backdrop-blur: none;
 
   --grid-gap: 1.75rem;
@@ -687,17 +694,17 @@
   --btn2-bg-hover: var(--raised);
   --btn2-ink-hover: var(--text-primary);
   --btn-frame: 0 solid transparent;
-  --btn-shadow: inset 0 2px 3px rgb(255 255 255 / calc(0.45 * var(--sheen))), inset 0 -4px 7px color-mix(in srgb, var(--umbra) calc(16% * var(--shade)), transparent), 0 8px 16px color-mix(in srgb, var(--umbra) calc(14% * var(--shade)), transparent);
-  --btn-shadow-hover: inset 0 2px 3px rgb(255 255 255 / calc(0.5 * var(--sheen))), inset 0 -4px 7px color-mix(in srgb, var(--umbra) calc(16% * var(--shade)), transparent), 0 12px 22px color-mix(in srgb, var(--umbra) calc(18% * var(--shade)), transparent);
-  --btn-shadow-press: inset 0 4px 8px color-mix(in srgb, var(--umbra) calc(24% * var(--shade)), transparent), inset 0 -1px 2px rgb(255 255 255 / calc(0.3 * var(--sheen))), 0 2px 4px color-mix(in srgb, var(--umbra) calc(12% * var(--shade)), transparent);
+  --btn-shadow: inset 0 4px 6px rgb(255 255 255 / calc(0.45 * var(--sheen))), inset 0 -6px 10px rgb(0 0 0 / 0.22), 0 10px 20px rgb(42 33 28 / 0.18);
+  --btn-shadow-hover: inset 0 4px 6px rgb(255 255 255 / calc(0.55 * var(--sheen))), inset 0 -6px 10px rgb(0 0 0 / 0.22), 0 14px 24px rgb(42 33 28 / 0.21);
+  --btn-shadow-press: inset 0 6px 10px rgb(0 0 0 / 0.28), inset 0 -3px 5px rgb(255 255 255 / calc(0.42 * var(--sheen))), 0 2px 4px rgb(42 33 28 / 0.12);
 
-  --select-shadow: inset 0 2px 3px rgb(255 255 255 / calc(0.3 * var(--sheen))), inset 0 -3px 6px color-mix(in srgb, var(--umbra) calc(18% * var(--shade)), transparent), 0 4px 8px color-mix(in srgb, var(--umbra) calc(16% * var(--shade)), transparent);
+  --select-shadow: var(--btn-shadow);
   --segment-bg: var(--bg-surface-alt);
   --segment-frame: 0 solid transparent;
   --segment-radius: 999px;
   --segment-inner-radius: 999px;
   --segment-pad: 5px;
-  --segment-shadow: inset 0 3px 7px color-mix(in srgb, var(--umbra) calc(13% * var(--shade)), transparent);
+  --segment-shadow: var(--well-shadow);
   --segment-divider: 0 solid transparent;
 
   --track-h: 18px;
@@ -714,12 +721,12 @@
   --switch-bg: var(--switch-off);
   --switch-frame: 0 solid transparent;
   --switch-radius: 999px;
-  --switch-shadow: inset 0 3px 7px color-mix(in srgb, var(--umbra) calc(22% * var(--shade)), transparent);
+  --switch-shadow: var(--well-shadow);
   --knob-w: 30px;
   --knob-h: 30px;
   --knob-bg: var(--knob-off);
   --knob-radius: 999px;
-  --knob-shadow: inset 0 2px 3px rgb(255 255 255 / calc(0.5 * var(--sheen))), inset 0 -3px 5px color-mix(in srgb, var(--umbra) calc(18% * var(--shade)), transparent), 0 3px 7px color-mix(in srgb, var(--umbra) calc(26% * var(--shade)), transparent);
+  --knob-shadow: var(--btn-shadow);
 
   --field-bg: var(--bg-surface-alt);
   --field-frame: 0 solid transparent;
@@ -735,7 +742,7 @@
   --tip-radius: 16px;
 
   --deck-radius: 22px;
-  --deck-shadow: inset 0 2px 5px rgb(255 255 255 / calc(0.75 * var(--sheen))), inset 0 -5px 10px color-mix(in srgb, var(--umbra) calc(8% * var(--shade)), transparent), 0 8px 18px color-mix(in srgb, var(--umbra) calc(12% * var(--shade)), transparent);
+  --deck-shadow: var(--shadow-card);
 
   --stage-inset: 1.75rem;
   --stage-clear: 7.25rem;
@@ -1122,8 +1129,8 @@
   --radius-card: 3px;
   --radius-button: 2px;
   --border-width: 1px;
-  --shadow-card: 3px 3px 0px #E2D9C8, 4px 4px 0px #C7BDAE;
-  --shadow-hover: 5px 6px 0px #E2D9C8, 6px 7px 0px #C7BDAE;
+  --shadow-card: 4px 4px 0px #EAE2D0, 5px 5px 0px #BEB29F, 9px 9px 0px #E1D7C2, 10px 10px 0px #BEB29F;
+  --shadow-hover: 4px 6px 0px #EAE2D0, 5px 7px 0px #BEB29F, 9px 11px 0px #E1D7C2, 10px 12px 0px #BEB29F;
   --backdrop-blur: none;
 
   --grid-gap: 2.25rem;
@@ -1480,7 +1487,8 @@
   --bar-max: 30px;
   --tip-radius: 4px;
 
-  --deck-bg: var(--raised);
+  /* With a borrowed dark palette the lit edge is too light for secondary ink. */
+  --deck-bg: light-dark(var(--raised), var(--bg-surface-alt));
   --deck-radius: 8px;
   --deck-shadow: var(--bevel), 0 3px 7px color-mix(in srgb, var(--umbra) calc(16% * var(--shade)), transparent);
 
@@ -1531,8 +1539,8 @@
 [data-palette='neumorphism'] {
   color-scheme: light;
 
-  --bg-canvas: #E5E3DD;
-  --bg-surface: #E5E3DD;
+  --bg-canvas: #E0DDD6;
+  --bg-surface: #E0DDD6;
   --bg-surface-alt: #DBD8D0;
   --text-primary: #1D1C1A;
   --text-secondary: #54514B;
@@ -1576,8 +1584,8 @@
   --radius-card: 20px;
   --radius-button: 14px;
   --border-width: 1px;
-  --shadow-card: -6px -6px 14px rgba(255, 255, 255, 0.85), 7px 7px 16px rgba(29, 28, 26, 0.13);
-  --shadow-hover: -8px -8px 18px rgba(255, 255, 255, 0.9), 10px 10px 22px rgba(29, 28, 26, 0.17);
+  --shadow-card: -9px -9px 18px rgba(255, 255, 255, 0.95), 9px 9px 20px rgba(28, 27, 25, 0.20);
+  --shadow-hover: -11px -11px 21px rgba(255, 255, 255, 0.98), 12px 12px 24px rgba(28, 27, 25, 0.24);
   --backdrop-blur: none;
 
   --grid-gap: 2.25rem;
@@ -1587,8 +1595,8 @@
 
   /* Carved into the stone, at three depths */
   --notch: inset -2px -2px 4px rgb(255 255 255 / calc(0.75 * var(--sheen))), inset 2px 2px 4px color-mix(in srgb, var(--umbra) calc(14% * var(--shade)), transparent);
-  --recess: inset -4px -4px 10px rgb(255 255 255 / calc(0.8 * var(--sheen))), inset 5px 5px 12px color-mix(in srgb, var(--umbra) calc(12% * var(--shade)), transparent);
-  --basin: inset -7px -7px 16px rgb(255 255 255 / calc(0.8 * var(--sheen))), inset 8px 8px 20px color-mix(in srgb, var(--umbra) calc(14% * var(--shade)), transparent);
+  --recess: inset -5px -5px 11px rgb(255 255 255 / calc(0.92 * var(--sheen))), inset 6px 6px 13px rgb(28 27 25 / calc(0.20 * var(--shade)));
+  --basin: inset -8px -8px 18px rgb(255 255 255 / calc(0.95 * var(--sheen))), inset 9px 9px 20px rgb(28 27 25 / calc(0.23 * var(--shade)));
 
   --frame: 1px solid var(--raised);
   --head-rule: 0 solid transparent;
@@ -1611,8 +1619,8 @@
   --btn2-bg-hover: var(--bg-surface);
   --btn2-ink-hover: var(--text-primary);
   --btn-frame: 0 solid transparent;
-  --btn-shadow: -4px -4px 9px rgb(255 255 255 / calc(0.85 * var(--sheen))), 5px 5px 11px color-mix(in srgb, var(--umbra) calc(20% * var(--shade)), transparent), inset 0 0 0 transparent, inset 0 0 0 transparent;
-  --btn-shadow-hover: -5px -5px 11px rgb(255 255 255 / calc(0.9 * var(--sheen))), 7px 7px 15px color-mix(in srgb, var(--umbra) calc(24% * var(--shade)), transparent), inset 0 0 0 transparent, inset 0 0 0 transparent;
+  --btn-shadow: -5px -5px 10px rgb(255 255 255 / calc(0.95 * var(--sheen))), 6px 6px 12px rgb(28 27 25 / calc(0.24 * var(--shade))), inset 0 0 0 transparent, inset 0 0 0 transparent;
+  --btn-shadow-hover: -6px -6px 12px rgb(255 255 255 / calc(0.98 * var(--sheen))), 8px 8px 16px rgb(28 27 25 / calc(0.27 * var(--shade))), inset 0 0 0 transparent, inset 0 0 0 transparent;
   --btn-shadow-press: 0 0 0 transparent, 0 0 0 transparent, inset -3px -3px 7px rgb(255 255 255 / 0.16), inset 4px 4px 9px rgb(0 0 0 / 0.34);
 
   --select-shadow: 2px 2px 6px color-mix(in srgb, var(--umbra) calc(24% * var(--shade)), transparent);
@@ -1627,7 +1635,7 @@
   /* A stone bead with an inlaid centre, running in a channel */
   --track-h: 14px;
   --track-radius: 999px;
-  --track-shadow: var(--notch);
+  --track-shadow: var(--recess);
   --thumb-w: 32px;
   --thumb-h: 32px;
   --thumb-bg: var(--accent-primary);
@@ -1640,7 +1648,7 @@
   --switch-bg: var(--switch-off);
   --switch-frame: 0 solid transparent;
   --switch-radius: 999px;
-  --switch-shadow: var(--notch);
+  --switch-shadow: var(--recess);
   --knob-w: 26px;
   --knob-h: 26px;
   --knob-bg: var(--knob-off);
@@ -1707,7 +1715,7 @@
 [data-palette='flat-editorial'] {
   color-scheme: light;
 
-  --bg-canvas: #F7F7F5;
+  --bg-canvas: #E8E8E4;
   --bg-surface: #FFFFFF;
   --bg-surface-alt: #ECECE8;
   --text-primary: #141414;
@@ -1745,9 +1753,9 @@
 /* Colour blocks do the work that shadows and lines do elsewhere. */
 [data-theme='flat-editorial']:not([data-surface]),
 [data-surface='flat-editorial'] {
-  --radius-card: 4px;
-  --radius-button: 4px;
-  --border-width: 1px;
+  --radius-card: 0px;
+  --radius-button: 0px;
+  --border-width: 0px;
   --shadow-card: none;
   --shadow-hover: none;
   --backdrop-blur: none;
@@ -1755,7 +1763,7 @@
   --grid-gap: 1.25rem;
   --grid-overlap: 0px;
 
-  --frame-color-hover: var(--text-primary);
+  --frame: 0 solid transparent;
   --head-bg: var(--action-bg);
   --head-ink: var(--action-ink);
   --head-meta: var(--action-ink);
@@ -1768,15 +1776,15 @@
 
   --well-bg: var(--bg-surface-alt);
   --well-frame: 0 solid transparent;
-  --well-radius: 4px;
+  --well-radius: 0px;
 
   --btn2-bg: var(--bg-surface-alt);
   --btn-frame: 0 solid transparent;
 
   --segment-bg: var(--bg-surface-alt);
   --segment-frame: 0 solid transparent;
-  --segment-radius: 4px;
-  --segment-inner-radius: 4px;
+  --segment-radius: 0px;
+  --segment-inner-radius: 0px;
   --segment-divider: 0 solid transparent;
 
   --track-h: 6px;
@@ -1796,7 +1804,8 @@
   --knob-bg: var(--knob-off);
   --knob-radius: 999px;
 
-  --field-radius: 4px;
+  --field-frame: 0 solid transparent;
+  --field-bg: var(--bg-surface-alt);
 
   --viz-bars: 34;
   --viz-gap: 4;
@@ -1804,13 +1813,13 @@
   --bar-radius: 2px;
   --bar-gap: 6px;
   --bar-max: 44px;
-  --tip-radius: 4px;
+  --tip-radius: 0px;
 
   --dock-gap: 2px;
   --dock-pad: 4px;
   --dock-divider: 0 solid transparent;
   --dock-rule: 1px solid var(--hairline);
-  --dock-radius: 4px;
+  --dock-radius: 0px;
   --dock-item-radius: 2px;
 }
 
@@ -1845,9 +1854,9 @@
 [data-palette='material-three'] {
   color-scheme: light;
 
-  --bg-canvas: #FBF8F3;
-  --bg-surface: #F2EDE4;
-  --bg-surface-alt: #E6DFD3;
+  --bg-canvas: #F7F4EC;
+  --bg-surface: #EAE4D7;
+  --bg-surface-alt: #DDD5C4;
   --text-primary: #1D1B18;
   --text-secondary: #524D45;
   --accent-primary: #2A5E4D;
@@ -1856,8 +1865,8 @@
   --border-color: #CEC6B8;
 
   /* The primary container: selected items, tonal buttons and the stage */
-  --tonal: #CFE2D8;
-  --tonal-ink: #143A2D;
+  --tonal: #C5E5D5;
+  --tonal-ink: #0B3827;
   --outline: #7F776A;
   --hairline: #D9D2C5;
   --dot-ring: rgb(29 27 24 / 0.28);
@@ -1865,12 +1874,12 @@
   --scrim: rgb(29 27 24 / 0.4);
 
   /* A state layer: 8% of the label colour over the fill */
-  --action-bg-hover: #3B6C5C;
+  --action-bg-hover: color-mix(in srgb, var(--action-ink) 8%, var(--action-bg));
   --select-bg: var(--tonal);
   --select-ink: var(--tonal-ink);
-  --hover-tint: #E9E3D8;
+  --hover-tint: color-mix(in srgb, var(--text-primary) 8%, var(--bg-surface));
 
-  --groove: #CFE2D8;
+  --groove: #C5E5D5;
   --knob-off: var(--outline);
   --state-valid: var(--accent-primary);
   --state-error: #B3261E;
@@ -1890,7 +1899,7 @@
 
 [data-theme='material-three']:not([data-surface]),
 [data-surface='material-three'] {
-  --radius-card: 20px;
+  --radius-card: 28px;
   --radius-button: 999px;
   --border-width: 1px;
   --shadow-card: 0 1px 2px rgba(29, 27, 24, 0.08);
@@ -1908,7 +1917,7 @@
 
   --tag-bg: var(--tonal);
   --tag-ink: var(--tonal-ink);
-  --tag-radius: 8px;
+  --tag-radius: 999px;
   --tag-pad: 0.25rem 0.6rem;
 
   --well-bg: var(--bg-surface-alt);
@@ -1922,6 +1931,8 @@
   --btn-frame: 0 solid transparent;
   --btn-shadow-hover: 0 1px 3px color-mix(in srgb, var(--umbra) calc(26% * var(--shade)), transparent);
 
+  --segment-frame: 0 solid transparent;
+  --segment-bg: var(--bg-surface-alt);
   --segment-radius: 999px;
   --segment-inner-radius: 999px;
   --segment-pad: 3px;
@@ -2649,10 +2660,46 @@
     }
   }
 
+  /* Full-tile colours need the matching header inks and frames, including in a remix. */
+  @scope (
+    [data-theme='neobrutalism']:not([data-palette], [data-surface]),
+    [data-palette='neobrutalism'][data-surface='neobrutalism']
+  ) to ([data-theme]) {
+    :scope .lab-grid > :nth-child(1) .surface {
+      background: #FFDE59;
+      --head-bg: transparent;
+      --well-bg: #FFFFFF;
+    }
+
+    :scope .lab-grid > :nth-child(2) .surface {
+      --head-bg: #FF6B6B;
+    }
+
+    :scope .lab-grid > :nth-child(3) .surface {
+      background: #A7F3D0;
+      --head-bg: transparent;
+    }
+
+    :scope .lab-grid .deck-card[data-front='true'] {
+      background: #FFFFFF;
+    }
+
+    :scope .lab-grid > :nth-child(4) .surface {
+      background: #BAE6FD;
+      --head-bg: transparent;
+      --hairline: rgb(0 0 0 / 0.22);
+    }
+
+    :scope .lab-grid .surface-head {
+      --head-ink: #000000;
+      --head-meta: #000000;
+    }
+  }
+
   /* neobrutalism: bars and the stage keep their full ink outline */
   @scope ([data-theme='neobrutalism']:not([data-surface]), [data-surface='neobrutalism']) to ([data-theme]) {
     :scope .bar-edge {
-      border-block-end: 2.5px solid var(--border-color);
+      border-block-end: var(--frame);
     }
 
     :scope .dock-shell {
@@ -2662,15 +2709,108 @@
 
   /* liquid-glass: chrome floats, so it carries the same pane physics as a card */
   @scope ([data-theme='liquid-glass']:not([data-surface]), [data-surface='liquid-glass']) to ([data-theme]) {
-    :scope .dock-shell {
-      box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent),
-        0 16px 36px color-mix(in srgb, var(--umbra) calc(14% * var(--shade)), transparent),
-        inset 0 1px 0 rgb(255 255 255 / calc(0.9 * var(--sheen)));
+    :scope .optical-grid {
+      opacity: var(--optical-opacity);
+    }
+
+    :scope :is(.dock-shell, .bar-edge) {
+      box-shadow: var(--shadow-card);
+    }
+
+    :scope :is(.btn-face, .segmented, .field-box) {
+      backdrop-filter: blur(12px);
+    }
+
+    :scope .btn[data-variant='accent'] {
+      --face-bg: var(--action-bg);
+      --face-bg-hover: var(--action-bg-hover);
+      --face-ink: var(--action-ink);
+      --face-ink-hover: var(--action-ink-hover);
+    }
+
+    :scope .stage-frame {
+      backdrop-filter: var(--backdrop-blur);
+    }
+
+    /* Bare copy also needs a lens between the ink and the moving shapes. */
+    :scope :is(.hero-copy, .reading-pane, .xray-label) {
+      background: var(--bg-surface);
+      border: var(--frame);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: var(--backdrop-blur);
+      padding: clamp(1rem, 2vw, 2rem);
+    }
+
+    :scope .hero-copy {
+      margin: 0 1rem;
+    }
+
+    :scope .hero-stage {
+      --stage-inset: 1rem;
+    }
+
+    :scope .xray-label {
+      padding: 0.5rem;
+      top: 0.75rem;
+    }
+
+    @media (min-width: 64rem) {
+      :scope .hero-copy {
+        margin: var(--stage-inset) 0 var(--stage-clear);
+      }
+
+      :scope .hero-stage {
+        --stage-inset: 1.75rem;
+      }
+    }
+
+    @media (min-width: 80rem) {
+      :scope .xray-label {
+        top: 3.5rem;
+        padding: 1rem;
+      }
+    }
+
+    /* WebKit can report blur support without compositing it. Keep moving text behind
+       the fixed controls from competing with their labels on that rendering path. */
+    @supports (-webkit-backdrop-filter: blur(1px)) {
+      :scope :is(.bar-edge, .dock-shell, .modal-panel) {
+        background: color-mix(in srgb, var(--bg-canvas) 76%, var(--dock-surface));
+      }
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      :scope .optical-grid {
+        display: none;
+      }
+
+      :scope :is(.bar-edge, .dock-shell, .modal-panel) {
+        background: var(--bg-canvas);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      :scope .optical-grid {
+        display: none;
+      }
+
+      :scope :is(.surface, .hero-copy, .reading-pane, .stage-frame, .xray-label, .bar-edge, .dock-shell, .modal-panel) {
+        background: var(--bg-canvas);
+        backdrop-filter: none;
+      }
+
+      :scope :is(.btn-face, .segmented, .field-box) {
+        backdrop-filter: none;
+      }
     }
   }
 
   @scope ([data-theme='claymorphism']:not([data-surface]), [data-surface='claymorphism']) to ([data-theme]) {
+    :scope :is(.segment:active, .switch:active .switch-knob) {
+      box-shadow: var(--btn-shadow-press);
+    }
+
     :scope .bar-edge {
       border-block-end: 0;
     }
@@ -2734,6 +2874,40 @@
 
   /* paper-craft: a plate mark pressed into the sheet around the mounted print */
   @scope ([data-theme='paper-craft']:not([data-surface]), [data-surface='paper-craft']) to ([data-theme]) {
+    :scope .lab-grid .surface::before {
+      content: '';
+      position: absolute;
+      inset: -0.65rem auto auto 12%;
+      width: clamp(5rem, 18%, 8rem);
+      height: 1.35rem;
+      rotate: -4deg;
+      background: rgb(225 214 186 / 0.72);
+      border: 1px solid rgb(106 84 46 / 0.2);
+      pointer-events: none;
+    }
+
+    :scope .lab-grid > :nth-child(even) .surface::before {
+      inset-inline: auto 12%;
+      rotate: 3deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :scope .lab-grid > :nth-child(1) { --tilt: -0.45deg; }
+      :scope .lab-grid > :nth-child(2) { --tilt: 0.35deg; }
+      :scope .lab-grid > :nth-child(3) { --tilt: 0.4deg; }
+      :scope .lab-grid > :nth-child(4) { --tilt: -0.3deg; }
+
+      /* Motion owns transform, leaving the independent rotate property for the paper. */
+      :scope .lab-grid .surface {
+        rotate: var(--tilt);
+        transition-property: rotate, box-shadow, border-color, background-color;
+      }
+
+      :scope .lab-grid .surface-slot:is(:hover, :focus-within) .surface {
+        rotate: 0deg;
+      }
+    }
+
     :scope .dock-shell {
       box-shadow: var(--shadow-card);
     }
@@ -2823,7 +2997,7 @@
     }
 
     :scope .btn[data-variant='secondary'] {
-      --btn-shadow-press: 0 0 0 transparent, 0 0 0 transparent, inset -3px -3px 7px rgb(255 255 255 / calc(0.8 * var(--sheen))), inset 4px 4px 9px color-mix(in srgb, var(--umbra) calc(20% * var(--shade)), transparent);
+      --btn-shadow-press: 0 0 0 transparent, 0 0 0 transparent, var(--recess);
     }
 
     :scope .bar-edge {
@@ -2836,14 +3010,68 @@
     }
   }
 
+  /* Flat's inverted tile needs its own ink, fields and interaction states. */
+  @scope (
+    [data-theme='flat-editorial']:not([data-palette], [data-surface]),
+    [data-palette='flat-editorial'][data-surface='flat-editorial']
+  ) to ([data-theme]) {
+    :scope .lab-grid > :nth-child(2) .surface {
+      color-scheme: dark;
+      color: #FFFFFF;
+      background: #18181B;
+      --text-primary: #FFFFFF;
+      --text-secondary: #D3D6E0;
+      --head-bg: #18181B;
+      --head-ink: #FFFFFF;
+      --head-meta: var(--text-secondary);
+      --tag-bg: #22C55E;
+      --tag-ink: #18181B;
+      --segment-bg: #323237;
+      --field-bg: #323237;
+      --well-bg: #323237;
+      --select-bg: #FFFFFF;
+      --select-ink: #18181B;
+      --switch-bg: #64646D;
+      --switch-bg-on: #22C55E;
+      --knob-bg-on: #18181B;
+      --track-fill: #3B82F6;
+      --hover-bg: #45454D;
+      --hover-ink: #FFFFFF;
+      --focus-color: #22C55E;
+      --state-valid: #22C55E;
+      --state-error: #FF9485;
+      --rule: 1px solid #45454D;
+      --btn-bg-hover: #22C55E;
+      --btn-ink-hover: #18181B;
+      --action-bg-hover: #22C55E;
+      --action-ink-hover: #18181B;
+    }
+
+    :scope .lab-grid > :nth-child(3) .surface {
+      --head-bg: var(--accent-secondary);
+      --tag-ink: var(--accent-secondary);
+    }
+
+    :scope .lab-grid > :nth-child(4) .surface {
+      background: #DCE6F7;
+      --segment-bg: #FFFFFF;
+      --hairline: #B5C5DF;
+    }
+  }
+
   /* flat-editorial: hovering changes the colour of a block, never its height */
   @scope ([data-theme='flat-editorial']:not([data-surface]), [data-surface='flat-editorial']) to ([data-theme]) {
     :scope .surface-head {
       transition: background-color var(--motion-duration) var(--motion-ease);
     }
 
-    :scope .dock-shell {
-      border-color: var(--text-primary);
+    :scope .field:is([data-state='error'], [data-state='valid']) .field-box {
+      box-shadow: none;
+      border-inline-start: 4px solid var(--state-valid);
+    }
+
+    :scope .field[data-state='error'] .field-box {
+      border-color: var(--state-error);
     }
 
     @media (hover: hover) {
@@ -2859,6 +3087,18 @@
 
   /* material-three: resting buttons are tonal already, so one that is switched on is filled */
   @scope ([data-theme='material-three']:not([data-surface]), [data-surface='material-three']) to ([data-theme]) {
+    :scope .lab-grid .btn[data-variant='accent'] {
+      --btn-shadow: var(--shadow-hover);
+      --face-bg: var(--tonal);
+      --face-ink: var(--tonal-ink);
+      --face-bg-hover: var(--btn2-bg-hover);
+      --face-ink-hover: var(--btn2-ink-hover);
+    }
+
+    :scope .lab-grid .btn[data-variant='accent'] .btn-face {
+      min-width: 5rem;
+    }
+
     :scope .btn[aria-pressed='true'] {
       --face-bg: var(--action-bg);
       --face-ink: var(--action-ink);

@@ -56,7 +56,7 @@ export function RemixLab() {
         })}
       </div>
 
-      <div className="min-w-0 lg:col-span-4">
+      <div className="reading-pane min-w-0 lg:col-span-4">
         <h3 className="title">Contrast guard</h3>
         <dl aria-live="polite" className="rule-b mt-4">
           {INKS.map(({ ink, label }) => {

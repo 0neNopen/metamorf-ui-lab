@@ -77,9 +77,9 @@ export function describeLook(base: ThemeDefinition, remix: RemixState | null): s
 
 /** Palette tokens that shadows are drawn in, in the order they are recognised. */
 const INKS = ['borderColor', 'accentPrimary', 'bgSurface', 'bgSurfaceAlt'] as const satisfies readonly (keyof ThemeTokens)[];
-/** Shadow colours that are near a token without being one. The second sheet of paper is the alternate surface. */
+/** Print the edges and both underlying sheets in the borrowed palette. */
 const STAND_INS: Partial<Record<ThemeId, Record<string, (typeof INKS)[number]>>> = {
-  'paper-craft': { '#E2D9C8': 'bgSurfaceAlt' },
+  'paper-craft': { '#EAE2D0': 'bgSurface', '#BEB29F': 'borderColor', '#E1D7C2': 'bgSurfaceAlt' },
 };
 
 /** On a dark ground a highlight has to be fainter and a shadow deeper, as --sheen and --shade are in themes.css. */

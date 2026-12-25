@@ -17,7 +17,7 @@ export function StudioFooter() {
 
   return (
     <footer className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="rule-t grid gap-x-10 gap-y-12 pt-10 md:pt-14 lg:grid-cols-12">
+      <div className="reading-pane rule-t grid gap-x-10 gap-y-12 pt-10 md:pt-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="meta text-ink">05 / Index</p>
           <p className="title mt-4">{current.name}</p>
@@ -71,7 +71,7 @@ export function StudioFooter() {
         </div>
       </div>
 
-      <p className="rule-t meta mt-12 flex flex-wrap justify-between gap-x-6 gap-y-1 pt-5">
+      <p className="reading-pane rule-t meta mt-12 flex flex-wrap justify-between gap-x-6 gap-y-1 pt-5">
         <span>METAMORF // LAB</span>
         <span>
           {THEMES.length} themes on show in {THEME_GROUPS.length} categories
