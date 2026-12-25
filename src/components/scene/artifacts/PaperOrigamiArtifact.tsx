@@ -1,9 +1,8 @@
 import { Edges } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Group } from 'three';
 import type { Point } from '../lines';
-import { Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 type Facet = readonly [Point, Point, Point];
 
@@ -87,15 +86,12 @@ function Sheet({ geometry, color, fold }: { geometry: BufferGeometry; color: str
 }
 
 export function PaperOrigamiArtifact({ tokens }: ArtifactProps) {
-  const { still } = useStage();
   const craneRef = useRef<Group>(null);
   const leftRef = useRef<Group>(null);
   const rightRef = useRef<Group>(null);
   const sunRef = useRef<Group>(null);
 
-  useFrame(({ clock }) => {
-    if (still) return;
-    const time = clock.elapsedTime;
+  useMovingParts((time) => {
     const beat = Math.sin(time * 1.5) * 0.2 + 0.24;
     if (rightRef.current) rightRef.current.rotation.z = beat;
     if (leftRef.current) leftRef.current.rotation.z = -beat;

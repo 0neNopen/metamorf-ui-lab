@@ -1,9 +1,8 @@
 import { Edges } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { BackSide, type Group } from 'three';
 import { HalftoneMaterial } from '../halftone';
-import { MAX_DELTA, Pivot, useStage, type ArtifactProps } from '../stage';
+import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 interface InkSolidProps {
   kind: 'icosahedron' | 'octahedron';
@@ -33,13 +32,10 @@ function InkSolid({ kind, size, color, ink }: InkSolidProps) {
 }
 
 export function NeobrutalArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const octaRef = useRef<Group>(null);
   const offcutRef = useRef<Group>(null);
 
-  useFrame((_state, frameDelta) => {
-    if (still) return;
-    const delta = Math.min(frameDelta, MAX_DELTA) * speed;
+  useMovingParts((_time, delta) => {
     if (octaRef.current) octaRef.current.rotation.y -= delta * 1.1;
     if (offcutRef.current) offcutRef.current.rotation.x += delta * 0.8;
   });

@@ -1,9 +1,8 @@
-import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { BoxGeometry, Color, Float32BufferAttribute, type Group } from 'three';
 import type { ThemeTokens } from '../../../themes/types';
 import type { Point } from '../lines';
-import { Pivot, useStage, type ArtifactProps } from '../stage';
+import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 /**
  * How far each face leans from its ink, in the order three.js builds a box: right, left, top, bottom,
@@ -65,15 +64,13 @@ function FlatPlane({ size, ink }: { size: Point; ink: string }) {
 }
 
 export function FlatPlanesArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const planesRef = useRef<Group>(null);
 
-  useFrame(({ clock }) => {
-    if (still) return;
+  useMovingParts((time) => {
     planesRef.current?.children.forEach((plane, index) => {
       const { at, slide } = PLANES[index];
       if (!slide) return;
-      const reach = shuttle(clock.elapsedTime * speed, index / 4);
+      const reach = shuttle(time, index / 4);
       plane.position.set(at[0] + slide[0] * reach, at[1] + slide[1] * reach, at[2] + slide[2] * reach);
     });
   });

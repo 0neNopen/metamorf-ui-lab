@@ -1,7 +1,6 @@
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { ExtrudeGeometry, Shape, type Mesh } from 'three';
-import { Pivot, ShadowFloor, useStage, type ArtifactProps } from '../stage';
+import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const HALF = 0.85;
 const NOTCH = 0.05;
@@ -26,12 +25,10 @@ const NOTCHED_CUBE = createNotchedCube();
 const NICHE = (HALF + NOTCH) / 2;
 
 export function SwissArtifact({ tokens }: ArtifactProps) {
-  const { still } = useStage();
   const discRef = useRef<Mesh>(null);
 
-  useFrame(({ clock }) => {
-    if (!discRef.current || still) return;
-    discRef.current.position.y = 0.42 + Math.sin(clock.elapsedTime * 0.7) * 0.05;
+  useMovingParts((time) => {
+    if (discRef.current) discRef.current.position.y = 0.42 + Math.sin(time * 0.7) * 0.05;
   });
 
   return (

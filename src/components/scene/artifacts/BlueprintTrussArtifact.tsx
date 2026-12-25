@@ -1,9 +1,8 @@
 import { Edges, Line } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
 import type { Point } from '../lines';
-import { approach, MAX_DELTA, Pivot, useStage, type ArtifactProps } from '../stage';
+import { approach, Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const BAYS = 5;
 const BAY = 0.6;
@@ -73,14 +72,11 @@ function Solid({ size, at, fill, ink }: { size: Point; at: Point; fill: string; 
 }
 
 export function BlueprintTrussArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const loadRef = useRef<Group>(null);
 
-  useFrame(({ clock }, frameDelta) => {
+  useMovingParts((time, delta) => {
     const load = loadRef.current;
-    if (!load || still) return;
-    const target = loadAt(clock.elapsedTime * speed);
-    load.position.x = approach(load.position.x, target, 26, Math.min(frameDelta, MAX_DELTA));
+    if (load) load.position.x = approach(load.position.x, loadAt(time), 26, delta);
   });
 
   const { bgSurface: fill, bgSurfaceAlt: plate, textPrimary: ink, accentPrimary: callout } = tokens;

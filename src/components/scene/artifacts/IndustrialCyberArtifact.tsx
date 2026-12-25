@@ -1,9 +1,8 @@
 import { Environment, Lightformer, Line } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { BoxGeometry, EdgesGeometry, LatheGeometry, Vector2, type Group } from 'three';
 import { dialSegments, type Point } from '../lines';
-import { MAX_DELTA, Pivot, useStage, type ArtifactProps } from '../stage';
+import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const CAGE = 1.24;
 const BRACKET = 0.34;
@@ -56,13 +55,10 @@ const STUDIO = (
 );
 
 export function IndustrialCyberArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const coreRef = useRef<Group>(null);
   const dialRef = useRef<Group>(null);
 
-  useFrame((_state, frameDelta) => {
-    if (still) return;
-    const delta = Math.min(frameDelta, MAX_DELTA) * speed;
+  useMovingParts((_time, delta) => {
     if (coreRef.current) coreRef.current.rotation.y -= delta * 0.9;
     if (dialRef.current) dialRef.current.rotation.y += delta * 0.35;
   });
