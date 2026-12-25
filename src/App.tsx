@@ -8,6 +8,7 @@ import { TopBar } from './components/chrome/TopBar';
 import { HeroStage } from './components/sections/HeroStage';
 import { LiveLabSection } from './components/sections/LiveLabSection';
 import { StudioFooter } from './components/sections/StudioFooter';
+import { ThemeXRaySection } from './components/sections/ThemeXRaySection';
 import { TokenInspector } from './components/sections/TokenInspector';
 import { useTheme } from './context/ThemeContext';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
@@ -38,6 +39,7 @@ export function App() {
       <main className="overflow-x-clip pb-32">
         <HeroStage scroll={scroll} />
         <LiveLabSection />
+        <ThemeXRaySection />
         <TokenInspector />
         <StudioFooter />
       </main>

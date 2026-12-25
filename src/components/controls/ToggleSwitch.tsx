@@ -5,9 +5,10 @@ interface ToggleSwitchProps {
   hint: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  tabIndex?: number;
 }
 
-export function ToggleSwitch({ label, hint, checked, onChange }: ToggleSwitchProps) {
+export function ToggleSwitch({ label, hint, checked, onChange, tabIndex }: ToggleSwitchProps) {
   const id = useId();
   return (
     <button
@@ -17,6 +18,7 @@ export function ToggleSwitch({ label, hint, checked, onChange }: ToggleSwitchPro
       aria-labelledby={`${id}-label`}
       aria-describedby={`${id}-hint`}
       className="switch"
+      tabIndex={tabIndex}
       onClick={() => onChange(!checked)}
     >
       <span className="min-w-0">

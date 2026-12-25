@@ -71,7 +71,7 @@ export function TokenInspector() {
     <section id="inspector" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
       <div data-scroll-anchor className="rule-t grid items-end gap-x-10 gap-y-4 pt-10 md:pt-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="meta text-ink">03 / Tokens</p>
+          <p className="meta text-ink">04 / Tokens</p>
           <KineticHeading as="h2" text="Token inspector" className="title-lg mt-4" />
         </div>
         <p className="max-w-[55ch] lg:col-span-5">

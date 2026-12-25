@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentProps,
   type MouseEvent,
   type ReactNode,
 } from 'react';
@@ -185,6 +186,20 @@ export function ThemeProvider({ initialThemeId, children }: { initialThemeId: Th
   );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
+}
+
+/**
+ * Draws its children in a theme of their own, whatever the page is wearing. The attribute carries the
+ * tokens, and the context carries what CSS cannot: the way buttons in here move.
+ */
+export function ThemeScope({ themeId, ...props }: { themeId: ThemeId } & ComponentProps<'div'>) {
+  const page = useTheme();
+  const value = useMemo(() => ({ ...page, theme: getTheme(themeId) }), [page, themeId]);
+  return (
+    <ThemeContext value={value}>
+      <div {...props} data-theme={themeId} />
+    </ThemeContext>
+  );
 }
 
 export function useTheme(): ThemeContextValue {
