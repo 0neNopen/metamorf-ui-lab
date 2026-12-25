@@ -31,11 +31,16 @@
 }
 
 @layer base {
-  html {
+  /* A nested theme paints its own canvas and sets its own type, exactly as the page does. */
+  html,
+  [data-theme] {
     background: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
     font-weight: var(--body-weight);
+  }
+
+  html {
     scrollbar-gutter: stable;
     scrollbar-color: var(--text-secondary) var(--bg-canvas);
     -webkit-text-size-adjust: 100%;
@@ -75,7 +80,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus-color);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: 3px;
   }
 
@@ -380,7 +385,7 @@
   .segment:has(:focus-visible),
   .segment:focus-visible {
     z-index: 1;
-    outline: 2px solid var(--focus-color);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: 2px;
   }
 
@@ -474,12 +479,12 @@
   }
 
   .range-input:focus-visible::-webkit-slider-thumb {
-    outline: 2px solid var(--focus-color);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: 3px;
   }
 
   .range-input:focus-visible::-moz-range-thumb {
-    outline: 2px solid var(--focus-color);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: 3px;
   }
 
@@ -550,7 +555,7 @@
   }
 
   .field-box:focus-within {
-    outline: 2px solid var(--focus-color);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: 2px;
   }
 
