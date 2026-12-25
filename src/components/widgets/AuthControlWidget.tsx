@@ -50,7 +50,7 @@ export function AuthControlWidget() {
             type="button"
             role="tab"
             id={`${id}-${tabId}`}
-            aria-controls={`${id}-panel`}
+            aria-controls={`${id}-${tabId}-panel`}
             aria-selected={tab === tabId}
             tabIndex={tab === tabId ? 0 : -1}
             className="segment"
@@ -60,8 +60,23 @@ export function AuthControlWidget() {
           </button>
         ))}
       </div>
-      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${tab}`} className="flex flex-1 flex-col pt-6">
-        {tab === 'signin' ? <SignInForm /> : <PreferencesForm />}
+      <div
+        id={`${id}-signin-panel`}
+        role="tabpanel"
+        aria-labelledby={`${id}-signin`}
+        hidden={tab !== 'signin'}
+        className={tab === 'signin' ? 'flex flex-1 flex-col pt-6' : 'hidden'}
+      >
+        <SignInForm />
+      </div>
+      <div
+        id={`${id}-preferences-panel`}
+        role="tabpanel"
+        aria-labelledby={`${id}-preferences`}
+        hidden={tab !== 'preferences'}
+        className={tab === 'preferences' ? 'flex flex-1 flex-col pt-6' : 'hidden'}
+      >
+        <PreferencesForm />
       </div>
     </ThemeCard>
   );

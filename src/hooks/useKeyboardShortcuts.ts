@@ -33,9 +33,20 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (acceptsText(event.target) || document.querySelector('dialog[open]')) return;
 
+    const blurDockFocus = () => {
+      if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.dock-shell')) {
+        document.activeElement.blur();
+      }
+    };
+
     const themeId = THEME_BY_KEY.get(key);
-    if (themeId) handlers.onSelectTheme(themeId);
-    else if (key === 'r') handlers.onRandomize();
+    if (themeId) {
+      blurDockFocus();
+      handlers.onSelectTheme(themeId);
+    } else if (key === 'r') {
+      blurDockFocus();
+      handlers.onRandomize();
+    }
   });
 
   useEffect(() => {

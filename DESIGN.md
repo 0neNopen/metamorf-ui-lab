@@ -188,7 +188,7 @@ All colors below are **100% solid curated values** verified for WCAG AA (`>= 4.5
   - `--bg-surface`: `#12100C`
   - `--bg-surface-alt`: `#1C1810`
   - `--text-primary`: `#E8A838` *(WCAG AAA contrast ~9.4:1 on `#0B0A08`)*
-  - `--text-secondary`: `#A67828`
+  - `--text-secondary`: `#B5842E`
   - `--accent-primary`: `#F5C76B`
   - `--accent-contrast`: `#0B0A08`
   - `--border-color`: `#5C4317`
