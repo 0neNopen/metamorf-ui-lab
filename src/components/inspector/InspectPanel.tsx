@@ -70,14 +70,18 @@ export function InspectPanel() {
   return (
     <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
       <div className="min-w-0 lg:col-span-7">
-        <h3 className="title">Colour and contrast</h3>
+        <h3 data-scroll-anchor className="title">
+          Colour and contrast
+        </h3>
         <ul className="rule-b mt-4">
           {COLOR_ROWS.map((row) => (
             <ColorRow key={row.token} theme={effectiveTheme} {...row} />
           ))}
         </ul>
 
-        <h3 className="title mt-12">Typefaces</h3>
+        <h3 data-scroll-anchor className="title mt-12">
+          Typefaces
+        </h3>
         <ul className="rule-b mt-4">
           {FONT_ROWS.map(({ token, role, sample, className }) => (
             <li key={token} className="rule-t grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
@@ -92,7 +96,9 @@ export function InspectPanel() {
       </div>
 
       <div className="min-w-0 lg:col-span-5">
-        <h3 className="title">Geometry and depth</h3>
+        <h3 data-scroll-anchor className="title">
+          Geometry and depth
+        </h3>
         <div className="mt-4 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-6 gap-y-2">
           {/* A bare surface, so radius, border and shadow can be read without content on top. */}
           <div className="surface mt-2 h-28! w-26" aria-hidden="true" />
@@ -171,7 +177,9 @@ function Export() {
 
   return (
     <div className="mt-12">
-      <h3 className="title">Export</h3>
+      <h3 data-scroll-anchor className="title">
+        Export
+      </h3>
       <SegmentedControl
         label="Export format"
         className="mt-4 w-full"
@@ -188,9 +196,9 @@ function Export() {
         <code>{code}</code>
       </pre>
       <CopyButton
-        key={`${format} ${look}`}
         className="mt-4"
         text={() => code}
+        subject={`${format} ${look}`}
         label={`Copy ${noun}`}
         copied="Copied"
         failed="Select the block and copy"
