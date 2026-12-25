@@ -26,9 +26,9 @@ export function HeroStage({ scroll }: { scroll: ScrollBridge }) {
 
       <div className="hero-copy">
         <div className="meta flex justify-between gap-6">
-          <span className="text-ink">01 / Hero</span>
+          <span className="text-ink">01 / Stage</span>
           <span>
-            Exhibit {theme.shortcutKey} of {THEMES.length}
+            Exhibit {THEMES.indexOf(theme) + 1} of {THEMES.length}
           </span>
         </div>
 
