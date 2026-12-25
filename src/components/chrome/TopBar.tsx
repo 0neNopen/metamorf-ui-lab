@@ -7,7 +7,7 @@ import { ThemeButton, ThemeLink } from '../motion/ThemeButton';
 const ICON = { size: 18, strokeWidth: 2.25, 'aria-hidden': true } as const;
 
 export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
-  const { theme, randomizeTheme } = useTheme();
+  const { theme, effectiveTheme, remix, randomizeTheme, resetRemix } = useTheme();
 
   return (
     <header className="bar-edge sticky top-0 z-30">
@@ -20,10 +20,19 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
         </a>
 
         <p className="ms-4 hidden min-w-0 items-center gap-3 lg:flex" aria-live="polite">
-          <SwatchDots colors={theme.swatches} />
+          <SwatchDots colors={effectiveTheme.swatches} />
           <span className="truncate text-sm font-semibold">{theme.name}</span>
           <span className="meta truncate">{theme.era}</span>
         </p>
+
+        {remix && (
+          <div className="remix-badge">
+            <span className="meta">Remixed</span>
+            <button type="button" className="text-link" onClick={(event) => resetRemix(originOf(event))}>
+              Reset<span className="sr-only"> to {theme.name}</span>
+            </button>
+          </div>
+        )}
 
         <nav aria-label="Studio" className="ms-auto flex items-center gap-2 sm:gap-3">
           <ThemeLink href="#inspector" variant="secondary" iconOnly className="sm:hidden" aria-label="Token inspector">

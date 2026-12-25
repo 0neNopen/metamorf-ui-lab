@@ -7,7 +7,8 @@ import { SwatchDots } from './SwatchDots';
 interface ThemeSelectProps {
   label: string;
   value: ThemeId;
-  onChange: (id: ThemeId) => void;
+  /** Also passes the select, for effects that start where the choice was made. */
+  onChange: (id: ThemeId, select: HTMLSelectElement) => void;
 }
 
 /** A native select over the whole collection by category, which brings type-ahead and the phone's own picker. */
@@ -25,7 +26,7 @@ export function ThemeSelect({ label, value, onChange }: ThemeSelectProps) {
           className="field-input select-input"
           value={value}
           onChange={({ currentTarget }) => {
-            if (isThemeId(currentTarget.value)) onChange(currentTarget.value);
+            if (isThemeId(currentTarget.value)) onChange(currentTarget.value, currentTarget);
           }}
         >
           {THEME_GROUPS.map(({ category, themes }) => (

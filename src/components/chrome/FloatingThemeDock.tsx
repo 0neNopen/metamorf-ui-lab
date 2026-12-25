@@ -22,8 +22,8 @@ const ICON = { size: 18, strokeWidth: 2.25, 'aria-hidden': true } as const;
  * the shell never changes size, so the filters stay under the pointer while the strip beside them does.
  */
 export function FloatingThemeDock({ onOpenPalette }: { onOpenPalette: () => void }) {
-  const { theme: current, setTheme } = useTheme();
-  const { motion: profile } = current;
+  const { theme: current, effectiveTheme, setTheme } = useTheme();
+  const { motion: profile } = effectiveTheme;
   const stripRef = useRef<HTMLUListElement>(null);
   const [filter, setFilter] = useState<DockFilter>('All');
   const [ends, setEnds] = useState({ start: true, end: false });

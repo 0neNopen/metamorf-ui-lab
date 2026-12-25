@@ -224,5 +224,5 @@ export function Backdrop({ pattern, className }: { pattern: BackdropPattern; cla
 }
 
 export function AmbientBackdrop() {
-  return <Backdrop pattern={useTheme().theme.backdropPattern} className="fixed" />;
+  return <Backdrop pattern={useTheme().effectiveTheme.backdropPattern} className="fixed" />;
 }

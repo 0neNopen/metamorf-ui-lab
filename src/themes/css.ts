@@ -1,4 +1,4 @@
-import type { ThemeDefinition, ThemeTokens } from './types';
+import type { MotionProfile, ThemeDefinition, ThemeTokens } from './types';
 
 /** The CSS custom property behind each token, in export order. */
 export const TOKEN_VARIABLES = {
@@ -22,21 +22,33 @@ export const TOKEN_VARIABLES = {
   fontMono: '--font-mono',
 } as const satisfies Record<keyof ThemeTokens, `--${string}`>;
 
-export const TOKEN_KEYS = Object.keys(TOKEN_VARIABLES) as (keyof ThemeTokens)[];
+const MOTION_VARIABLES = {
+  duration: '--motion-duration',
+  durationLong: '--motion-duration-long',
+  easing: '--motion-ease',
+} as const satisfies Partial<Record<keyof MotionProfile, `--${string}`>>;
 
-/** A paste-ready `:root` block for the given theme. */
-export function buildRootCss(theme: ThemeDefinition): string {
-  const lines = TOKEN_KEYS.map((key) => `  ${TOKEN_VARIABLES[key]}: ${theme.tokens[key]};`);
-  return [`/* Metamorf UI Lab: ${theme.name} */`, ':root {', ...lines, '}', ''].join('\n');
+/** Every custom property a theme promises, with its value: the token contract, then motion. */
+export function cssVariables({ tokens, motion }: ThemeDefinition): [name: `--${string}`, value: string][] {
+  return [
+    ...Object.entries(TOKEN_VARIABLES).map(([key, name]): [`--${string}`, string] => [
+      name,
+      tokens[key as keyof ThemeTokens],
+    ]),
+    ...Object.entries(MOTION_VARIABLES).map(([key, name]): [`--${string}`, string] => [
+      name,
+      motion[key as keyof typeof MOTION_VARIABLES],
+    ]),
+  ];
 }
 
 /**
- * Names the tokens whose stylesheet value differs from the registry. Both files are mandated, so a
- * new theme could otherwise ship with 3D colours and exported CSS that disagree with the page.
+ * Names the properties whose stylesheet value differs from the registry. Both files are mandated, so
+ * a new theme could otherwise ship with 3D colours and exported CSS that disagree with the page.
  */
 export function findTokenDrift(theme: ThemeDefinition, styles: CSSStyleDeclaration): string[] {
   const normalize = (value: string) => value.replace(/\s+/g, ' ').replaceAll('"', "'").trim();
-  return TOKEN_KEYS.filter(
-    (key) => normalize(styles.getPropertyValue(TOKEN_VARIABLES[key])) !== normalize(theme.tokens[key]),
-  ).map((key) => TOKEN_VARIABLES[key]);
+  return cssVariables(theme)
+    .filter(([name, value]) => normalize(styles.getPropertyValue(name)) !== normalize(value))
+    .map(([name]) => name);
 }

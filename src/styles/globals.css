@@ -742,6 +742,88 @@
     color: var(--state-valid);
   }
 
+  /* ------------------------------------------------------------ Remix Lab */
+
+  .sample-frame {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    border: 1px solid var(--dot-ring);
+    border-radius: min(var(--radius-card), 10px);
+  }
+
+  /* A track with a marker that crosses it on the curve the page is using. */
+  .runway {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: min(var(--radius-button), 0.75rem);
+  }
+
+  .runway::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    border-block-start: 1px solid var(--outline);
+    content: '';
+  }
+
+  .runway-marker {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--action-bg);
+    border: 1px solid var(--outline);
+    border-radius: min(var(--radius-button), 50%);
+    translate: 0 -50%;
+    transition: inset-inline-start var(--motion-duration-long) var(--motion-ease);
+  }
+
+  .runway[data-sent='true'] .runway-marker {
+    inset-inline-start: calc(100% - 1.5rem);
+  }
+
+  .remix-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    background: color-mix(in srgb, var(--bg-surface), var(--bg-canvas) 55%);
+    color: var(--text-primary);
+    border: 1px solid var(--outline);
+    border-radius: min(var(--radius-button), 1.375rem);
+  }
+
+  .remix-badge > .meta {
+    padding-inline: 0.875rem 0.25rem;
+    color: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .remix-badge > button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* No room beside the logo on a phone, so the badge hangs from the bar like a tab. */
+  @media (max-width: 39.99rem) {
+    .remix-badge {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-end: 1rem;
+      border-block-start: 0;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+  }
+
   /* ----------------------------------------------------------- Theme X-Ray */
 
   .xray-tools {
