@@ -6,6 +6,7 @@ const SHORTCUTS: readonly { keys: readonly string[]; action: string }[] = [
   { keys: ['1 to 8'], action: 'Jump to one of the first eight themes' },
   { keys: ['[', ']'], action: 'Step to the previous or next theme' },
   { keys: ['R'], action: 'Pick a different theme at random' },
+  { keys: ['M'], action: 'Turn interface sound on or off' },
   { keys: ['Ctrl K', '⌘ K'], action: 'Search the collection' },
   { keys: ['Esc'], action: 'Close whatever is open' },
 ];

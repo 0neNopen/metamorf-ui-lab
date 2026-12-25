@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { flushSync } from 'react-dom';
 import { holdScrollAnchor } from '../hooks/useLenisScroll';
+import { playSound } from '../lib/sound';
 import { prefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { findTokenDrift, TOKEN_VARIABLES } from '../themes/css';
 import { DEFAULT_THEME_ID, getTheme, isThemeId, neighbourOf, THEMES } from '../themes/registry';
@@ -185,6 +186,7 @@ export function ThemeProvider({ initialLook, children }: { initialLook: Look; ch
 
   const changeLook = useCallback((next: Look, origin?: RippleOrigin) => {
     requestedRef.current = next;
+    playSound(resolveEffectiveTheme(getTheme(next.themeId), next.remix).soundProfile, 'switch');
 
     const commit = () => {
       holdScrollAnchor(() => {

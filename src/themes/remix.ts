@@ -169,6 +169,7 @@ export function resolveEffectiveTheme(base: ThemeDefinition, remix: RemixState |
     swatches: palette.swatches,
     backdropPattern: surface.backdropPattern,
     surfaceParadigm: surface.surfaceParadigm,
+    soundProfile: surface.soundProfile,
     motionPersonality: motion.motionPersonality,
     motion: motion.motion,
     tokens,

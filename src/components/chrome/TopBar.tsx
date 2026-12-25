@@ -1,4 +1,5 @@
-import { Search, Shuffle, SwatchBook } from 'lucide-react';
+import { Search, Shuffle, SwatchBook, Volume2, VolumeX } from 'lucide-react';
+import { useStudioSettings } from '../../context/StudioSettingsContext';
 import { originOf, useTheme } from '../../context/ThemeContext';
 import { MODIFIER_KEY } from '../../lib/platform';
 import { SwatchDots } from '../controls/SwatchDots';
@@ -8,6 +9,8 @@ const ICON = { size: 18, strokeWidth: 2.25, 'aria-hidden': true } as const;
 
 export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const { theme, effectiveTheme, remix, randomizeTheme, resetRemix } = useTheme();
+  const { settings, updateSettings } = useStudioSettings();
+  const { sound } = settings;
 
   return (
     <header className="bar-edge sticky top-0 z-30">
@@ -16,7 +19,7 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           href="#hero"
           className="flex min-h-11 flex-none items-center font-mono text-sm font-bold tracking-tight text-ink"
         >
-          METAMORF // LAB
+          METAMORF<span className="max-[374px]:sr-only">&nbsp;// LAB</span>
         </a>
 
         <p className="ms-4 hidden min-w-0 items-center gap-3 lg:flex" aria-live="polite">
@@ -44,6 +47,21 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           >
             Tokens
           </a>
+
+          <ThemeButton
+            variant="secondary"
+            iconOnly
+            aria-label="Interface sound"
+            aria-keyshortcuts="M"
+            aria-pressed={sound}
+            onClick={() => updateSettings({ sound: !sound })}
+          >
+            {sound ? <Volume2 {...ICON} /> : <VolumeX {...ICON} />}
+          </ThemeButton>
+          {/* The M key changes the setting without moving focus here, so the change is also announced. */}
+          <span role="status" className="sr-only">
+            {sound ? 'Sound on' : 'Sound off'}
+          </span>
 
           <ThemeButton
             variant="secondary"
