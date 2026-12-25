@@ -63,4 +63,5 @@ Execute cleanly in modular phases, verifying as you go:
    - Run `npx tsc --noEmit` and `npm run build` — verify 0 errors.
    - Run static anti-slop scan: verify **0 CSS gradient matches** (`linear-gradient`, `radial-gradient`, `conic-gradient`, `bg-gradient`), **0 neon glow shadows**, **0 `any` types**, **0 console errors**.
    - Launch dev server and inspect ALL 8 themes visually at `1440x900` (Desktop) and `375x812` (Mobile), testing every interactive widget, theme ripple, `Ctrl+K`, and CSS copy button.
-   - Complete every check in [`REVIEW_CHECKLIST.md`](./REVIEW_CHECKLIST.md) and commit clean, logical commits on a feature branch or `main` (per user instruction).
+   - Complete every check in [`REVIEW_CHECKLIST.md`](./REVIEW_CHECKLIST.md) (and [`PHASE2_REVIEW_CHECKLIST.md`](./PHASE2_REVIEW_CHECKLIST.md) when executing Phase 2).
+   - **GIT RULE (STRICT):** Work and commit ONLY on your local feature branch (e.g., `feat/phase-2-lab`). **DO NOT switch to `main`, DO NOT merge to `main`, and DO NOT `git push` to GitHub.** Leave the feature branch clean and committed locally so the reviewing agent (Antigravity) can audit, merge, and push to `main`.
