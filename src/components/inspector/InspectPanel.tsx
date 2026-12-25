@@ -155,7 +155,7 @@ const FORMAT_OPTIONS = EXPORT_FORMATS.map(({ value, label, detail }) => ({
   value,
   // On phones the second half takes a line of its own, so that all three fit side by side.
   label: (
-    <span className="leading-tight">
+    <span className="text-center leading-tight">
       {label}
       <span className="max-sm:block">{detail}</span>
     </span>
