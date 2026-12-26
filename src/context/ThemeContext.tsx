@@ -42,7 +42,7 @@ interface ThemeContextValue {
   effectiveTheme: ThemeDefinition;
   remix: RemixState | null;
   /** Puts on a pure preset, which ends any remix. Without an origin the ripple starts at the viewport centre. */
-  setTheme: (id: ThemeId, origin?: RippleOrigin) => void;
+  setTheme: (id: ThemeId, origin?: RippleOrigin | 'scrub') => void;
   randomizeTheme: (origin?: RippleOrigin) => void;
   /** One theme along in registry order, wrapping at both ends. */
   stepTheme: (step: 1 | -1) => void;
@@ -184,11 +184,13 @@ export function ThemeProvider({ initialLook, children }: { initialLook: Look; ch
   const requestedRef = useRef<Look>(initialLook);
   const rippleRef = useRef<ViewTransition | null>(null);
 
-  const changeLook = useCallback((next: Look, origin?: RippleOrigin) => {
+  const changeLook = useCallback((next: Look, origin?: RippleOrigin | 'scrub') => {
     requestedRef.current = next;
-    playSound(resolveEffectiveTheme(getTheme(next.themeId), next.remix).soundProfile, 'switch');
+    playSound(resolveEffectiveTheme(getTheme(next.themeId), next.remix).soundProfile, origin === 'scrub' ? 'tap' : 'switch');
 
     const commit = () => {
+      // A skipped transition can still run its update callback after a newer scrub.
+      if (requestedRef.current !== next) return;
       holdScrollAnchor(() => {
         // The attributes go first so layout effects below measure the new look.
         applyLook(next);
@@ -196,6 +198,18 @@ export function ThemeProvider({ initialLook, children }: { initialLook: Look; ch
       });
     };
 
+    if (origin === 'scrub') {
+      rippleRef.current?.skipTransition();
+      // Resolve ink and surfaces in the same style pass, even across light/dark stops.
+      const root = document.documentElement;
+      root.dataset.scrubbing = '';
+      try {
+        commit();
+      } finally {
+        delete root.dataset.scrubbing;
+      }
+      return;
+    }
     if (!canRipple()) {
       commit();
       return;
@@ -213,7 +227,7 @@ export function ThemeProvider({ initialLook, children }: { initialLook: Look; ch
   }, []);
 
   const setTheme = useCallback(
-    (themeId: ThemeId, origin?: RippleOrigin) => {
+    (themeId: ThemeId, origin?: RippleOrigin | 'scrub') => {
       const { themeId: current, remix } = requestedRef.current;
       if (themeId !== current || remix !== null) changeLook({ themeId, remix: null }, origin);
     },

@@ -175,6 +175,8 @@ export interface Scene3DConfig {
 
 export interface ThemeDefinition {
   id: ThemeId;
+  /** Station on the design timeline. The era also names earlier influences. */
+  year: number;
   /** '1' through '8'. Later themes have none and are reached with the bracket keys. */
   shortcutKey: string | null;
   category: ThemeCategory;
