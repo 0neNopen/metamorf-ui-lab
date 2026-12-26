@@ -4,7 +4,8 @@ import { useSpatialStage } from '../../context/SpatialStageContext';
 import { useStudioSettings } from '../../context/StudioSettingsContext';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useTheme } from '../../context/ThemeContext';
-import { COMPOSITIONS, sampleSpectrum, stepAt, STEPS_PER_BAR } from '../../data/compositions';
+import { sampleSpectrum, stepAt, STEPS_PER_BAR } from '../../data/compositions';
+import { TRACKS, type StressProps } from '../../data/stress';
 import { useElementInView } from '../../hooks/useElementInView';
 import { formatClock } from '../../lib/format';
 import { barCount, drawBars, readVisualizerTokens } from '../../lib/visualizer';
@@ -39,11 +40,12 @@ function advanceMeter({ target, level, peak }: Meter, count: number, delta: numb
   return resting;
 }
 
-export function AudioSynthWidget() {
+export function AudioSynthWidget({ stressMode }: StressProps) {
+  const tracks = TRACKS[stressMode];
   const { effectiveTheme } = useTheme();
   const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(72);
+  const [volume, setVolume] = useState(stressMode === 'error-storm' ? 0 : 72);
   const { synthPulseRef } = useSpatialStage().signals;
   const { settings } = useStudioSettings();
   const reduced = usePrefersReducedMotion();
@@ -58,7 +60,7 @@ export function AudioSynthWidget() {
   const matrixRef = useRef<HTMLDivElement>(null);
   // The margin starts drawing just before the canvas scrolls in, so it never arrives blank.
   const visible = useElementInView(canvasRef, '25%');
-  const track = COMPOSITIONS[trackIndex];
+  const track = tracks[trackIndex];
 
   const seek = (seconds: number) => {
     clockRef.current = seconds;
@@ -67,7 +69,7 @@ export function AudioSynthWidget() {
   };
 
   const selectTrack = (offset: number) => {
-    setTrackIndex((index) => (index + offset + COMPOSITIONS.length) % COMPOSITIONS.length);
+    setTrackIndex((index) => (index + offset + tracks.length) % tracks.length);
     seek(0);
   };
 
@@ -93,7 +95,7 @@ export function AudioSynthWidget() {
         clockRef.current += delta;
         if (clockRef.current >= track.duration) {
           clockRef.current = 0;
-          setTrackIndex((index) => (index + 1) % COMPOSITIONS.length);
+          setTrackIndex((index) => (index + 1) % tracks.length);
           return;
         }
       }
@@ -156,18 +158,22 @@ export function AudioSynthWidget() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [track, playing, volume, visible, meter, effectiveTheme, synthPulseRef]);
+  }, [track, tracks, playing, volume, visible, meter, effectiveTheme, synthPulseRef]);
 
   return (
     <ThemeCard index="A" title="Synth console"
-      note={playing && !reduced && settings.rotation > 0 ? 'Syncing with 3D' : 'Visual only, no sound'}
+      note={stressMode === 'error-storm' && volume === 0 ? 'Critical · No signal'
+        : playing && !reduced && settings.rotation > 0 ? 'Syncing with 3D' : 'Visual only, no sound'}
       className="lg:col-span-7">
+      {stressMode === 'error-storm' && volume === 0 && (
+        <p className="stress-alert mb-4" role="alert">Volume is zero. Raise it to restore the meter and 3D pulse.</p>
+      )}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className="text-lg leading-snug font-semibold" aria-live="polite">
           {track.title}
         </p>
         <p className="meta">
-          {trackIndex + 1} of {COMPOSITIONS.length}, {track.bpm} BPM, {track.key}
+          {trackIndex + 1} of {tracks.length}, {track.bpm} BPM, {track.key}
         </p>
       </div>
 
