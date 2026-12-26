@@ -4,6 +4,7 @@ import './styles/globals.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { SpatialStageProvider } from './context/SpatialStageContext';
 import { StudioSettingsProvider } from './context/StudioSettingsContext';
 import { applyLook, resolveInitialLook, ThemeProvider } from './context/ThemeContext';
 
@@ -18,7 +19,9 @@ createRoot(container).render(
   <StrictMode>
     <ThemeProvider initialLook={initialLook}>
       <StudioSettingsProvider>
-        <App />
+        <SpatialStageProvider>
+          <App />
+        </SpatialStageProvider>
       </StudioSettingsProvider>
     </ThemeProvider>
   </StrictMode>,
