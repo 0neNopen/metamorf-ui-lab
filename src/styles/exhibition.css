@@ -299,6 +299,7 @@
     justify-content: space-between;
     gap: 0.5rem;
     pointer-events: none;
+    user-select: none;
   }
 
   .museum-top > * {
@@ -341,6 +342,7 @@
     box-shadow: var(--shadow-card);
     background: var(--bg-surface);
     backdrop-filter: var(--backdrop-blur);
+    user-select: none;
   }
 
   .museum-controls, .museum-compare, .instrument-pair {
@@ -356,6 +358,9 @@
 
   .museum-controls .segment {
     padding-inline: 0.4rem;
+  }
+
+  .museum-controls .segment:not(:has(:checked)) {
     color: var(--text-primary);
   }
 
