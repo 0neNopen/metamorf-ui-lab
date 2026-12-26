@@ -2772,9 +2772,10 @@
       }
     }
 
-    /* WebKit can report blur support without compositing it. Keep moving text behind
-       the fixed controls from competing with their labels on that rendering path. */
-    @supports (-webkit-backdrop-filter: blur(1px)) {
+    /* Legacy WebKit without unprefixed backdrop-filter can struggle to composite blur cleanly.
+       Restrict this denser backing strictly to prefixed-only engines so Chrome, Edge, and modern
+       Safari preserve authentic translucent frosted glass on chrome bars. */
+    @supports (-webkit-backdrop-filter: blur(1px)) and (not (backdrop-filter: blur(1px))) {
       :scope :is(.bar-edge, .dock-shell, .modal-panel) {
         background: color-mix(in srgb, var(--bg-canvas) 76%, var(--dock-surface));
       }
