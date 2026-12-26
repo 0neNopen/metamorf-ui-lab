@@ -1,5 +1,8 @@
+import { Download } from 'lucide-react';
 import { useState } from 'react';
+import { useSpatialStage } from '../../context/SpatialStageContext';
 import { useTheme } from '../../context/ThemeContext';
+import type { PosterFormat } from '../../lib/poster';
 import { contrastRatio, formatColor, wcagLevel } from '../../themes/contrast';
 import { TOKEN_VARIABLES } from '../../themes/css';
 import { EXPORT_FORMATS, type ExportFormat } from '../../themes/exporters';
@@ -7,6 +10,7 @@ import { describeLook } from '../../themes/remix';
 import type { ThemeDefinition, ThemeTokens } from '../../themes/types';
 import { CopyButton } from '../controls/CopyButton';
 import { SegmentedControl } from '../controls/SegmentedControl';
+import { ThemeButton } from '../motion/ThemeButton';
 
 type ColorToken =
   | 'bgCanvas'
@@ -115,7 +119,49 @@ export function InspectPanel() {
         </dl>
 
         <Export />
+        <PosterStudio key={effectiveTheme.id} />
       </div>
+    </div>
+  );
+}
+
+const POSTER_FORMATS = [
+  { value: 'portrait', label: <>Portrait <span className="block font-mono text-xs">(1080×1350)</span></> },
+  { value: 'landscape', label: <>Landscape <span className="block font-mono text-xs">(1600×900)</span></> },
+] as const;
+
+function PosterStudio() {
+  const { effectiveTheme, remix } = useTheme();
+  const { captureSnapshotRef } = useSpatialStage().signals;
+  const [format, setFormat] = useState<PosterFormat>('portrait');
+  const [status, setStatus] = useState('');
+  const busy = status === 'Rendering…';
+
+  async function download() {
+    setStatus('Rendering…');
+    try {
+      const snapshot = captureSnapshotRef.current();
+      const { downloadPoster } = await import('../../lib/poster');
+      await downloadPoster(effectiveTheme, remix, format, snapshot);
+      setStatus('Downloaded');
+    } catch {
+      setStatus('Could not export the poster. Try again.');
+    }
+  }
+
+  return (
+    <div className="poster-studio rule-t mt-10 pt-6">
+      <h3 data-scroll-anchor className="title">Exhibition Poster Studio</h3>
+      <p className="mt-2 text-sm">
+        Take home {remix ? 'your remix' : effectiveTheme.name} with its sculpture, type and colour readings.
+      </p>
+      <SegmentedControl label="Poster format" className="mt-4 w-full" options={POSTER_FORMATS}
+        value={format} onChange={(next) => { setFormat(next); if (!busy) setStatus(''); }} />
+      <ThemeButton className="mt-4 w-full min-h-12!" disabled={busy} aria-busy={busy} onClick={download}>
+        <Download size={18} aria-hidden className="shrink-0" />
+        <span>Download specimen poster (PNG)</span>
+      </ThemeButton>
+      <p role="status" className="meta mt-2 min-h-5">{status}</p>
     </div>
   );
 }
