@@ -1,7 +1,7 @@
 import { Environment, Lightformer } from '@react-three/drei';
 import { BoxGeometry, CylinderGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Pivot, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, type ArtifactProps } from '../stage';
 
 const FILLET = 0.035;
 
@@ -19,7 +19,7 @@ const STAGES = [
 const SUMMIT = STAGES[STAGES.length - 1].floor + STAGES[STAGES.length - 1].height;
 
 /** Ribs climb the middle of all four faces. On the wider stages they stand in threes. */
-const RIBS = STAGES.flatMap(({ width, height, floor }, stage) =>
+const RIBS = STAGES.map(({ width, height, floor }, stage) =>
   [0, 1, 2, 3].flatMap((side) =>
     (stage < 3 ? [-1, 0, 1] : [0]).map((column) =>
       new BoxGeometry(0.045, height, 0.05)
@@ -53,22 +53,16 @@ const halfDisc = (radius: number, depth: number) =>
     .rotateX(-Math.PI / 2)
     .translate(0, SUMMIT, 0);
 
-/** Nothing on the tower moves by itself, so each material is a single mesh. */
-const STONE = mergeGeometries([
-  ...STAGES.map(({ width, height, floor }) =>
-    new BoxGeometry(width, height, width).translate(0, floor + height / 2, 0),
-  ),
-  halfDisc(0.355, 0.22),
-]);
-const METAL = mergeGeometries([
-  ...STAGES.map(({ width, height, floor }) =>
+/** A floor and its brass trim travel together. */
+const FLOORS = STAGES.map(({ width, height, floor }, index) => ({
+  stone: new BoxGeometry(width, height, width).translate(0, floor + height / 2, 0),
+  metal: mergeGeometries([
     new BoxGeometry(width + 0.05, FILLET, width + 0.05).translate(0, floor + height, 0),
-  ),
-  ...RIBS,
-  ...FINS,
-  halfDisc(0.4, 0.18),
-  halfDisc(0.16, 0.28),
-]);
+    ...RIBS[index],
+  ]),
+}));
+const HUB = halfDisc(0.355, 0.22);
+const CAPS = mergeGeometries([halfDisc(0.4, 0.18), halfDisc(0.16, 0.28)]);
 
 /** Tall lamps in a dark hall, so brass has something to mirror. Declared here so that it is photographed once. */
 const HALL = (
@@ -81,16 +75,27 @@ const HALL = (
 );
 
 export function ArtDecoZigguratArtifact({ tokens }: ArtifactProps) {
+  const stone = <meshStandardMaterial color={tokens.bgSurface} metalness={0.3} roughness={0.42} flatShading />;
+  const brass = <meshStandardMaterial color={tokens.accentPrimary} metalness={0.65} roughness={0.32} flatShading />;
   return (
     <>
       {HALL}
       <Pivot>
-        <mesh geometry={STONE}>
-          <meshStandardMaterial color={tokens.bgSurface} metalness={0.3} roughness={0.42} flatShading />
-        </mesh>
-        <mesh geometry={METAL}>
-          <meshStandardMaterial color={tokens.accentPrimary} metalness={0.65} roughness={0.32} flatShading />
-        </mesh>
+        {FLOORS.map((floor, index) => (
+          <ExplodePart key={index} offset={[0, -1.1 + index * 0.34, 0]}>
+            <mesh geometry={floor.stone}>{stone}</mesh>
+            <mesh geometry={floor.metal}>{brass}</mesh>
+          </ExplodePart>
+        ))}
+        <ExplodePart offset={[0, 0.58, 0.46]}>
+          <mesh geometry={HUB}>{stone}</mesh>
+          <mesh geometry={CAPS}>{brass}</mesh>
+        </ExplodePart>
+        {FINS.map((fin, index) => (
+          <ExplodePart key={index} offset={[(index - 4) * 0.13, 0.96, -0.18]}>
+            <mesh geometry={fin}>{brass}</mesh>
+          </ExplodePart>
+        ))}
       </Pivot>
     </>
   );

@@ -2,7 +2,7 @@ import { Environment, Lightformer, Line } from '@react-three/drei';
 import { useRef } from 'react';
 import { BoxGeometry, EdgesGeometry, LatheGeometry, Vector2, type Group } from 'three';
 import { dialSegments, type Point } from '../lines';
-import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const CAGE = 1.24;
 const BRACKET = 0.34;
@@ -37,7 +37,9 @@ const LATHE_PROFILE = [
 ].map(([radius, height]) => new Vector2(radius, height));
 
 /** Eight sides, so each machined shoulder reads as flats and not as a smooth vase. */
-const CORE = new LatheGeometry(LATHE_PROFILE, 8);
+const CORE = [0, 10, 15].map((start, index) =>
+  new LatheGeometry(LATHE_PROFILE.slice(start, [11, 16, 26][index]), 8),
+);
 const DIAL = dialSegments({ radius: 1.06, divisions: 72, tick: 0.05, majorEvery: 6, majorTick: 0.12 });
 
 /**
@@ -67,16 +69,28 @@ export function IndustrialCyberArtifact({ tokens }: ArtifactProps) {
     <>
       {STUDIO}
       <Pivot>
-        <group ref={coreRef}>
-          <mesh geometry={CORE}>
-            <meshStandardMaterial color="#5C6058" metalness={0.7} roughness={0.35} flatShading />
-          </mesh>
-        </group>
-        <group ref={dialRef}>
-          <Line points={DIAL} segments color={tokens.accentPrimary} lineWidth={1.25} toneMapped={false} />
-        </group>
-        <Line points={CAGE_EDGES} segments color={tokens.textSecondary} lineWidth={1} toneMapped={false} />
-        <Line points={CAGE_BRACKETS} segments color={tokens.accentPrimary} lineWidth={2.5} toneMapped={false} />
+        <ExplodePart offset={[0, 0.16, 0]}>
+          <group ref={coreRef}>
+            {CORE.map((geometry, index) => (
+              <ExplodePart key={index} offset={[0, (index - 1) * 0.52, 0]}>
+                <mesh geometry={geometry}>
+                  <meshStandardMaterial color="#5C6058" metalness={0.7} roughness={0.35} flatShading />
+                </mesh>
+              </ExplodePart>
+            ))}
+          </group>
+        </ExplodePart>
+        <ExplodePart offset={[0, -1.64, 0]}>
+          <group ref={dialRef}>
+            <Line points={DIAL} segments color={tokens.accentPrimary} lineWidth={1.25} toneMapped={false} />
+          </group>
+        </ExplodePart>
+        <ExplodePart offset={[0, 0.78, -0.86]}>
+          <Line points={CAGE_EDGES} segments color={tokens.textSecondary} lineWidth={1} toneMapped={false} />
+        </ExplodePart>
+        <ExplodePart offset={[0, 0.78, 0.3]}>
+          <Line points={CAGE_BRACKETS} segments color={tokens.accentPrimary} lineWidth={2.5} toneMapped={false} />
+        </ExplodePart>
       </Pivot>
     </>
   );
