@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, type PanInfo } from 'motion/react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useTheme } from '../../context/ThemeContext';
+import { DECK_NOTES, type StressProps } from '../../data/stress';
 import { playSound } from '../../lib/sound';
 import { ThemeButton } from '../motion/ThemeButton';
 import { ThemeCard } from '../motion/ThemeCard';
@@ -11,7 +12,7 @@ const DRAG_DISTANCE = 70;
 const DRAG_SPEED = 450;
 
 /** A four-card stack about the active theme. Drag, click, arrow keys and buttons all deal cards. */
-export function AnatomyDeckWidget() {
+export function AnatomyDeckWidget({ stressMode }: StressProps) {
   const { theme, effectiveTheme } = useTheme();
   const { deck, transition } = effectiveTheme.motion;
   const cards = theme.anatomyCards;
@@ -41,9 +42,9 @@ export function AnatomyDeckWidget() {
   };
 
   // The stack fans out behind the front card, so reserve the room its lowest card needs. One degree
-  // of turn swings the corners of a card this size by a little under 4px.
+  // of turn swings the corners about 4px, or up to 7px on the taller stress specimens.
   const depth = cards.length - 1;
-  const swing = Math.abs(deck.rotate) * depth * 4;
+  const swing = Math.abs(deck.rotate) * depth * (stressMode === 'normal' ? 4 : 7);
   const fan = {
     paddingInlineEnd: Math.max(0, deck.x) * depth + swing,
     paddingBlockStart: Math.max(0, -deck.y) * depth,
@@ -103,6 +104,21 @@ export function AnatomyDeckWidget() {
               </div>
               <h4 className="title mt-5 text-[calc(1.625rem*var(--title-scale))]!">{card.title}</h4>
               <p className="mt-3 max-w-[58ch] pb-5 text-[0.9375rem] leading-relaxed">{card.summary}</p>
+              {stressMode === 'long-copy' && (
+                <p className="pb-5 text-[0.9375rem] leading-relaxed">{DECK_NOTES[stressMode][index]}</p>
+              )}
+              {stressMode === 'error-storm' && (
+                <p className="stress-alert mb-5">Proof on hold. {DECK_NOTES[stressMode][index]}</p>
+              )}
+              {stressMode === 'dense-data' && (
+                <dl className="meta mb-4">
+                  {cards.filter(other => other !== card).map(({ category, metricLabel, metricValue }) => (
+                    <div key={category} className="rule-t flex justify-between gap-2 py-1">
+                      <dt>{metricLabel}</dt><dd className="text-end text-ink">{metricValue}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <p className="rule-t mt-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-4">
                 <span className="meta">{card.metricLabel}</span>
                 <span className="figure text-xl">{card.metricValue}</span>
