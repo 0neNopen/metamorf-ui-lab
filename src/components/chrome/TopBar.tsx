@@ -1,4 +1,4 @@
-import { Box, Search, Shuffle, SwatchBook, Volume2, VolumeX } from 'lucide-react';
+import { Box, ScanSearch, Search, Shuffle, SwatchBook, Volume2, VolumeX } from 'lucide-react';
 import { useSpatialStage } from '../../context/SpatialStageContext';
 import { useStudioSettings } from '../../context/StudioSettingsContext';
 import { originOf, useTheme } from '../../context/ThemeContext';
@@ -8,7 +8,13 @@ import { ThemeButton, ThemeLink } from '../motion/ThemeButton';
 
 const ICON = { size: 18, strokeWidth: 2.25, 'aria-hidden': true } as const;
 
-export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
+interface TopBarProps {
+  onOpenPalette: () => void;
+  onToggleLoupe: () => void;
+  loupeActive: boolean;
+}
+
+export function TopBar({ onOpenPalette, onToggleLoupe, loupeActive }: TopBarProps) {
   const { theme, effectiveTheme, remix, randomizeTheme, resetRemix } = useTheme();
   const { settings, updateSettings } = useStudioSettings();
   const { sound } = settings;
@@ -16,12 +22,14 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   return (
     <header className="bar-edge sticky top-0 z-30">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 max-[360px]:gap-1 max-[360px]:px-1 sm:px-6 lg:px-8">
         <a
           href="#hero"
-          className="flex min-h-11 flex-none items-center font-mono text-sm font-bold tracking-tight text-ink"
+          aria-label="Metamorf UI Lab"
+          className="flex min-h-11 min-w-11 flex-none items-center font-mono text-sm font-bold tracking-tight text-ink"
         >
-          METAMORF<span className="max-sm:sr-only">&nbsp;// LAB</span>
+          M<span className="max-[420px]:hidden">ETAMORF</span><span className="max-md:hidden">&nbsp;// LAB</span>
+          <span aria-hidden="true" className="min-[420px]:hidden">//</span>
         </a>
 
         <p className="ms-4 hidden min-w-0 items-center gap-3 lg:flex" aria-live="polite">
@@ -39,9 +47,13 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           </div>
         )}
 
-        <nav aria-label="Studio" className="ms-auto flex items-center gap-1 sm:gap-3">
+        <nav aria-label="Studio" className="ms-auto flex items-center gap-1 max-[360px]:gap-0 md:gap-3">
           <ThemeButton variant="secondary" iconOnly aria-label="Inspect 3D" aria-keyshortcuts="F" title="Inspect 3D (F)" onClick={open}>
             <Box {...ICON} />
+          </ThemeButton>
+          <ThemeButton variant="secondary" iconOnly aria-label="Museum Loupe" aria-keyshortcuts="G"
+            title="Museum Loupe (G)" aria-pressed={loupeActive} onClick={onToggleLoupe}>
+            <ScanSearch {...ICON} />
           </ThemeButton>
           <ThemeLink href="#inspector" variant="secondary" iconOnly className="sm:hidden" aria-label="Token inspector">
             <SwatchBook {...ICON} />

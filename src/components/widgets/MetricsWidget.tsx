@@ -1,6 +1,7 @@
 import { animate } from 'motion/react';
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { axisTicks, TELEMETRY, type TelemetryPoint, type Timeframe } from '../../data/telemetry';
+import { VISITORS, type StressProps } from '../../data/stress';
+import { axisTicks, type TelemetryPoint, type Timeframe } from '../../data/telemetry';
 import { useEntrance } from '../../hooks/useEntrance';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { formatClock, formatDecimal, formatInteger } from '../../lib/format';
@@ -21,10 +22,11 @@ const PERIOD_NAMES: Record<Timeframe, string> = {
 
 const COUNT_SECONDS = 0.9;
 
-export function MetricsWidget() {
-  const [timeframe, setTimeframe] = useState<Timeframe>('24H');
+export function MetricsWidget({ stressMode }: StressProps) {
+  const long = stressMode === 'long-copy';
+  const [timeframe, setTimeframe] = useState<Timeframe>(stressMode === 'dense-data' ? '30D' : '24H');
   const [asTable, setAsTable] = useState(false);
-  const data = TELEMETRY[timeframe];
+  const data = VISITORS[stressMode][timeframe];
   const change = (data.visits / data.previousVisits - 1) * 100;
 
   return (
@@ -41,11 +43,15 @@ export function MetricsWidget() {
         </button>
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-[1.6fr_1fr_1fr]">
+      {stressMode === 'error-storm' && (
+        <p className="stress-alert mt-4" role="alert">Traffic dropped {Math.abs(change).toFixed(1)}%. Check the collection feed.</p>
+      )}
+      <dl className="visitor-stats mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-[1.6fr_1fr_1fr]">
         <div className="max-sm:col-span-2">
-          <dt className="meta">Visits</dt>
+          <dt className="meta">{long ? 'Gesamtbesucheraufkommen im Erfassungszeitraum' : 'Visits'}</dt>
           <dd className="mt-1">
-            <AnimatedFigure value={data.visits} format={formatInteger} className="text-5xl" />
+            <AnimatedFigure value={data.visits} format={formatInteger}
+              className={stressMode === 'dense-data' ? 'text-[min(3rem,11cqi)] whitespace-nowrap' : 'text-5xl'} />
             <span className="meta mt-3 block">
               {change >= 0 ? '+' : ''}
               {change.toFixed(1)}% on prior period
@@ -53,13 +59,13 @@ export function MetricsWidget() {
           </dd>
         </div>
         <div>
-          <dt className="meta">Median stay</dt>
+          <dt className="meta">{long ? 'Aufenthaltsdauer pro Museumsbesuch' : 'Median stay'}</dt>
           <dd className="mt-1">
             <AnimatedFigure value={data.dwellSeconds} format={formatClock} className="text-3xl" />
           </dd>
         </div>
         <div>
-          <dt className="meta">Themes tried</dt>
+          <dt className="meta">{long ? 'Designrichtungen pro Besuch' : 'Themes tried'}</dt>
           <dd className="mt-1">
             <AnimatedFigure value={data.themesPerVisit} format={formatDecimal} className="text-3xl" />
           </dd>
@@ -169,7 +175,7 @@ function ColumnChart({ points, period }: { points: readonly TelemetryPoint[]; pe
             className="meta absolute end-0 translate-y-1/2 leading-none"
             style={{ bottom: `${(tick / top) * 100}%` }}
           >
-            {formatInteger(tick)}
+            {tick >= 10000 ? `${tick / 1000}k` : formatInteger(tick)}
           </span>
         ))}
       </div>
@@ -231,7 +237,7 @@ function ColumnChart({ points, period }: { points: readonly TelemetryPoint[]; pe
                 style={{
                   left: `${((index + 0.5) / points.length) * 100}%`,
                   // The outermost labels would hang past the plot if they were centred.
-                  translate: index === 0 ? '-20%' : index === points.length - 1 ? '-80%' : '-50%',
+                  translate: index === 0 ? '-20%' : index === points.length - 1 ? '-100%' : '-50%',
                 }}
               >
                 {point.tick}

@@ -14,6 +14,7 @@ import {
   useStudioSettings,
   type Density,
 } from '../../context/StudioSettingsContext';
+import { ACCESS, type StressProps } from '../../data/stress';
 import { RangeSlider } from '../controls/RangeSlider';
 import { SegmentedControl } from '../controls/SegmentedControl';
 import { TabList, TabPanel } from '../controls/Tabs';
@@ -29,7 +30,7 @@ type TabId = (typeof TABS)[number]['id'];
 
 const DENSITY_LABELS: Record<Density, string> = { compact: 'Compact', regular: 'Regular', airy: 'Airy' };
 
-export function AuthControlWidget() {
+export function AuthControlWidget({ stressMode }: StressProps) {
   const [tab, setTab] = useState<TabId>('signin');
   const group = useId();
 
@@ -37,7 +38,7 @@ export function AuthControlWidget() {
     <ThemeCard index="B" title="Access panel" note="Stays on this page" className="lg:col-span-5">
       <TabList group={group} label="Access panel" tabs={TABS} value={tab} onChange={setTab} className="w-full" />
       <TabPanel group={group} id="signin" open={tab === 'signin'} className="flex flex-1 flex-col pt-6">
-        <SignInForm />
+        <SignInForm stressMode={stressMode} />
       </TabPanel>
       <TabPanel group={group} id="preferences" open={tab === 'preferences'} className="flex flex-1 flex-col pt-6">
         <PreferencesForm />
@@ -141,10 +142,12 @@ function TextField({
   );
 }
 
-function SignInForm() {
-  const [email, setEmail] = useState('');
-  const [passphrase, setPassphrase] = useState('');
-  const [visited, setVisited] = useState({ email: false, passphrase: false });
+function SignInForm({ stressMode }: StressProps) {
+  const invalid = stressMode === 'error-storm';
+  const long = stressMode === 'long-copy';
+  const [email, setEmail] = useState(ACCESS[stressMode].email);
+  const [passphrase, setPassphrase] = useState(ACCESS[stressMode].passphrase);
+  const [visited, setVisited] = useState({ email: invalid, passphrase: invalid });
   const [revealed, setRevealed] = useState(false);
   const [remember, setRemember] = useState(true);
   const [phase, setPhase] = useState<'editing' | 'checking' | 'done'>('editing');
@@ -199,20 +202,30 @@ function SignInForm() {
 
   return (
     <form noValidate className="flex flex-1 flex-col gap-3" onSubmit={onSubmit}>
+      {invalid && (problems.email || problems.passphrase) && (
+        <p className="stress-alert" role="alert">Sign-in failed. Correct the marked fields and try again.</p>
+      )}
+      {stressMode === 'dense-data' && (
+        <dl className="well meta flex flex-wrap justify-between gap-3 p-3">
+          <div><dt>Archive</dt><dd>DE-01842</dd></div>
+          <div><dt>Members</dt><dd>12,487</dd></div>
+          <div><dt>Sessions</dt><dd>1,908</dd></div>
+        </dl>
+      )}
       <TextField
-        label="Email"
+        label={long ? 'E-Mail-Adresse der Ausstellungskoordinationsstelle' : 'Email'}
         type="email"
         value={email}
         problem={problems.email}
         visited={visited.email}
         idleNote="Any address works. Nothing is sent."
-        validNote="Address looks right."
+        validNote={long ? `Valid address format for ${email}` : 'Address looks right.'}
         inputRef={emailRef}
         onChange={setEmail}
         onLeave={() => email !== '' && setVisited((current) => ({ ...current, email: true }))}
       />
       <TextField
-        label="Passphrase"
+        label={long ? 'Passphrase für die Zugriffsberechtigungsverwaltung' : 'Passphrase'}
         type={revealed ? 'text' : 'password'}
         value={passphrase}
         problem={problems.passphrase}

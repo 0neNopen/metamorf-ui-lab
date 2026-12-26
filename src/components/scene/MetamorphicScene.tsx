@@ -1,7 +1,7 @@
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, createPortal, useFrame, useThree } from '@react-three/fiber';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { MathUtils, PerspectiveCamera, Plane, Scene, Spherical, Vector4 } from 'three';
+import { MathUtils, PerspectiveCamera, Plane, Scene, Spherical, Vector2, Vector4 } from 'three';
 import type { RenderMode } from '../../context/SpatialStageContext';
 import type { ThemeDefinition } from '../../themes/types';
 import { Exhibit } from './Exhibit';
@@ -83,6 +83,8 @@ function CameraRig({ reset }: { reset: number }) {
   const { config, scroll, still, spatial, explosion, expanded } = useStage();
   const invalidate = useThree((state) => state.invalidate);
   const camera = useThree((state) => state.camera);
+  const gl = useThree((state) => state.gl);
+  const scene = useThree((state) => state.scene);
   const lastReset = useRef(reset);
   const resetting = useRef(false);
   const orbit = useMemo(() => new Spherical(), []);
@@ -91,6 +93,33 @@ function CameraRig({ reset }: { reset: number }) {
     spatial.invalidateRef.current = invalidate;
     return () => { spatial.invalidateRef.current = () => {}; };
   }, [spatial, invalidate]);
+
+  useLayoutEffect(() => {
+    spatial.captureSnapshotRef.current = () => {
+      if (!(camera instanceof PerspectiveCamera) || gl.getContext().isContextLost()) return null;
+      // Frame the live model independently of hero scroll and the device's drawing buffer size.
+      const lens = camera.clone();
+      lens.clearViewOffset();
+      lens.aspect = 1;
+      lens.zoom = 0.96;
+      lens.position.set(0, config.camera.height, config.camera.distance);
+      lens.lookAt(0, 0, 0);
+      lens.updateProjectionMatrix();
+      const { width, height } = gl.getSize(new Vector2());
+      const side = 1024 / gl.getPixelRatio();
+      try {
+        gl.setSize(side, side, false);
+        gl.render(scene, lens);
+        return gl.domElement.toDataURL('image/png');
+      } catch {
+        return null;
+      } finally {
+        gl.setSize(width, height, false);
+        invalidate();
+      }
+    };
+    return () => { spatial.captureSnapshotRef.current = () => null; };
+  }, [camera, config, gl, invalidate, scene, spatial]);
 
   useLayoutEffect(() => {
     // Orbit always starts on the pedestal, even if the inline camera is several screens away.
