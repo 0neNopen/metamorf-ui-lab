@@ -3,11 +3,14 @@ import { THEME_GROUPS, THEMES } from '../../themes/registry';
 import { ThemeOption } from '../controls/ThemeOption';
 
 const SHORTCUTS: readonly { keys: readonly string[]; action: string }[] = [
-  { keys: ['1 to 8'], action: 'Jump to one of the first eight themes' },
+  { keys: ['1–8'], action: 'Jump to one of the first eight themes' },
   { keys: ['[', ']'], action: 'Step to the previous or next theme' },
+  { keys: ['F'], action: 'Enter or exit full-screen 3D' },
+  { keys: ['H'], action: 'Hide or show the 3D controls' },
+  { keys: ['G'], action: 'Toggle the Museum Loupe' },
   { keys: ['R'], action: 'Pick a different theme at random' },
   { keys: ['M'], action: 'Turn interface sound on or off' },
-  { keys: ['Ctrl K', '⌘ K'], action: 'Search the collection' },
+  { keys: ['Ctrl+K', '⌘ K'], action: 'Search the collection' },
   { keys: ['Esc'], action: 'Close whatever is open' },
 ];
 
