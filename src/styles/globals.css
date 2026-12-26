@@ -610,6 +610,11 @@
     cursor: pointer;
   }
 
+  /* Hide the native dropdown glyph in modern Chromium customizable select engines. */
+  select.select-input::picker-icon {
+    display: none;
+  }
+
   /* The open list is drawn by the browser, on a pane that cannot be translucent. */
   .select-input :is(option, optgroup) {
     background: color-mix(in srgb, var(--bg-surface), var(--bg-canvas) 55%);
