@@ -27,6 +27,8 @@ export function resolveEffectiveBackground(element: Element): string {
   return rgb(ground);
 }
 
+const trimPx = (value: string) => value.replace(/\d+\.\d{2,}/g, (number) => String(+Number(number).toFixed(1)));
+
 export function measureElement(element: Element) {
   const style = getComputedStyle(element);
   const rect = element.getBoundingClientRect();
@@ -48,9 +50,9 @@ export function measureElement(element: Element) {
   return {
     rect, name, dimensions, contrast,
     family: style.fontFamily.split(',')[0].replace(/["']/g, ''),
-    type: `${style.fontSize} / ${style.lineHeight} · ${style.fontWeight}`,
-    radius: style.borderRadius,
-    border: style.borderWidth,
-    padding: style.padding,
+    type: `${trimPx(style.fontSize)} / ${trimPx(style.lineHeight)} · ${style.fontWeight}`,
+    radius: trimPx(style.borderRadius),
+    border: trimPx(style.borderWidth),
+    padding: trimPx(style.padding),
   };
 }
