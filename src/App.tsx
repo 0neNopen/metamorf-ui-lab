@@ -4,6 +4,7 @@ import { AmbientBackdrop } from './components/chrome/AmbientBackdrop';
 import { CommandPalette } from './components/chrome/CommandPalette';
 import { FloatingThemeDock } from './components/chrome/FloatingThemeDock';
 import { MobileThemeSheet } from './components/chrome/MobileThemeSheet';
+import { MuseumLoupe } from './components/chrome/MuseumLoupe';
 import { TopBar } from './components/chrome/TopBar';
 import { HeroStage } from './components/sections/HeroStage';
 import { LiveLabSection } from './components/sections/LiveLabSection';
@@ -23,11 +24,15 @@ export function App() {
   const { setTheme, randomizeTheme, stepTheme } = useTheme();
   const { settings, updateSettings } = useStudioSettings();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [loupeActive, setLoupeActive] = useState(false);
+  const toggleLoupe = () => setLoupeActive((active) => !active);
   const reducedMotion = usePrefersReducedMotion();
   const scroll = useLenisScroll(reducedMotion);
   const studio = useSpatialStage();
 
   useKeyboardShortcuts({
+    loupeActive,
+    onToggleLoupe: toggleLoupe,
     expanded: studio.expanded,
     onToggleStage: studio.expanded ? studio.close : studio.open,
     onToggleHud: studio.toggleHud,
@@ -45,7 +50,7 @@ export function App() {
         Skip to the lab
       </a>
       <AmbientBackdrop />
-      <TopBar onOpenPalette={() => setPaletteOpen(true)} />
+      <TopBar onOpenPalette={() => setPaletteOpen(true)} loupeActive={loupeActive} onToggleLoupe={toggleLoupe} />
       {/* The bottom padding keeps the floating dock clear of the last line of the footer. */}
       <main className="overflow-x-clip pb-32">
         <HeroStage scroll={scroll} />
@@ -57,6 +62,7 @@ export function App() {
       </main>
       <FloatingThemeDock onOpenPalette={() => setPaletteOpen(true)} />
       <MobileThemeSheet />
+      {loupeActive && !studio.expanded && !paletteOpen && <MuseumLoupe />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </MotionConfig>
   );
