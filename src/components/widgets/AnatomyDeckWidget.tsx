@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, type PanInfo } from 'motion/react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useTheme } from '../../context/ThemeContext';
+import { playSound } from '../../lib/sound';
 import { ThemeButton } from '../motion/ThemeButton';
 import { ThemeCard } from '../motion/ThemeCard';
 
@@ -11,14 +12,17 @@ const DRAG_SPEED = 450;
 
 /** A four-card stack about the active theme. Drag, click, arrow keys and buttons all deal cards. */
 export function AnatomyDeckWidget() {
-  const { theme } = useTheme();
-  const { deck, transition } = theme.motion;
+  const { theme, effectiveTheme } = useTheme();
+  const { deck, transition } = effectiveTheme.motion;
   const cards = theme.anatomyCards;
   const [front, setFront] = useState(0);
   /** A drag that ends over the card is followed by a click, which must not deal a second time. */
   const draggedRef = useRef(false);
 
-  const deal = (offset: number) => setFront((index) => (index + offset + cards.length) % cards.length);
+  const deal = (offset: number) => {
+    playSound(effectiveTheme.soundProfile, 'tap');
+    setFront((index) => (index + offset + cards.length) % cards.length);
+  };
 
   const onDragEnd = (_event: unknown, { offset, velocity }: PanInfo) => {
     if (Math.abs(offset.x) < DRAG_DISTANCE && Math.abs(velocity.x) < DRAG_SPEED) return;

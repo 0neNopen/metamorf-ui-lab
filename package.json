@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A living interactive UI museum: one application, eight contrasting design paradigms.",
+  "description": "A living interactive UI museum: one application, sixteen contrasting design paradigms.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

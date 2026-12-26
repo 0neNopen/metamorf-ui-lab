@@ -62,21 +62,31 @@ export function setScrollLocked(locked: boolean): void {
   else activeLenis?.start();
 }
 
+/** What the visitor is looking at: the control in use, or else the block at the middle of the screen. */
+function findScrollAnchor(): Element | null {
+  const focused = document.activeElement;
+  // The bar and the dock are fixed and sit outside <main>, so a click there says nothing about the page.
+  if (focused?.closest('main')) {
+    const { top } = focused.getBoundingClientRect();
+    if (top >= 0 && top < window.innerHeight) return focused;
+  }
+
+  const blocks = [...document.querySelectorAll('[data-scroll-anchor]')];
+  const line = window.innerHeight * 0.45;
+  // A block in a closed tab has no box. It reports a top of 0 and would win every time.
+  return blocks.findLast((block) => {
+    const { top, height } = block.getBoundingClientRect();
+    return height > 0 && top <= line;
+  }) ?? null;
+}
+
 /**
  * Runs `mutate`, then cancels any shift it caused in what the visitor is looking at. Themes differ
  * in type metrics and padding, so without this a switch would scroll the widget being compared away.
  */
 export function holdScrollAnchor(mutate: () => void): void {
-  const line = window.innerHeight * 0.45;
-  let anchor: Element | null = null;
-  let before = 0;
-  for (const candidate of document.querySelectorAll('[data-scroll-anchor]')) {
-    const { top } = candidate.getBoundingClientRect();
-    if (top <= line) {
-      anchor = candidate;
-      before = top;
-    }
-  }
+  const anchor = findScrollAnchor();
+  const before = anchor?.getBoundingClientRect().top ?? 0;
 
   mutate();
 

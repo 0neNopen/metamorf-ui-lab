@@ -1,26 +1,29 @@
-import { useTheme } from '../../context/ThemeContext';
-import { PLANNED_THEMES, THEMES } from '../../themes/registry';
+import { originOf, useTheme } from '../../context/ThemeContext';
+import { THEME_GROUPS, THEMES } from '../../themes/registry';
+import { ThemeOption } from '../controls/ThemeOption';
 
 const SHORTCUTS: readonly { keys: readonly string[]; action: string }[] = [
-  { keys: [`${THEMES[0].shortcutKey} to ${THEMES[THEMES.length - 1].shortcutKey}`], action: 'Jump to a theme' },
+  { keys: ['1 to 8'], action: 'Jump to one of the first eight themes' },
+  { keys: ['[', ']'], action: 'Step to the previous or next theme' },
   { keys: ['R'], action: 'Pick a different theme at random' },
+  { keys: ['M'], action: 'Turn interface sound on or off' },
   { keys: ['Ctrl K', '⌘ K'], action: 'Search the collection' },
   { keys: ['Esc'], action: 'Close whatever is open' },
 ];
 
-/** Zone 4: what is on show, how to drive it, and what is planned next. */
+/** The index at the end of the page: what is on show, how to drive it, and the way to every other theme. */
 export function StudioFooter() {
-  const { theme } = useTheme();
+  const { theme: current, setTheme } = useTheme();
 
   return (
     <footer className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="rule-t grid gap-x-10 gap-y-12 pt-10 md:pt-14 lg:grid-cols-12">
+      <div className="reading-pane rule-t grid gap-x-10 gap-y-12 pt-10 md:pt-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="meta text-ink">04 / Index</p>
-          <p className="title mt-4">{theme.name}</p>
-          <p className="mt-2 max-w-[46ch]">{theme.tagline}</p>
+          <p className="meta text-ink">05 / Index</p>
+          <p className="title mt-4">{current.name}</p>
+          <p className="mt-2 max-w-[46ch]">{current.tagline}</p>
           <p className="meta mt-4">
-            {theme.era}. {theme.surfaceParadigm}.
+            {current.era}. {current.surfaceParadigm}.
           </p>
         </div>
 
@@ -43,24 +46,35 @@ export function StudioFooter() {
         </div>
 
         <div className="lg:col-span-12">
-          <h2 className="title">Planned for phase 2</h2>
-          <p className="mt-2 max-w-[60ch] text-soft">
-            Not built yet. Each one will arrive as a registry entry, a token block and a sculpture.
-          </p>
-          <ul className="mt-5 flex flex-wrap gap-2.5">
-            {PLANNED_THEMES.map((name) => (
-              <li key={name} aria-disabled="true" className="planned-tag">
-                {name}
-              </li>
+          <h2 className="title">The collection</h2>
+          <div className="mt-5 grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
+            {THEME_GROUPS.map(({ category, themes }) => (
+              <section key={category} data-scroll-anchor aria-label={`${category} themes`}>
+                <h3 className="rule-b meta pb-2 text-ink">{category}</h3>
+                <ul className="mt-1.5">
+                  {themes.map((theme) => (
+                    <li key={theme.id}>
+                      <button
+                        type="button"
+                        className="option"
+                        aria-current={theme.id === current.id}
+                        onClick={(event) => setTheme(theme.id, originOf(event))}
+                      >
+                        <ThemeOption theme={theme} detail={theme.era} onShow={theme.id === current.id} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
-      <p className="rule-t meta mt-12 flex flex-wrap justify-between gap-x-6 gap-y-1 pt-5">
+      <p className="reading-pane rule-t meta mt-12 flex flex-wrap justify-between gap-x-6 gap-y-1 pt-5">
         <span>METAMORF // LAB</span>
         <span>
-          Phase 1, {THEMES.length} themes on show, {PLANNED_THEMES.length} planned
+          {THEMES.length} themes on show in {THEME_GROUPS.length} categories
         </span>
       </p>
     </footer>

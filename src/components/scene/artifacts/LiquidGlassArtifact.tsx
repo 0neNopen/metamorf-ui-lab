@@ -1,28 +1,33 @@
 import { Environment, Lightformer } from '@react-three/drei';
 import { useMemo } from 'react';
-import { MeshBasicMaterial, type WebGLRenderer } from 'three';
+import { Color, type Mesh } from 'three';
 import { Pivot, type ArtifactProps } from '../stage';
 
 const RODS = Array.from({ length: 13 }, (_, index) => (index - 6) * 0.34);
 
+const transmissionOnly: Mesh['onBeforeRender'] = (renderer, _scene, _camera, _geometry, material) => {
+  material.colorWrite = renderer.getRenderTarget() !== null;
+};
+
 /**
  * The canvas is transparent, and three.js refracts empty pixels as pure white, which burns the
- * glass out. This wall gives the transmission pass the stage's stone colour to bend. It only draws
- * into that offscreen pass, so the page's own backdrop still shows around the sculpture.
+ * glass out. Repeat the stone and the disc behind the rods in the transmission pass only.
+ * The page's own backdrop still shows around the sculpture.
  */
-function RefractedWall({ color }: { color: string }) {
-  const material = useMemo(() => new MeshBasicMaterial({ color, depthWrite: false, toneMapped: false }), [color]);
+function RefractedWall({ tokens }: ArtifactProps) {
+  const { bgCanvas, accentSecondary } = tokens;
+  const disc = useMemo(() => new Color(bgCanvas).lerp(new Color(accentSecondary), 0.65), [bgCanvas, accentSecondary]);
   return (
-    <mesh
-      position-z={-3}
-      material={material}
-      renderOrder={-1}
-      onBeforeRender={(renderer: WebGLRenderer) => {
-        material.colorWrite = renderer.getRenderTarget() !== null;
-      }}
-    >
-      <planeGeometry args={[30, 30]} />
-    </mesh>
+    <group position-z={-3}>
+      <mesh renderOrder={-2} onBeforeRender={transmissionOnly}>
+        <planeGeometry args={[30, 30]} />
+        <meshBasicMaterial color={bgCanvas} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <mesh position={[0.8, 2.1, 0.1]} renderOrder={-1} onBeforeRender={transmissionOnly}>
+        <circleGeometry args={[2.8, 48]} />
+        <meshBasicMaterial color={disc} depthWrite={false} toneMapped={false} />
+      </mesh>
+    </group>
   );
 }
 
@@ -49,7 +54,7 @@ export function LiquidGlassArtifact({ tokens }: ArtifactProps) {
         ))}
       </Environment>
 
-      <RefractedWall color={tokens.bgCanvas} />
+      <RefractedWall tokens={tokens} />
       {RODS.map((x) => (
         <mesh key={x} position={[x, 0, -1.7]}>
           <cylinderGeometry args={[0.028, 0.028, 4.4, 12]} />
