@@ -10,10 +10,11 @@ function useSpatialSignals() {
   const splitRatioRef = useRef(0.5);
   const synthPulseRef = useRef({ energy: 0, hit: 0 });
   const invalidateRef = useRef(() => {});
+  const captureSnapshotRef = useRef<() => string | null>(() => null);
   const hudHeightRef = useRef(0);
 
   return useMemo(() => ({
-    explodeRef, lightAzimuthRef, splitRatioRef, synthPulseRef, invalidateRef, hudHeightRef,
+    explodeRef, lightAzimuthRef, splitRatioRef, synthPulseRef, invalidateRef, hudHeightRef, captureSnapshotRef,
   }), []);
 }
 
