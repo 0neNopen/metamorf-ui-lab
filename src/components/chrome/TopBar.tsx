@@ -25,9 +25,10 @@ export function TopBar({ onOpenPalette, onToggleLoupe, loupeActive }: TopBarProp
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 max-[360px]:gap-1 max-[360px]:px-1 sm:px-6 lg:px-8">
         <a
           href="#hero"
+          aria-label="Metamorf UI Lab"
           className="flex min-h-11 min-w-11 flex-none items-center font-mono text-sm font-bold tracking-tight text-ink"
         >
-          M<span className="max-[420px]:sr-only">ETAMORF</span><span className="max-sm:sr-only">&nbsp;// LAB</span>
+          M<span className="max-[420px]:hidden">ETAMORF</span><span className="max-md:hidden">&nbsp;// LAB</span>
           <span aria-hidden="true" className="min-[420px]:hidden">//</span>
         </a>
 
@@ -46,7 +47,7 @@ export function TopBar({ onOpenPalette, onToggleLoupe, loupeActive }: TopBarProp
           </div>
         )}
 
-        <nav aria-label="Studio" className="ms-auto flex items-center gap-1 max-[360px]:gap-0 sm:gap-3">
+        <nav aria-label="Studio" className="ms-auto flex items-center gap-1 max-[360px]:gap-0 md:gap-3">
           <ThemeButton variant="secondary" iconOnly aria-label="Inspect 3D" aria-keyshortcuts="F" title="Inspect 3D (F)" onClick={open}>
             <Box {...ICON} />
           </ThemeButton>
