@@ -9,6 +9,7 @@ import { HeroStage } from './components/sections/HeroStage';
 import { LiveLabSection } from './components/sections/LiveLabSection';
 import { StudioFooter } from './components/sections/StudioFooter';
 import { ThemeXRaySection } from './components/sections/ThemeXRaySection';
+import { TimeMachineSection } from './components/sections/TimeMachineSection';
 import { TokenInspector } from './components/sections/TokenInspector';
 import { useSpatialStage } from './context/SpatialStageContext';
 import { useStudioSettings } from './context/StudioSettingsContext';
@@ -48,6 +49,7 @@ export function App() {
       {/* The bottom padding keeps the floating dock clear of the last line of the footer. */}
       <main className="overflow-x-clip pb-32">
         <HeroStage scroll={scroll} />
+        <TimeMachineSection />
         <LiveLabSection />
         <ThemeXRaySection />
         <TokenInspector />
