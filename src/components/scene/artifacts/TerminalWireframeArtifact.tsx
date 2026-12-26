@@ -2,7 +2,7 @@ import { Line } from '@react-three/drei';
 import { useRef } from 'react';
 import { EdgesGeometry, IcosahedronGeometry, type Group } from 'three';
 import { dialSegments, type Point } from '../lines';
-import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const RADIUS = 1.12;
 const SOLID = new IcosahedronGeometry(RADIUS, 1);
@@ -37,34 +37,42 @@ export function TerminalWireframeArtifact({ tokens }: ArtifactProps) {
   return (
     <>
       <Pivot>
-        <Line points={SOLID_EDGES} segments color={dim} lineWidth={1} depthTest={false} renderOrder={0} toneMapped={false} />
-        <mesh geometry={SOLID} scale={0.995} renderOrder={1}>
-          {/* Writes depth only, so it hides the bright lines behind it and nothing else. */}
-          <meshBasicMaterial color={dark} colorWrite={false} polygonOffset polygonOffsetFactor={1} polygonOffsetUnits={1} />
-        </mesh>
-        <Line points={SOLID_EDGES} segments color={bright} lineWidth={1.75} renderOrder={2} toneMapped={false} />
+        <ExplodePart offset={[0, 0.16, 0]}>
+          <Line points={SOLID_EDGES} segments color={dim} lineWidth={1} depthTest={false} renderOrder={0} toneMapped={false} />
+          <mesh geometry={SOLID} scale={0.995} renderOrder={1}>
+            {/* Writes depth only, so it hides the bright lines behind it and nothing else. */}
+            <meshBasicMaterial color={dark} colorWrite={false} polygonOffset polygonOffsetFactor={1} polygonOffsetUnits={1} />
+          </mesh>
+          <Line points={SOLID_EDGES} segments color={bright} lineWidth={1.75} renderOrder={2} toneMapped={false} />
+        </ExplodePart>
       </Pivot>
 
-      <group rotation={[0.42, 0, 0.3]}>
-        <group ref={innerRef}>
-          <Line points={INNER_RING} segments color={bright} lineWidth={1.25} renderOrder={2} toneMapped={false} />
+      <ExplodePart offset={[0, 1.37, -0.22]} rotate={[-0.36, 0, -0.24]}>
+        <group rotation={[0.42, 0, 0.3]}>
+          <group ref={innerRef}>
+            <Line points={INNER_RING} segments color={bright} lineWidth={1.25} renderOrder={2} toneMapped={false} />
+          </group>
         </group>
-      </group>
-      <group rotation={[-0.5, 0, -0.22]}>
-        <group ref={outerRef}>
-          <Line points={OUTER_RING} segments color={middle} lineWidth={1} renderOrder={2} toneMapped={false} />
+      </ExplodePart>
+      <ExplodePart offset={[0, -1.22, 0.06]} rotate={[0.48, 0, 0.12]}>
+        <group rotation={[-0.5, 0, -0.22]}>
+          <group ref={outerRef}>
+            <Line points={OUTER_RING} segments color={middle} lineWidth={1} renderOrder={2} toneMapped={false} />
+          </group>
         </group>
-      </group>
+      </ExplodePart>
 
-      <group position-y={FLOOR_Y}>
-        {SCOPE_RANGES.map((points, index) => (
-          <Line key={index} points={points} segments color={dim} lineWidth={1} toneMapped={false} />
-        ))}
-        <Line points={SCOPE_AXES} segments color={dim} lineWidth={1} toneMapped={false} />
-        <group ref={sweepRef}>
-          <Line points={SWEEP} color={bright} lineWidth={1.5} toneMapped={false} />
+      <ExplodePart offset={[0, -0.82, 0]}>
+        <group position-y={FLOOR_Y}>
+          {SCOPE_RANGES.map((points, index) => (
+            <Line key={index} points={points} segments color={dim} lineWidth={1} toneMapped={false} />
+          ))}
+          <Line points={SCOPE_AXES} segments color={dim} lineWidth={1} toneMapped={false} />
+          <group ref={sweepRef}>
+            <Line points={SWEEP} color={bright} lineWidth={1.5} toneMapped={false} />
+          </group>
         </group>
-      </group>
+      </ExplodePart>
     </>
   );
 }

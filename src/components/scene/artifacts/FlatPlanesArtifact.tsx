@@ -1,8 +1,8 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { BoxGeometry, Color, Float32BufferAttribute, type Group } from 'three';
 import type { ThemeTokens } from '../../../themes/types';
 import type { Point } from '../lines';
-import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 /**
  * How far each face leans from its ink, in the order three.js builds a box: right, left, top, bottom,
@@ -56,6 +56,7 @@ function shuttle(time: number, offset: number): number {
 
 function FlatPlane({ size, ink }: { size: Point; ink: string }) {
   const geometry = useMemo(() => createFlatBox(size, ink), [size, ink]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
   return (
     <mesh geometry={geometry}>
       <meshBasicMaterial vertexColors toneMapped={false} />
@@ -80,7 +81,9 @@ export function FlatPlanesArtifact({ tokens }: ArtifactProps) {
       <group ref={planesRef}>
         {PLANES.map(({ tone, size, at }, index) => (
           <group key={index} position={at}>
-            <FlatPlane size={size} ink={tokens[tone]} />
+            <ExplodePart offset={[at[0] * 0.75, at[1] * 0.8, at[2] * 1.38]}>
+              <FlatPlane size={size} ink={tokens[tone]} />
+            </ExplodePart>
           </group>
         ))}
       </group>

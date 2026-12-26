@@ -2,7 +2,7 @@ import { Edges } from '@react-three/drei';
 import { useRef } from 'react';
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Group } from 'three';
 import type { Point } from '../lines';
-import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 type Facet = readonly [Point, Point, Point];
 
@@ -103,29 +103,43 @@ export function PaperOrigamiArtifact({ tokens }: ArtifactProps) {
   return (
     <>
       <Pivot>
-        <group ref={sunRef} position={[0.34, 0.42, -0.95]}>
-          <Sheet geometry={SUN} color={tokens.accentPrimary} fold="#6E1A1A" />
-        </group>
+        <ExplodePart offset={[0.46, 0.65, -0.7]}>
+          <group ref={sunRef} position={[0.34, 0.42, -0.95]}>
+            <Sheet geometry={SUN} color={tokens.accentPrimary} fold="#6E1A1A" />
+          </group>
+        </ExplodePart>
 
         <group ref={craneRef} position={[-0.05, 0.34, 0.35]} rotation={[0.08, 0.62, 0]}>
-          <Sheet geometry={BODY} color={cream} fold={tokens.borderColor} />
-          <group ref={rightRef} position={[0.14, 0.18, 0]} rotation-z={0.24}>
-            <Sheet geometry={WING_RIGHT} color={cream} fold={tokens.borderColor} />
-          </group>
-          <group ref={leftRef} position={[-0.14, 0.18, 0]} rotation-z={-0.24}>
-            <Sheet geometry={WING_LEFT} color={cream} fold={tokens.borderColor} />
-          </group>
+          <ExplodePart offset={[0, 0.23, 0.48]}>
+            <Sheet geometry={BODY} color={cream} fold={tokens.borderColor} />
+          </ExplodePart>
+          <ExplodePart offset={[0.62, -0.12, 0.18]}>
+            <group ref={rightRef} position={[0.14, 0.18, 0]} rotation-z={0.24}>
+              <Sheet geometry={WING_RIGHT} color={cream} fold={tokens.borderColor} />
+            </group>
+          </ExplodePart>
+          <ExplodePart offset={[-0.62, -0.12, 0.18]}>
+            <group ref={leftRef} position={[-0.14, 0.18, 0]} rotation-z={-0.24}>
+              <Sheet geometry={WING_LEFT} color={cream} fold={tokens.borderColor} />
+            </group>
+          </ExplodePart>
         </group>
 
-        <group position={[-0.1, -1.2, 0.85]}>
-          <Sheet geometry={WAVE_FRONT} color={tokens.accentSecondary} fold="#1E3742" />
-        </group>
-        <group position={[0.05, -1.05, 0.25]}>
-          <Sheet geometry={WAVE_MIDDLE} color={cream} fold={tokens.borderColor} />
-        </group>
-        <group position={[-0.05, -0.98, -0.35]}>
-          <Sheet geometry={WAVE_BACK} color={tokens.accentSecondary} fold="#1E3742" />
-        </group>
+        <ExplodePart offset={[0, -0.65, 0.64]}>
+          <group position={[-0.1, -1.2, 0.85]}>
+            <Sheet geometry={WAVE_FRONT} color={tokens.accentSecondary} fold="#1E3742" />
+          </group>
+        </ExplodePart>
+        <ExplodePart offset={[0, -0.18, 0]}>
+          <group position={[0.05, -1.05, 0.25]}>
+            <Sheet geometry={WAVE_MIDDLE} color={cream} fold={tokens.borderColor} />
+          </group>
+        </ExplodePart>
+        <ExplodePart offset={[0, 0.27, -0.56]}>
+          <group position={[-0.05, -0.98, -0.35]}>
+            <Sheet geometry={WAVE_BACK} color={tokens.accentSecondary} fold="#1E3742" />
+          </group>
+        </ExplodePart>
       </Pivot>
       <ShadowFloor y={-1.24} opacity={0.12} />
     </>

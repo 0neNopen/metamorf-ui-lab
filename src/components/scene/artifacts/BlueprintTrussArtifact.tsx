@@ -2,7 +2,7 @@ import { Edges, Line } from '@react-three/drei';
 import { useRef } from 'react';
 import type { Group } from 'three';
 import type { Point } from '../lines';
-import { approach, Pivot, useMovingParts, type ArtifactProps } from '../stage';
+import { approach, ExplodePart, Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const BAYS = 5;
 const BAY = 0.6;
@@ -83,18 +83,28 @@ export function BlueprintTrussArtifact({ tokens }: ArtifactProps) {
   return (
     <Pivot>
       <group position-y={-0.28}>
-        <Solid size={[HALF_SPAN * 2 + 0.34, 0.1, HALF_WIDTH * 2 + 0.24]} at={[0, -0.07, 0]} fill={plate} ink={ink} />
+        <ExplodePart offset={[0, -0.48, 0]}>
+          <Solid size={[HALF_SPAN * 2 + 0.34, 0.1, HALF_WIDTH * 2 + 0.24]} at={[0, -0.07, 0]} fill={plate} ink={ink} />
+        </ExplodePart>
         {[-1, 1].map((side) => (
-          <Solid key={side} size={[0.34, 0.66, 1.3]} at={[side * HALF_SPAN, -0.45, 0]} fill={fill} ink={ink} />
+          <ExplodePart key={side} offset={[side * 0.6, -1.08, 0]}>
+            <Solid size={[0.34, 0.66, 1.3]} at={[side * HALF_SPAN, -0.45, 0]} fill={fill} ink={ink} />
+          </ExplodePart>
         ))}
-        <Line points={MEMBERS} segments color={ink} lineWidth={2} toneMapped={false} />
-        <Line points={DIMENSIONS} segments color={callout} lineWidth={1.5} toneMapped={false} />
-        <group ref={loadRef} position={[apex(2)[0], RISE + 0.15, 0]}>
-          <mesh rotation-x={Math.PI}>
-            <coneGeometry args={[0.1, 0.22, 4]} />
-            <meshBasicMaterial color={callout} toneMapped={false} />
-          </mesh>
-        </group>
+        <ExplodePart offset={[0, 0.36, 0]}>
+          <Line points={MEMBERS} segments color={ink} lineWidth={2} toneMapped={false} />
+        </ExplodePart>
+        <ExplodePart offset={[0, 0.94, 0.36]}>
+          <Line points={DIMENSIONS} segments color={callout} lineWidth={1.5} toneMapped={false} />
+        </ExplodePart>
+        <ExplodePart offset={[0, 0.6, 0]}>
+          <group ref={loadRef} position={[apex(2)[0], RISE + 0.15, 0]}>
+            <mesh rotation-x={Math.PI}>
+              <coneGeometry args={[0.1, 0.22, 4]} />
+              <meshBasicMaterial color={callout} toneMapped={false} />
+            </mesh>
+          </group>
+        </ExplodePart>
       </group>
     </Pivot>
   );

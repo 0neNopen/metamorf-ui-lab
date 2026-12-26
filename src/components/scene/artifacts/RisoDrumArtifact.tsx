@@ -2,7 +2,7 @@ import { Edges } from '@react-three/drei';
 import { useRef } from 'react';
 import { DoubleSide, type Group } from 'three';
 import { HalftoneMaterial } from '../halftone';
-import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const DRUM = { radius: 0.76, length: 1.9, sides: 14 };
 const ROLLER = { radius: 0.3, length: 2.1, sides: 10 };
@@ -58,55 +58,65 @@ export function RisoDrumArtifact({ tokens }: ArtifactProps) {
     <>
       <Pivot>
         <group position={[-0.16, 0.2, 0]}>
-          <group rotation-z={Math.PI / 2}>
-            <group ref={drumRef}>
-              <mesh>
-                <cylinderGeometry args={[DRUM.radius, DRUM.radius, DRUM.length, DRUM.sides]} />
-                <HalftoneMaterial color={red} ink={blue} />
-                <Edges threshold={12} color={blue} lineWidth={2} toneMapped={false} />
-              </mesh>
-              <mesh>
-                <cylinderGeometry args={[0.13, 0.13, DRUM.length + 0.5, 10]} />
-                <meshBasicMaterial color={blue} toneMapped={false} />
-              </mesh>
+          <ExplodePart offset={[-0.42, 0.92, 0]}>
+            <group rotation-z={Math.PI / 2}>
+              <group ref={drumRef}>
+                <mesh>
+                  <cylinderGeometry args={[DRUM.radius, DRUM.radius, DRUM.length, DRUM.sides]} />
+                  <HalftoneMaterial color={red} ink={blue} />
+                  <Edges threshold={12} color={blue} lineWidth={2} toneMapped={false} />
+                </mesh>
+                <ExplodePart offset={[0, 1.48, 0]}>
+                  <mesh>
+                    <cylinderGeometry args={[0.13, 0.13, DRUM.length + 0.5, 10]} />
+                    <meshBasicMaterial color={blue} toneMapped={false} />
+                  </mesh>
+                </ExplodePart>
+              </group>
             </group>
-          </group>
+          </ExplodePart>
 
-          <group position-y={-(DRUM.radius + ROLLER.radius + 0.04)} rotation-z={Math.PI / 2}>
-            <group ref={rollerRef}>
-              <mesh>
-                <cylinderGeometry args={[ROLLER.radius, ROLLER.radius, ROLLER.length, ROLLER.sides]} />
-                <meshBasicMaterial color={blue} toneMapped={false} />
-                <Edges threshold={12} color={stock} lineWidth={1.25} toneMapped={false} />
-              </mesh>
+          <ExplodePart offset={[0.35, -0.94, -0.36]}>
+            <group position-y={-(DRUM.radius + ROLLER.radius + 0.04)} rotation-z={Math.PI / 2}>
+              <group ref={rollerRef}>
+                <mesh>
+                  <cylinderGeometry args={[ROLLER.radius, ROLLER.radius, ROLLER.length, ROLLER.sides]} />
+                  <meshBasicMaterial color={blue} toneMapped={false} />
+                  <Edges threshold={12} color={stock} lineWidth={1.25} toneMapped={false} />
+                </mesh>
+              </group>
             </group>
-          </group>
+          </ExplodePart>
 
           {/* The sheet leaving the press, with its first ink down and the second a little to one side */}
-          <group position={[0, -(DRUM.radius + 0.02), 0.62]}>
-            <mesh>
-              <boxGeometry args={[1.7, 0.02, 2.3]} />
-              <meshBasicMaterial color={stock} toneMapped={false} />
-              <Edges color={blue} lineWidth={1.5} toneMapped={false} />
-            </mesh>
-            <group position={[0, 0.014, 0.62]} rotation-x={-Math.PI / 2}>
+          <ExplodePart offset={[0.28, -0.2, 0.56]} rotate={[0.2, 0, 0]}>
+            <group position={[0, -(DRUM.radius + 0.02), 0.62]}>
               <mesh>
-                <circleGeometry args={[0.34, 40]} />
-                <meshBasicMaterial color={red} toneMapped={false} />
+                <boxGeometry args={[1.7, 0.02, 2.3]} />
+                <meshBasicMaterial color={stock} toneMapped={false} />
+                <Edges color={blue} lineWidth={1.5} toneMapped={false} />
               </mesh>
-              <mesh position={[0.07, -0.05, 0.004]}>
-                <ringGeometry args={[0.31, 0.345, 40]} />
-                <meshBasicMaterial color={blue} toneMapped={false} />
-              </mesh>
+              <group position={[0, 0.014, 0.62]} rotation-x={-Math.PI / 2}>
+                <mesh>
+                  <circleGeometry args={[0.34, 40]} />
+                  <meshBasicMaterial color={red} toneMapped={false} />
+                </mesh>
+                <mesh position={[0.07, -0.05, 0.004]}>
+                  <ringGeometry args={[0.31, 0.345, 40]} />
+                  <meshBasicMaterial color={blue} toneMapped={false} />
+                </mesh>
+              </group>
             </group>
-          </group>
+          </ExplodePart>
         </group>
       </Pivot>
 
       <group position={[1.12, 1.12, 0.3]}>
-        <group ref={plateRef} position={[REGISTER[0][0], REGISTER[0][1], -0.01]}>
-          <Mark ink={red} />
-        </group>
+        <ExplodePart offset={[0.56, 0.48, 0.34]}>
+          <group ref={plateRef} position={[REGISTER[0][0], REGISTER[0][1], -0.01]}>
+            <Mark ink={red} />
+          </group>
+        </ExplodePart>
         <Mark ink={blue} />
       </group>
     </>

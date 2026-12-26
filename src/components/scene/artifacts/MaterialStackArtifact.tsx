@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { Group } from 'three';
 import type { ThemeTokens } from '../../../themes/types';
 import { roundedRect, slab } from '../shapes';
-import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const THICKNESS = 0.32;
 
@@ -39,9 +39,13 @@ export function MaterialStackArtifact({ tokens }: ArtifactProps) {
       <Pivot>
         <group ref={stackRef}>
           {LAYERS.map(({ tone, geometry }, index) => (
-            <mesh key={tone} geometry={geometry} position-y={levelOf(index, 2)} castShadow receiveShadow>
-              <meshStandardMaterial color={tokens[tone]} roughness={0.9} />
-            </mesh>
+            <group key={tone} position-y={levelOf(index, 2)}>
+              <ExplodePart offset={[0, (index - 1.5) * 0.62, 0]}>
+                <mesh geometry={geometry} castShadow receiveShadow>
+                  <meshStandardMaterial color={tokens[tone]} roughness={0.9} />
+                </mesh>
+              </ExplodePart>
+            </group>
           ))}
         </group>
       </Pivot>

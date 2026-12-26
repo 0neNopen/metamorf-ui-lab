@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { LatheGeometry, Vector2, type Group } from 'three';
 import { circle, roundedRect, slab } from '../shapes';
-import { Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
+import { ExplodePart, Pivot, ShadowFloor, useMovingParts, type ArtifactProps } from '../stage';
 
 const CHANNEL = { outer: 1.06, inner: 0.76, depth: 0.16 };
 
@@ -38,23 +38,31 @@ export function NeumoReliefArtifact({ tokens }: ArtifactProps) {
   return (
     <>
       <Pivot>
-        <mesh geometry={SLAB} receiveShadow>
-          {stone}
-        </mesh>
-        <mesh geometry={DOME} castShadow receiveShadow>
-          {stone}
-        </mesh>
-        <group ref={beadRef} rotation-z={-0.8}>
-          <mesh position={[0, TRACK, -CHANNEL.depth + 0.1]} castShadow>
-            <sphereGeometry args={[0.1, 14, 10]} />
-            <meshStandardMaterial color={tokens.accentPrimary} roughness={0.6} />
+        <ExplodePart offset={[-0.62, -0.1, -0.77]}>
+          <mesh geometry={SLAB} receiveShadow>
+            {stone}
           </mesh>
-        </group>
+        </ExplodePart>
+        <ExplodePart offset={[0.66, 0.15, 0.95]}>
+          <mesh geometry={DOME} castShadow receiveShadow>
+            {stone}
+          </mesh>
+        </ExplodePart>
+        <ExplodePart offset={[0.82, 0.4, 1.5]}>
+          <group ref={beadRef} rotation-z={-0.8}>
+            <mesh position={[0, TRACK, -CHANNEL.depth + 0.1]} castShadow>
+              <sphereGeometry args={[0.1, 14, 10]} />
+              <meshStandardMaterial color={tokens.accentPrimary} roughness={0.6} />
+            </mesh>
+          </group>
+        </ExplodePart>
         {/* Stands in for the slab in the shadow pass, where its rounded edges would not show. */}
-        <mesh position-z={-0.24} castShadow>
-          <boxGeometry args={[2.7, 2.7, 0.34]} />
-          <meshBasicMaterial colorWrite={false} depthWrite={false} />
-        </mesh>
+        <ExplodePart offset={[-0.62, -0.1, -0.77]}>
+          <mesh position-z={-0.24} userData={{ helper: true }} castShadow>
+            <boxGeometry args={[2.7, 2.7, 0.34]} />
+            <meshBasicMaterial colorWrite={false} depthWrite={false} />
+          </mesh>
+        </ExplodePart>
       </Pivot>
       <ShadowFloor y={-1.55} opacity={0.14} />
     </>

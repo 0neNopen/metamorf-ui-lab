@@ -3,6 +3,9 @@ import { THEMES } from '../themes/registry';
 import type { ThemeId } from '../themes/types';
 
 interface ShortcutHandlers {
+  expanded: boolean;
+  onToggleStage: () => void;
+  onToggleHud: () => void;
   onTogglePalette: () => void;
   onRandomize: () => void;
   onSelectTheme: (id: ThemeId) => void;
@@ -35,7 +38,7 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
     if (event.defaultPrevented || event.isComposing || event.repeat) return;
     const key = event.key.toLowerCase();
 
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && key === 'k') {
+    if (!handlers.expanded && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && key === 'k') {
       event.preventDefault();
       handlers.onTogglePalette();
       return;
@@ -45,7 +48,19 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
     const step = STEP_BY_KEY.get(key);
     const composed = step !== undefined && event.altKey && !event.metaKey;
     if ((event.ctrlKey || event.metaKey || event.altKey) && !composed) return;
-    if (acceptsText(event.target) || document.querySelector('dialog[open]')) return;
+    if (document.querySelector('dialog.modal[open]')) return;
+    const picker = handlers.expanded && event.target instanceof HTMLSelectElement;
+    if (acceptsText(event.target) && !picker) return;
+    // The closed partner picker can keep focus after a choice. Suppress its typeahead only
+    // for the museum shortcuts, so a single keystroke cannot change both exhibits.
+    if (picker && (THEME_BY_KEY.has(key) || step || key === 'r' || key === 'm')) event.preventDefault();
+
+    if (key === 'f' || (handlers.expanded && key === 'h')) {
+      event.preventDefault();
+      if (key === 'f') handlers.onToggleStage();
+      else handlers.onToggleHud();
+      return;
+    }
 
     const blurDockFocus = () => {
       if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.dock-shell')) {

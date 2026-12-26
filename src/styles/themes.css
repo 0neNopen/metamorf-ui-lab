@@ -2644,10 +2644,6 @@
       transition: transform var(--motion-duration) var(--motion-ease);
     }
 
-    :scope .stage-frame {
-      border-inline-start: 1px solid var(--border-color);
-    }
-
     @media (hover: hover) {
       :scope .surface-slot:hover .surface::before,
       :scope .btn:hover .btn-face::after {
@@ -2728,12 +2724,8 @@
       --face-ink-hover: var(--action-ink-hover);
     }
 
-    :scope .stage-frame {
-      backdrop-filter: var(--backdrop-blur);
-    }
-
     /* Bare copy also needs a lens between the ink and the moving shapes. */
-    :scope :is(.hero-copy, .reading-pane, .xray-label) {
+    :scope :is(.hero-bottom, .hero-top, .reading-pane, .xray-label) {
       background: var(--bg-surface);
       border: var(--frame);
       border-radius: var(--radius-card);
@@ -2742,27 +2734,9 @@
       padding: clamp(1rem, 2vw, 2rem);
     }
 
-    :scope .hero-copy {
-      margin: 0 1rem;
-    }
-
-    :scope .hero-stage {
-      --stage-inset: 1rem;
-    }
-
     :scope .xray-label {
       padding: 0.5rem;
       top: 0.75rem;
-    }
-
-    @media (min-width: 64rem) {
-      :scope .hero-copy {
-        margin: var(--stage-inset) 0 var(--stage-clear);
-      }
-
-      :scope .hero-stage {
-        --stage-inset: 1.75rem;
-      }
     }
 
     @media (min-width: 80rem) {
@@ -2796,7 +2770,7 @@
         display: none;
       }
 
-      :scope :is(.surface, .hero-copy, .reading-pane, .stage-frame, .xray-label, .bar-edge, .dock-shell, .modal-panel) {
+      :scope :is(.surface, .hero-top, .hero-bottom, .reading-pane, .xray-label, .bar-edge, .dock-shell, .modal-panel) {
         background: var(--bg-canvas);
         backdrop-filter: none;
       }
@@ -2826,11 +2800,11 @@
    * corners, so growing --tick on hover closes the frame.
    */
   @scope ([data-theme='industrial-cyber']:not([data-surface]), [data-surface='industrial-cyber']) to ([data-theme]) {
-    :scope :is(.surface, .stage-frame) {
+    :scope :is(.surface, .museum-panel) {
       --tick: 10px;
     }
 
-    :scope :is(.surface, .stage-frame)::before {
+    :scope :is(.surface, .museum-panel)::before {
       content: '';
       position: absolute;
       z-index: 1;
@@ -2846,6 +2820,10 @@
         var(--tick) calc(100% - var(--tick)), var(--tick) var(--tick), 0 var(--tick)
       );
       transition: clip-path var(--motion-duration-long) var(--motion-ease);
+    }
+
+    :scope .museum-panel::before {
+      inset: 0;
     }
 
     /* At equal specificity a scoped rule wins, and this edge has to give way to the hover colour. */
@@ -2913,13 +2891,6 @@
       box-shadow: var(--shadow-card);
     }
 
-    :scope .stage-frame::before {
-      content: '';
-      position: absolute;
-      inset: 0.75rem;
-      border: 1px solid var(--border-color);
-      pointer-events: none;
-    }
   }
 
   /* retro-terminal: the title sits in the border line, like a panel in a text-mode UI */
