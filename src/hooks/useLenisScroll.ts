@@ -85,6 +85,10 @@ function findScrollAnchor(): Element | null {
  * in type metrics and padding, so without this a switch would scroll the widget being compared away.
  */
 export function holdScrollAnchor(mutate: () => void): void {
+  if (document.querySelector('.stage-fullscreen[open]')) {
+    mutate();
+    return;
+  }
   const anchor = findScrollAnchor();
   const before = anchor?.getBoundingClientRect().top ?? 0;
 

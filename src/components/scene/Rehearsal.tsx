@@ -70,7 +70,7 @@ function RunThrough({ theme, onDone }: { theme: ThemeDefinition; onDone: () => v
 
   return createPortal(
     <StageProvider value={cues}>
-      <Exhibit theme={theme} />
+      <Exhibit theme={theme} rehearsal />
     </StageProvider>,
     scene,
   );
