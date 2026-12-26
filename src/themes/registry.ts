@@ -54,6 +54,7 @@ const from = (offset: Partial<RevealPose>): RevealPose => ({ ...RESTING_POSE, ..
 export const THEMES: readonly ThemeDefinition[] = [
   {
     id: 'swiss',
+    year: 1957,
     shortcutKey: '1',
     category: 'Editorial',
     tone: 'light',
@@ -163,6 +164,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'neobrutalism',
+    year: 2018,
     shortcutKey: '2',
     category: 'Graphic',
     tone: 'light',
@@ -284,6 +286,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'liquid-glass',
+    year: 2026,
     shortcutKey: '3',
     category: 'Tactile',
     tone: 'light',
@@ -395,6 +398,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'claymorphism',
+    year: 2021,
     shortcutKey: '4',
     category: 'Tactile',
     tone: 'light',
@@ -508,6 +512,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'industrial-cyber',
+    year: 1998,
     shortcutKey: '5',
     category: 'Technical',
     tone: 'dark',
@@ -623,6 +628,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'pixel-retro',
+    year: 1991,
     shortcutKey: '6',
     category: 'Graphic',
     tone: 'dark',
@@ -733,6 +739,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'paper-craft',
+    year: 1990,
     shortcutKey: '7',
     category: 'Editorial',
     tone: 'light',
@@ -847,6 +854,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'retro-terminal',
+    year: 1982,
     shortcutKey: '8',
     category: 'Technical',
     tone: 'dark',
@@ -957,6 +965,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'skeuomorphism',
+    year: 1978,
     shortcutKey: null,
     category: 'Tactile',
     tone: 'light',
@@ -1079,6 +1088,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'neumorphism',
+    year: 2020,
     shortcutKey: null,
     category: 'Tactile',
     tone: 'light',
@@ -1195,6 +1205,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'flat-editorial',
+    year: 2012,
     shortcutKey: null,
     category: 'Editorial',
     tone: 'light',
@@ -1302,6 +1313,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'material-three',
+    year: 2023,
     shortcutKey: null,
     category: 'Technical',
     tone: 'light',
@@ -1412,6 +1424,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'bauhaus',
+    year: 1919,
     shortcutKey: null,
     category: 'Graphic',
     tone: 'light',
@@ -1522,6 +1535,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'blueprint',
+    year: 1842,
     shortcutKey: null,
     category: 'Technical',
     tone: 'dark',
@@ -1633,6 +1647,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'risograph',
+    year: 1986,
     shortcutKey: null,
     category: 'Graphic',
     tone: 'light',
@@ -1741,6 +1756,7 @@ export const THEMES: readonly ThemeDefinition[] = [
   },
   {
     id: 'art-deco',
+    year: 1925,
     shortcutKey: null,
     category: 'Editorial',
     tone: 'dark',
@@ -1853,6 +1869,8 @@ export const THEMES: readonly ThemeDefinition[] = [
     ],
   },
 ];
+
+export const CHRONOLOGICAL_THEMES: readonly ThemeDefinition[] = [...THEMES].sort((a, b) => a.year - b.year);
 
 const THEMES_BY_ID = new Map<string, ThemeDefinition>(THEMES.map((theme) => [theme.id, theme]));
 

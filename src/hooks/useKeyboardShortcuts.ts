@@ -3,6 +3,8 @@ import { THEMES } from '../themes/registry';
 import type { ThemeId } from '../themes/types';
 
 interface ShortcutHandlers {
+  loupeActive: boolean;
+  onToggleLoupe: () => void;
   expanded: boolean;
   onToggleStage: () => void;
   onToggleHud: () => void;
@@ -29,10 +31,6 @@ function acceptsText(target: EventTarget | null): boolean {
   return target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement;
 }
 
-/**
- * Ctrl+K or Cmd+K for the palette, 1 to 8 for a theme, [ and ] for its neighbours, R for a random one
- * and M for sound.
- */
 export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing || event.repeat) return;
@@ -49,11 +47,21 @@ export function useKeyboardShortcuts(handlers: ShortcutHandlers): void {
     const composed = step !== undefined && event.altKey && !event.metaKey;
     if ((event.ctrlKey || event.metaKey || event.altKey) && !composed) return;
     if (document.querySelector('dialog.modal[open]')) return;
+    if (!handlers.expanded && handlers.loupeActive && key === 'escape') {
+      handlers.onToggleLoupe();
+      return;
+    }
     const picker = handlers.expanded && event.target instanceof HTMLSelectElement;
     if (acceptsText(event.target) && !picker) return;
     // The closed partner picker can keep focus after a choice. Suppress its typeahead only
     // for the museum shortcuts, so a single keystroke cannot change both exhibits.
     if (picker && (THEME_BY_KEY.has(key) || step || key === 'r' || key === 'm')) event.preventDefault();
+
+    if (key === 'g' && !handlers.expanded) {
+      event.preventDefault();
+      handlers.onToggleLoupe();
+      return;
+    }
 
     if (key === 'f' || (handlers.expanded && key === 'h')) {
       event.preventDefault();
