@@ -10,6 +10,7 @@ import { LiveLabSection } from './components/sections/LiveLabSection';
 import { StudioFooter } from './components/sections/StudioFooter';
 import { ThemeXRaySection } from './components/sections/ThemeXRaySection';
 import { TokenInspector } from './components/sections/TokenInspector';
+import { useSpatialStage } from './context/SpatialStageContext';
 import { useStudioSettings } from './context/StudioSettingsContext';
 import { useTheme } from './context/ThemeContext';
 import { useInterfaceSound } from './hooks/useInterfaceSound';
@@ -23,8 +24,12 @@ export function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const scroll = useLenisScroll(reducedMotion);
+  const studio = useSpatialStage();
 
   useKeyboardShortcuts({
+    expanded: studio.expanded,
+    onToggleStage: studio.expanded ? studio.close : studio.open,
+    onToggleHud: studio.toggleHud,
     onTogglePalette: () => setPaletteOpen((open) => !open),
     onRandomize: () => randomizeTheme(),
     onSelectTheme: (id) => setTheme(id),

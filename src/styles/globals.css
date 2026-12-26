@@ -1,6 +1,7 @@
 /* Look for class names in src only. The specifications name banned utilities, which would be generated. */
 @import 'tailwindcss' source('..');
 @import './themes.css';
+@import './exhibition.css';
 @import './view-transitions.css';
 
 /* Plain words in the code that Tailwind takes for class names. Nothing uses these utilities. */
@@ -609,6 +610,11 @@
     cursor: pointer;
   }
 
+  /* Hide the native dropdown glyph in modern Chromium customizable select engines. */
+  select.select-input::picker-icon {
+    display: none;
+  }
+
   /* The open list is drawn by the browser, on a pane that cannot be translucent. */
   .select-input :is(option, optgroup) {
     background: color-mix(in srgb, var(--bg-surface), var(--bg-canvas) 55%);
@@ -837,13 +843,8 @@
       border-start-end-radius: 0;
     }
 
-    /* The sculpture's caption is the first thing underneath, so it makes room. */
-    :root:is([data-palette], [data-surface], [data-type], [data-motion]) .stage-caption {
-      padding-inline-end: 9rem;
-
-      & > :last-child {
-        display: none;
-      }
+    :root:is([data-palette], [data-surface], [data-type], [data-motion]) .hero {
+      padding-top: 3.5rem;
     }
   }
 
@@ -1114,65 +1115,6 @@
     transform: none;
   }
 
-  .hero {
-    display: grid;
-  }
-
-  .hero-stage {
-    position: relative;
-    min-height: max(18.75rem, 37svh);
-  }
-
-  .hero-copy {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: 1.5rem 1rem 3.5rem;
-  }
-
-  @media (min-width: 40rem) {
-    .hero-copy {
-      padding-inline: 1.5rem;
-    }
-  }
-
-  /* Seven columns of copy and five of stage. The stage also takes the right-hand page margin. */
-  @media (min-width: 64rem) {
-    .hero {
-      min-height: calc(100svh - 4rem);
-      grid-template-columns:
-        minmax(2rem, 1fr)
-        [copy-start] minmax(0, calc(76rem * 7 / 12)) [copy-end stage-start]
-        minmax(0, calc(76rem * 5 / 12)) minmax(2rem, 1fr) [stage-end];
-    }
-
-    .hero-copy,
-    .hero-stage {
-      grid-row: 1;
-    }
-
-    .hero-copy {
-      grid-column: copy;
-      padding-block: 2.25rem 7.5rem;
-      padding-inline: 0 2.5rem;
-    }
-
-    .hero-stage {
-      grid-column: stage;
-    }
-
-    /* Framed stages end above the floating dock instead of running underneath it. */
-    .hero-stage .stage-frame {
-      inset-block-end: max(var(--stage-inset), var(--stage-clear));
-    }
-
-    /* On one line with the hero's own header row. */
-    .hero-stage .stage-caption {
-      inset-block-start: max(1rem, calc(2.25rem - var(--stage-inset)));
-      inset-inline: max(1.25rem, calc(2rem - var(--stage-inset)));
-    }
-  }
-
   .lab-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1203,34 +1145,6 @@
   .swatch > span {
     display: block;
     height: 100%;
-  }
-
-  /* ----------------------------------------------------------- Stage frame */
-
-  .stage-frame {
-    position: absolute;
-    inset: var(--stage-inset);
-    background: var(--stage-bg);
-    border: var(--stage-frame);
-    border-radius: var(--stage-radius);
-    box-shadow: var(--stage-shadow);
-  }
-
-  .stage-canvas {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: inherit;
-  }
-
-  .stage-caption {
-    position: absolute;
-    inset: 0.875rem 1rem auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    color: var(--stage-ink);
-    pointer-events: none;
   }
 
   /* ---------------------------------------------------------------- Chrome */

@@ -1,11 +1,14 @@
 import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useSpatialStage } from '../../context/SpatialStageContext';
+import { useStudioSettings } from '../../context/StudioSettingsContext';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useTheme } from '../../context/ThemeContext';
 import { COMPOSITIONS, sampleSpectrum, stepAt, STEPS_PER_BAR } from '../../data/compositions';
 import { useElementInView } from '../../hooks/useElementInView';
 import { formatClock } from '../../lib/format';
 import { barCount, drawBars, readVisualizerTokens } from '../../lib/visualizer';
-import { RangeSlider } from '../controls/RangeSlider';
+import { RangeSlider, type RangeDisplay } from '../controls/RangeSlider';
 import { ThemeButton } from '../motion/ThemeButton';
 import { ThemeCard } from '../motion/ThemeCard';
 
@@ -41,8 +44,11 @@ export function AudioSynthWidget() {
   const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(72);
-  /** What the scrubber shows. The clock itself lives in a ref and runs per frame. */
-  const [position, setPosition] = useState(0);
+  const { synthPulseRef } = useSpatialStage().signals;
+  const { settings } = useStudioSettings();
+  const reduced = usePrefersReducedMotion();
+  const timelineRef = useRef<RangeDisplay>(null);
+  const timeRef = useRef<HTMLTimeElement>(null);
 
   const clockRef = useRef(0);
   const [meter] = useState(createMeter);
@@ -56,7 +62,6 @@ export function AudioSynthWidget() {
 
   const seek = (seconds: number) => {
     clockRef.current = seconds;
-    setPosition(seconds);
     matrixRef.current?.style.setProperty('--step', String(stepAt(track, seconds)));
     wakeRef.current();
   };
@@ -77,6 +82,8 @@ export function AudioSynthWidget() {
     let frame = 0;
     let previous = performance.now();
     let shownStep = -1;
+    let shownTime = -1;
+    const pulse = synthPulseRef.current;
 
     const tick = (now: number) => {
       const delta = Math.min((now - previous) / 1000, 0.1);
@@ -86,7 +93,6 @@ export function AudioSynthWidget() {
         clockRef.current += delta;
         if (clockRef.current >= track.duration) {
           clockRef.current = 0;
-          setPosition(0);
           setTrackIndex((index) => (index + 1) % COMPOSITIONS.length);
           return;
         }
@@ -95,13 +101,27 @@ export function AudioSynthWidget() {
       const clock = clockRef.current;
       const count = barCount(tokens, width);
       sampleSpectrum(track, clock, meter.target, count);
-      for (let index = 0; index < count; index += 1) meter.target[index] *= volume / 100;
+      let peak = 0;
+      for (let index = 0; index < count; index += 1) {
+        meter.target[index] *= volume / 100;
+        peak = Math.max(peak, meter.target[index]);
+      }
+      const shown = Math.floor(clock * 5) / 5;
+      if (shown !== shownTime) {
+        shownTime = shown;
+        const time = formatClock(shown);
+        timelineRef.current?.show(shown, `${time} of ${formatClock(track.duration)}`);
+        if (timeRef.current) timeRef.current.textContent = time;
+      }
       if (playing) {
-        // Five updates a second is smoother than the eye needs for a scrubber this slow.
-        setPosition(Math.floor(clock * 5) / 5);
+        pulse.energy = peak;
+        pulse.hit *= Math.exp(-12 * delta);
         const step = stepAt(track, clock);
         if (step !== shownStep) {
           shownStep = step;
+          const strength = track.voices.reduce((sum, voice) =>
+            sum + (voice.pattern[step] === 'x' ? voice.gain : 0), 0);
+          pulse.hit = Math.min(1, strength / 2) * volume / 100;
           matrixRef.current?.style.setProperty('--step', String(step));
         }
       }
@@ -132,13 +152,16 @@ export function AudioSynthWidget() {
     observer.observe(canvas);
 
     return () => {
+      pulse.energy = pulse.hit = 0;
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [track, playing, volume, visible, meter, effectiveTheme]);
+  }, [track, playing, volume, visible, meter, effectiveTheme, synthPulseRef]);
 
   return (
-    <ThemeCard index="A" title="Synth console" note="Visual only, no sound" className="lg:col-span-7">
+    <ThemeCard index="A" title="Synth console"
+      note={playing && !reduced && settings.rotation > 0 ? 'Syncing with 3D' : 'Visual only, no sound'}
+      className="lg:col-span-7">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className="text-lg leading-snug font-semibold" aria-live="polite">
           {track.title}
@@ -180,12 +203,13 @@ export function AudioSynthWidget() {
           min={0}
           max={track.duration}
           step={0.2}
-          value={position}
-          valueText={`${formatClock(position)} of ${formatClock(track.duration)}`}
+          displayRef={timelineRef}
+          value={0}
+          valueText={`0:00 of ${formatClock(track.duration)}`}
           onChange={seek}
         />
         <div className="meta flex justify-between">
-          <time>{formatClock(position)}</time>
+          <time ref={timeRef}>{formatClock(0)}</time>
           <time>{formatClock(track.duration)}</time>
         </div>
 

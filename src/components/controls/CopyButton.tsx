@@ -13,10 +13,11 @@ interface CopyButtonProps {
   failed: string;
   icon?: LucideIcon;
   className?: string;
+  variant?: 'primary' | 'secondary';
 }
 
 /** Copies in one click and says so in its own label, which is announced as well. */
-export function CopyButton({ text, subject, label, copied, failed, icon = Copy, className = '' }: CopyButtonProps) {
+export function CopyButton({ text, subject, label, copied, failed, icon = Copy, className = '', variant }: CopyButtonProps) {
   const [result, setResult] = useState<{ subject: string; state: 'copied' | 'failed' } | null>(null);
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export function CopyButton({ text, subject, label, copied, failed, icon = Copy, 
 
   return (
     <ThemeButton
+      variant={variant}
       className={`min-h-12! w-full ${className}`}
       onClick={async () => setResult({ subject, state: (await copyText(text())) ? 'copied' : 'failed' })}
     >

@@ -1,4 +1,5 @@
-import { Search, Shuffle, SwatchBook, Volume2, VolumeX } from 'lucide-react';
+import { Box, Search, Shuffle, SwatchBook, Volume2, VolumeX } from 'lucide-react';
+import { useSpatialStage } from '../../context/SpatialStageContext';
 import { useStudioSettings } from '../../context/StudioSettingsContext';
 import { originOf, useTheme } from '../../context/ThemeContext';
 import { MODIFIER_KEY } from '../../lib/platform';
@@ -11,6 +12,7 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const { theme, effectiveTheme, remix, randomizeTheme, resetRemix } = useTheme();
   const { settings, updateSettings } = useStudioSettings();
   const { sound } = settings;
+  const { open } = useSpatialStage();
 
   return (
     <header className="bar-edge sticky top-0 z-30">
@@ -19,7 +21,7 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           href="#hero"
           className="flex min-h-11 flex-none items-center font-mono text-sm font-bold tracking-tight text-ink"
         >
-          METAMORF<span className="max-[374px]:sr-only">&nbsp;// LAB</span>
+          METAMORF<span className="max-sm:sr-only">&nbsp;// LAB</span>
         </a>
 
         <p className="ms-4 hidden min-w-0 items-center gap-3 lg:flex" aria-live="polite">
@@ -37,7 +39,10 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           </div>
         )}
 
-        <nav aria-label="Studio" className="ms-auto flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Studio" className="ms-auto flex items-center gap-1 sm:gap-3">
+          <ThemeButton variant="secondary" iconOnly aria-label="Inspect 3D" aria-keyshortcuts="F" title="Inspect 3D (F)" onClick={open}>
+            <Box {...ICON} />
+          </ThemeButton>
           <ThemeLink href="#inspector" variant="secondary" iconOnly className="sm:hidden" aria-label="Token inspector">
             <SwatchBook {...ICON} />
           </ThemeLink>
