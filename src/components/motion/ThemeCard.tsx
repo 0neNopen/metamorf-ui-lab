@@ -19,7 +19,7 @@ interface ThemeCardProps {
  * on hover, so a card that hops away from the pointer cannot flicker.
  */
 export function ThemeCard({ index, title, note, className = '', children }: ThemeCardProps) {
-  const { motion: profile } = useTheme().theme;
+  const { motion: profile } = useTheme().effectiveTheme;
   const headingId = useId();
   const slotRef = useRef<HTMLElement>(null);
   const entrance = useEntrance(slotRef, 0.12);

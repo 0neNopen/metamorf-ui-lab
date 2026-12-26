@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { originOf, useTheme, type RippleOrigin } from '../../context/ThemeContext';
-import { searchThemes } from '../../themes/search';
+import { describeMatch, searchByCategory } from '../../themes/search';
 import type { ThemeId } from '../../themes/types';
 import { ThemeOption } from '../controls/ThemeOption';
 import { Modal } from './Modal';
@@ -24,9 +24,10 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
   const { theme: current, setTheme } = useTheme();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const id = useId();
-  const matches = useMemo(() => searchThemes(query), [query]);
+  const groups = useMemo(() => searchByCategory(query), [query]);
+  const matches = useMemo(() => groups.flatMap((group) => group.matches), [groups]);
 
   useEffect(() => {
     listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
@@ -60,10 +61,10 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
           aria-expanded="true"
           aria-controls={`${id}-list`}
           aria-activedescendant={matches.length > 0 ? `${id}-${activeIndex}` : undefined}
-          aria-label="Search themes by name, era or trait"
+          aria-label="Search themes by name, category, era or trait"
           autoComplete="off"
           spellCheck={false}
-          placeholder="Name, era or trait"
+          placeholder="Name, era or category"
           className="field-input h-14 px-0"
           value={query}
           onChange={(event) => {
@@ -78,7 +79,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <ul
+      <div
         ref={listRef}
         id={`${id}-list`}
         role="listbox"
@@ -86,28 +87,37 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         data-lenis-prevent
         className="max-h-[min(26rem,52vh)] overflow-y-auto p-2"
       >
-        {matches.map(({ theme, matched }, index) => (
-          <li
-            key={theme.id}
-            id={`${id}-${index}`}
-            role="option"
-            aria-selected={index === activeIndex}
-            className="option"
-            onPointerMove={() => setActiveIndex(index)}
-            onClick={(event) => choose(theme.id, originOf(event))}
-          >
-            <ThemeOption
-              theme={theme}
-              detail={matched && matched !== theme.name ? `Matches “${matched}”` : theme.era}
-              onShow={theme.id === current.id}
-            />
-            {/* Phones have no number keys, and the longest names need the room. */}
-            <span className="kbd max-sm:hidden" aria-label={`Shortcut ${theme.shortcutKey}`}>
-              {theme.shortcutKey}
-            </span>
-          </li>
+        {groups.map((group) => (
+          <div key={group.category} role="group" aria-labelledby={`${id}-${group.category}`}>
+            <p id={`${id}-${group.category}`} role="presentation" className="option-heading meta">
+              {group.category}
+            </p>
+            {group.matches.map((match) => {
+              const { theme } = match;
+              const index = matches.indexOf(match);
+              return (
+                <div
+                  key={theme.id}
+                  id={`${id}-${index}`}
+                  role="option"
+                  aria-selected={index === activeIndex}
+                  className="option"
+                  onPointerMove={() => setActiveIndex(index)}
+                  onClick={(event) => choose(theme.id, originOf(event))}
+                >
+                  <ThemeOption theme={theme} detail={describeMatch(match)} onShow={theme.id === current.id} />
+                  {/* Phones have no number keys, and the longest names need the room. */}
+                  {theme.shortcutKey !== null && (
+                    <span className="kbd max-sm:hidden" aria-label={`Shortcut ${theme.shortcutKey}`}>
+                      {theme.shortcutKey}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         ))}
-      </ul>
+      </div>
 
       {matches.length === 0 && (
         <p role="status" className="px-5 pb-6 text-soft">

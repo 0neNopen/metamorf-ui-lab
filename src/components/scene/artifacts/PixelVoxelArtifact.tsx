@@ -1,8 +1,7 @@
-import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { Color, Matrix4, type Group, type InstancedMesh } from 'three';
 import type { ThemeTokens } from '../../../themes/types';
-import { Pivot, useStage, type ArtifactProps } from '../stage';
+import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 /** One character per cube, one string per row, one array per layer from the ground up. */
 type Layers = readonly (readonly string[])[];
@@ -79,12 +78,11 @@ function Voxels({ layers, tokens }: { layers: Layers; tokens: ThemeTokens }) {
 }
 
 export function PixelVoxelArtifact({ tokens }: ArtifactProps) {
-  const { still } = useStage();
   const gemRef = useRef<Group>(null);
 
-  useFrame(({ clock }) => {
-    if (!gemRef.current || still) return;
-    const frame = Math.floor(clock.elapsedTime * 3.5) % BOB_FRAMES.length;
+  useMovingParts((time) => {
+    if (!gemRef.current) return;
+    const frame = Math.floor(time * 3.5) % BOB_FRAMES.length;
     gemRef.current.position.y = (3.3 + BOB_FRAMES[frame]) * UNIT;
   });
 

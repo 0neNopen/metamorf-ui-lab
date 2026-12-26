@@ -13,7 +13,7 @@ type ThemeButtonProps = FaceProps & Omit<HTMLMotionProps<'button'>, keyof FacePr
 type ThemeLinkProps = FaceProps & Omit<HTMLMotionProps<'a'>, keyof FaceProps>;
 
 function ButtonFace({ iconOnly, children }: Pick<FaceProps, 'iconOnly' | 'children'>) {
-  const { motion: profile } = useTheme().theme;
+  const { motion: profile } = useTheme().effectiveTheme;
   return (
     <motion.span
       className="btn-face"
@@ -25,7 +25,7 @@ function ButtonFace({ iconOnly, children }: Pick<FaceProps, 'iconOnly' | 'childr
   );
 }
 
-/** A button whose hover travel, press depth and easing all come from the active theme. */
+/** A button whose hover travel, press depth and easing all come from the motion on show. */
 export function ThemeButton({
   variant = 'primary',
   iconOnly = false,

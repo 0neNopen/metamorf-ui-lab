@@ -11,7 +11,7 @@ export interface StageSignals {
   /** Pointer position from -1 to 1 on both axes, measured across the viewport. */
   pointerRef: RefObject<{ x: number; y: number }>;
   readoutRef: RefObject<HTMLElement | null>;
-  /** Multiplier on the theme's idle speed. */
+  /** Multiplier on everything that moves by itself. */
   speed: number;
   /** Reduced motion: hold the resting pose and only draw on demand. */
   still: boolean;
@@ -38,6 +38,22 @@ export const MAX_DELTA = 0.05;
 /** Exponential approach that behaves the same at any frame rate. */
 export const approach = (current: number, target: number, rate: number, delta: number) =>
   MathUtils.lerp(current, target, 1 - Math.exp(-rate * delta));
+
+/**
+ * Runs `move` on every frame in which the parts of a sculpture may move. Its `time` is added up frame by
+ * frame instead of read off the clock, so a change of speed never makes a part jump, and none moves at 0.
+ */
+export function useMovingParts(move: (time: number, delta: number) => void): void {
+  const { speed, still } = useStage();
+  const timeRef = useRef(0);
+
+  useFrame((_state, frameDelta) => {
+    if (still || speed === 0) return;
+    const delta = Math.min(frameDelta, MAX_DELTA) * speed;
+    timeRef.current += delta;
+    move(timeRef.current, delta);
+  });
+}
 
 const degrees = (radians: number) => {
   const turn = Math.round(MathUtils.radToDeg(radians)) % 360;

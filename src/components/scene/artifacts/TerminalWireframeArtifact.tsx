@@ -1,9 +1,8 @@
 import { Line } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { EdgesGeometry, IcosahedronGeometry, type Group } from 'three';
 import { dialSegments, type Point } from '../lines';
-import { MAX_DELTA, Pivot, useStage, type ArtifactProps } from '../stage';
+import { Pivot, useMovingParts, type ArtifactProps } from '../stage';
 
 const RADIUS = 1.12;
 const SOLID = new IcosahedronGeometry(RADIUS, 1);
@@ -24,14 +23,11 @@ const SWEEP: Point[] = [[0, 0, 0], [1.65, 0, 0]];
  * unlit solid that hides the far side. Hidden lines stay faintly legible, as on a storage tube.
  */
 export function TerminalWireframeArtifact({ tokens }: ArtifactProps) {
-  const { still, speed } = useStage();
   const innerRef = useRef<Group>(null);
   const outerRef = useRef<Group>(null);
   const sweepRef = useRef<Group>(null);
 
-  useFrame((_state, frameDelta) => {
-    if (still) return;
-    const delta = Math.min(frameDelta, MAX_DELTA) * speed;
+  useMovingParts((_time, delta) => {
     if (innerRef.current) innerRef.current.rotation.y -= delta * 0.7;
     if (outerRef.current) outerRef.current.rotation.y += delta * 0.35;
     if (sweepRef.current) sweepRef.current.rotation.y -= delta * 1.2;

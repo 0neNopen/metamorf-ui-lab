@@ -1,14 +1,16 @@
-import { Search, Shuffle, SwatchBook } from 'lucide-react';
+import { Search, Shuffle, SwatchBook, Volume2, VolumeX } from 'lucide-react';
+import { useStudioSettings } from '../../context/StudioSettingsContext';
 import { originOf, useTheme } from '../../context/ThemeContext';
+import { MODIFIER_KEY } from '../../lib/platform';
 import { SwatchDots } from '../controls/SwatchDots';
 import { ThemeButton, ThemeLink } from '../motion/ThemeButton';
-
-const MODIFIER = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl';
 
 const ICON = { size: 18, strokeWidth: 2.25, 'aria-hidden': true } as const;
 
 export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
-  const { theme, randomizeTheme } = useTheme();
+  const { theme, effectiveTheme, remix, randomizeTheme, resetRemix } = useTheme();
+  const { settings, updateSettings } = useStudioSettings();
+  const { sound } = settings;
 
   return (
     <header className="bar-edge sticky top-0 z-30">
@@ -17,14 +19,23 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           href="#hero"
           className="flex min-h-11 flex-none items-center font-mono text-sm font-bold tracking-tight text-ink"
         >
-          METAMORF // LAB
+          METAMORF<span className="max-[374px]:sr-only">&nbsp;// LAB</span>
         </a>
 
         <p className="ms-4 hidden min-w-0 items-center gap-3 lg:flex" aria-live="polite">
-          <SwatchDots colors={theme.swatches} />
+          <SwatchDots colors={effectiveTheme.swatches} />
           <span className="truncate text-sm font-semibold">{theme.name}</span>
           <span className="meta truncate">{theme.era}</span>
         </p>
+
+        {remix && (
+          <div className="remix-badge">
+            <span className="meta">Remixed</span>
+            <button type="button" className="text-link" onClick={(event) => resetRemix(originOf(event))}>
+              Reset<span className="sr-only"> to {theme.name}</span>
+            </button>
+          </div>
+        )}
 
         <nav aria-label="Studio" className="ms-auto flex items-center gap-2 sm:gap-3">
           <ThemeLink href="#inspector" variant="secondary" iconOnly className="sm:hidden" aria-label="Token inspector">
@@ -36,6 +47,21 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           >
             Tokens
           </a>
+
+          <ThemeButton
+            variant="secondary"
+            iconOnly
+            aria-label="Interface sound"
+            aria-keyshortcuts="M"
+            aria-pressed={sound}
+            onClick={() => updateSettings({ sound: !sound })}
+          >
+            {sound ? <Volume2 {...ICON} /> : <VolumeX {...ICON} />}
+          </ThemeButton>
+          {/* The M key changes the setting without moving focus here, so the change is also announced. */}
+          <span role="status" className="sr-only">
+            {sound ? 'Sound on' : 'Sound off'}
+          </span>
 
           <ThemeButton
             variant="secondary"
@@ -77,7 +103,7 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
           >
             Find
             <span className="kbd" aria-hidden="true">
-              {MODIFIER} K
+              {MODIFIER_KEY} K
             </span>
           </ThemeButton>
         </nav>

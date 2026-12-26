@@ -8,14 +8,18 @@ import { TopBar } from './components/chrome/TopBar';
 import { HeroStage } from './components/sections/HeroStage';
 import { LiveLabSection } from './components/sections/LiveLabSection';
 import { StudioFooter } from './components/sections/StudioFooter';
+import { ThemeXRaySection } from './components/sections/ThemeXRaySection';
 import { TokenInspector } from './components/sections/TokenInspector';
+import { useStudioSettings } from './context/StudioSettingsContext';
 import { useTheme } from './context/ThemeContext';
+import { useInterfaceSound } from './hooks/useInterfaceSound';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 
 export function App() {
-  const { setTheme, randomizeTheme } = useTheme();
+  const { setTheme, randomizeTheme, stepTheme } = useTheme();
+  const { settings, updateSettings } = useStudioSettings();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const scroll = useLenisScroll(reducedMotion);
@@ -24,7 +28,10 @@ export function App() {
     onTogglePalette: () => setPaletteOpen((open) => !open),
     onRandomize: () => randomizeTheme(),
     onSelectTheme: (id) => setTheme(id),
+    onStepTheme: stepTheme,
+    onToggleSound: () => updateSettings({ sound: !settings.sound }),
   });
+  useInterfaceSound();
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
@@ -37,10 +44,11 @@ export function App() {
       <main className="overflow-x-clip pb-32">
         <HeroStage scroll={scroll} />
         <LiveLabSection />
+        <ThemeXRaySection />
         <TokenInspector />
         <StudioFooter />
       </main>
-      <FloatingThemeDock />
+      <FloatingThemeDock onOpenPalette={() => setPaletteOpen(true)} />
       <MobileThemeSheet />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </MotionConfig>
